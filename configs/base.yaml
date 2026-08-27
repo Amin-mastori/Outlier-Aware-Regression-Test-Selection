@@ -1,0 +1,78 @@
+project:
+  name: outlier-aware-rts
+  seed: 20260827
+
+dataset:
+  benchmark: defects4j
+  mode: pilot
+  projects:
+    - Cli
+    - Time
+    - Jsoup
+    - Lang
+
+coverage:
+  granularity: statement
+  representation: sparse_binary
+
+features:
+  execution_time_statistic: median
+  failure_history: normalized_rate
+  failure_recency: exponential_decay
+  change_impact: coverage_overlap
+
+distance:
+  coverage_metric: jaccard
+  numeric_metric: manhattan
+  alpha_grid:
+    - 0.00
+    - 0.25
+    - 0.50
+    - 0.75
+    - 1.00
+
+clustering:
+  algorithm: dbscan
+  metric: precomputed
+  eps_strategy: k_distance_validation
+  min_samples_grid:
+    - 3
+    - 5
+    - 10
+  stable_input_order: true
+
+selection:
+  policy: risk_aware_budget
+  cost_handling: hard_constraint
+  budget_ratios:
+    - 0.10
+    - 0.20
+    - 0.30
+    - 0.50
+    - 0.80
+  outlier_policy: provisional
+
+risk:
+  features:
+    - failure_history
+    - failure_recency
+    - change_impact
+  weight_strategy: validation
+  fixed_thresholds: null
+
+evaluation:
+  stochastic_repetitions: 30
+  metrics:
+    - napfd
+    - apfdc
+    - fault_recall
+    - time_to_first_failure
+    - decision_latency
+    - peak_memory
+    - outlier_selection_rate
+
+reproducibility:
+  record_git_commit: true
+  record_environment: true
+  record_dataset_checksum: true
+  save_raw_outputs: true

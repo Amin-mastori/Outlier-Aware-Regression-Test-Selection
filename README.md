@@ -1,0 +1,112 @@
+# Outlier-Aware DBSCAN Regression Test Selection
+
+A reproducible research implementation of regression test selection using density-based clustering, explicit outlier management, change relevance, historical failure information, and hard execution-time budgets.
+
+## Research Objective
+
+The project investigates whether an outlier-aware DBSCAN strategy can select effective and diverse regression tests under limited execution time while reducing the risk of excluding rare but fault-revealing test cases.
+
+The implementation is intended to support:
+
+* a master's thesis in software testing;
+* controlled experiments on real software faults;
+* comparison with classical clustering, history-based, coverage-based, and semantic approaches;
+* a reproducible replication package for future publication.
+
+## Proposed Method
+
+Each test case is represented using:
+
+* a sparse binary coverage vector;
+* execution-time information;
+* historical failure frequency;
+* failure recency;
+* relevance to recently changed program entities.
+
+The proposed combined distance is:
+
+$$
+d(t_i,t_j)=
+\alpha\,d_{\mathrm{Jaccard}}(cov_i,cov_j)
++
+(1-\alpha)\,d_{\mathrm{numeric}}(meta_i,meta_j),
+\quad 0\leq\alpha\leq1
+$$
+
+DBSCAN is used to identify dense groups of similar tests and explicitly label noise or outlier tests. Cluster medoids and risk-relevant outliers are then considered by a budget-constrained selection policy.
+
+Execution cost is treated as a hard budget constraint rather than being penalized repeatedly inside the risk score.
+
+## Research Status
+
+The project is currently in the protocol and infrastructure phase. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
+
+No experimental effectiveness claims are made at this stage.
+
+## Repository Structure
+
+* `configs/`: versioned experiment configurations;
+* `data/`: raw, external, intermediate, and processed datasets;
+* `docs/protocol/`: research protocol and methodological decisions;
+* `experiments/`: experiment definitions and manifests;
+* `notebooks/`: exploratory analysis only;
+* `scripts/`: reproducible data and experiment commands;
+* `src/outlier_aware_rts/`: production implementation;
+* `tests/`: unit, integration, and fixture-based tests;
+* `results/`: aggregated research results;
+* `artifacts/`: generated logs and temporary outputs excluded from Git.
+
+## Environment
+
+The reference development environment uses:
+
+* Ubuntu 22.04 on WSL2;
+* Docker Desktop with the WSL2 backend;
+* Python 3.12;
+* Java 11;
+* `uv` for Python and dependency management.
+
+Install the complete development environment with:
+
+```bash
+uv sync --all-groups
+```
+
+Run the automated tests with:
+
+```bash
+uv run pytest
+```
+
+Run code-quality checks with:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
+```
+
+## Data Policy
+
+Large datasets, subject repositories, coverage matrices, execution logs, and generated experiment artifacts are not committed directly to Git. Their origin, version, checksum, and generation procedure will be recorded to preserve reproducibility.
+
+Small deterministic fixtures required by automated tests may be stored under `tests/fixtures/`.
+
+## Planned Evaluation
+
+The proposed method will be compared with:
+
+* random budget-constrained selection;
+* historical-failure ranking;
+* change-relevance ranking;
+* greedy additional coverage;
+* clustering without explicit outlier management;
+* agglomerative clustering;
+* HDBSCAN;
+* semantic code representations and language-model baselines in later experiments.
+
+Primary metrics include NAPFD, APFDc, fault-revealing test recall, time to first failure, decision overhead, execution cost, and outlier contribution.
+
+## License
+
+No public license has been assigned while the repository remains a private research project.
