@@ -48,6 +48,10 @@ The final project and fault sample will be determined after the extraction pilot
 
 A longitudinal continuous-integration dataset is required to evaluate failure frequency, failure recency, execution-time history, and test volatility. The replication package associated with the contextual test-case prioritization study is the initial candidate.
 
+Candidate evidence, limitations, assigned evaluation roles, and acceptance
+gates are maintained in the
+[dataset feasibility audit](dataset_feasibility_audit.md).
+
 Defects4J alone must not be presented as a flaky-test benchmark because flaky and broken tests are excluded by its maintainers.
 
 ## 4. Test Representation
@@ -77,7 +81,7 @@ where:
 
 * \(0\leq\alpha\leq1\);
 * Jaccard distance is used for sparse binary coverage;
-* normalized Manhattan distance is the initial numerical distance;
+* normalized root-mean-square distance is the primary numerical distance;
 * \(\alpha\) is selected using validation data only.
 
 Candidate \(\alpha\) values are initially:
@@ -97,7 +101,7 @@ Parameters:
 * `eps`: initialized using a k-distance knee and refined on validation data;
 * `min_samples`: evaluated over a predefined candidate grid;
 * noise label: `-1`;
-* input ordering: stable ordering by test identifier.
+* input ordering: stable input order aligned with the supplied test-identifier sequence.
 
 The implementation must report:
 
