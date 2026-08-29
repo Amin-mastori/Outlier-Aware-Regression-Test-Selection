@@ -369,7 +369,7 @@ The implementation must reject the following conditions.
 |---|---|
 | Schema and validation models | `outlier_aware_rts.data` |
 | Feature derivation and scaling | `outlier_aware_rts.features` |
-| Jaccard and metadata distances | `outlier_aware_rts.distances` |
+| Jaccard and metadata distances | `outlier_aware_rts.distance` |
 | DBSCAN and medoid extraction | `outlier_aware_rts.clustering` |
 | Time-budgeted selection | `outlier_aware_rts.selection` |
 | Metrics and statistical summaries | `outlier_aware_rts.evaluation` |
@@ -383,7 +383,7 @@ The implementation must reject the following conditions.
 | Failure-rate smoothing | Open | Pilot experiment |
 | Failure-recency decay | Open | Sensitivity analysis |
 | Robust metadata scaling | Open | Pilot and ablation |
-| Metadata distance metric | Open | Comparative evaluation |
+| Metadata distance metric | Primary normalized RMS implemented | Alternative-metric ablation |
 | Duration in clustering representation | Ablation only | Primary-versus-ablation comparison |
 | History-window size | Open | Sensitivity analysis |
 | Coverage entity granularity | Open | Dataset feasibility and ablation |

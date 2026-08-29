@@ -23,7 +23,7 @@ features:
 
 distance:
   coverage_metric: jaccard
-  numeric_metric: manhattan
+  numeric_metric: normalized_rms
   alpha_grid:
     - 0.00
     - 0.25
