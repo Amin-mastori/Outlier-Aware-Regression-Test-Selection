@@ -127,25 +127,86 @@ Only clusters relevant to the current change are eligible during regression test
 
 ## 8. Outlier Risk
 
-The provisional intrinsic risk score is:
+DBSCAN outliers are structural candidates, not automatically removable noise.
+A cluster label of `-1` must never, by itself, cause a test to be discarded.
+Every DBSCAN outlier must receive an explicit score before budget-constrained
+selection.
+
+The primary intrinsic-risk score is:
 
 $$
-Risk(t)=w_1FH(t)+w_2RF(t)+w_3CI(t)
+IR(t)=w_{FH}FH(t)+w_{RF}RF(t)+w_{CI}CI(t)
 $$
 
-with non-negative weights learned or selected using validation data.
+subject to:
 
-Execution cost is initially excluded from the intrinsic risk score and represented by the hard budget constraint:
+$$
+w_{FH},w_{RF},w_{CI}\geq 0
+$$
+
+$$
+w_{FH}+w_{RF}+w_{CI}=1
+$$
+
+The cost-aware outlier-retention score required by the research design is:
+
+$$
+ORS^{cost}(t)=
+w_{FH}FH(t)+
+w_{RF}RF(t)+
+w_{CI}CI(t)-
+w_{EC}EC(t)
+$$
+
+subject to:
+
+$$
+w_{FH},w_{RF},w_{CI},w_{EC}\geq 0
+$$
+
+$$
+w_{FH}+w_{RF}+w_{CI}+w_{EC}=1
+$$
+
+Here, `EC` is normalized estimated execution cost derived exclusively from
+pre-target observations. Observed target duration is evaluation-only and must
+not affect selection.
+
+The input components must be normalized using parameters fitted on training or
+validation history. The raw cost-aware score may lie in `[-1, 1]`; any optional
+monotonic rescaling must also be fitted without target outcomes.
+
+The two formulations answer different questions:
+
+1. `IR` measures intrinsic test risk while execution cost is handled only by
+   the hard budget;
+2. `ORS_cost` measures cost-penalized outlier retention utility and preserves
+   the formulation emphasized in the thesis proposal.
+
+Both variants are mandatory experimental conditions. The primary method will
+be selected using validation data rather than target outcomes. Their comparison
+will determine whether including cost inside the score causes useful
+cost-awareness or undesirable double penalization.
+
+The final selection must still satisfy:
 
 $$
 \sum_i ET_i x_i \leq B
 $$
 
-This avoids penalizing execution cost once inside the risk score and again during budget-based selection.
+Required outlier ablations include:
 
-The original cost-penalized formulation may be retained as an ablation baseline.
+- risk-aware outlier retention;
+- deletion of all DBSCAN outliers;
+- retention of all outliers without scoring;
+- intrinsic risk without execution cost;
+- risk without failure history;
+- risk without failure recency;
+- risk without change impact.
 
-Fixed thresholds such as 0.4 and 0.7 must not be used without calibration. Continuous ranking is the default policy.
+Fixed thresholds such as 0.4 and 0.7 must not be used without calibration.
+Continuous ranking is the default policy, and any categorical threshold must
+be selected using validation data or a predefined distributional rule.
 
 ## 9. Budget-Constrained Selection
 
