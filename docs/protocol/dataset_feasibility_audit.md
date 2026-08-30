@@ -102,28 +102,90 @@ Source:
 
 ### Longitudinal open-source CI track
 
-RTPTorrent 1.1 is the leading candidate for longitudinal evaluation.
+RTPTorrent 1.1 has been acquired and accepted for the longitudinal
+open-source CI track. It is a real-world dataset derived from TravisTorrent
+and GHTorrent, but it is not an industrial dataset.
 
-Published evidence includes:
+The acquired artifact is:
 
-- 20 open-source Java projects;
-- more than 100,000 real-world Travis CI build logs;
-- source repositories and version-control metadata;
-- test results;
-- approximately nine years of development history;
-- published baseline results.
+- filename: `rtp-torrent-v11.zip`;
+- size: `5,016,963,482` bytes;
+- MD5: `1f7fa822b0cf155bd007a94d1a24a336`;
+- SHA-256:
+  `bff52563d75aee2f4bab9693188cdefbfd887dc4bcf63395d49eaff1ecf7b6c1`;
+- ZIP members: `2,883`;
+- integrity status: passed;
+- archived README SHA-256:
+  `1952297caf9c51102b3abbd138abf1359b58465906901ddafdfa4ae998d5c458`.
 
-The artifact is approximately 5 GB. Full download is deferred until its
-README, archive structure, license, and sample schema have been inspected.
+The archived README confirms:
 
-The following requirements remain unverified:
+- version `1.1`, dated 2020-09-23;
+- Java test-class identifiers;
+- test duration in seconds;
+- failures, errors, skips, and executed method counts;
+- job-to-commit mappings;
+- commit-to-changed-file mappings;
+- untreated and retrospectively reprioritized baselines.
 
-- test-method versus test-class granularity;
-- stable test identifiers across builds;
-- test-level duration availability;
-- historical binary coverage availability;
-- direct mapping between changed entities and tests;
-- explicit fault identifiers rather than failure observations.
+The README does not declare a license identifier, and the archive contains no
+separate license member. The license therefore remains unresolved and must be
+verified before redistribution.
+
+#### LittleProxy artifact findings
+
+The `adamfisk@LittleProxy` pilot contains:
+
+- `15,799` raw execution rows;
+- `581` distinct Travis jobs;
+- `52` distinct Java test classes in the raw data;
+- `77` failure-bearing raw jobs;
+- `62` failure-bearing target jobs with valid commit mappings;
+- `48` distinct test classes in the untreated target baseline;
+- `68` distinct target commits;
+- complete commit resolution in the archived bare Git repository;
+- `181` target patch rows, reduced to `176` unique commit-path pairs after
+  removing `5` duplicates;
+- `59` distinct changed paths;
+- no empty target change sets.
+
+The untreated baseline is exactly the intersection of failure-bearing raw jobs
+and jobs having at least one valid commit mapping. It is therefore an
+outcome-selected evaluation sample, not an unbiased population of all CI jobs.
+Target outcomes may be used for evaluation but must never construct selection
+features, tune parameters, or set thresholds.
+
+The archived repository is a valid bare repository. Full object verification
+passed for `13,563` objects, and all `68` target commits resolve as commit
+objects. Seven targets involve merge commits.
+
+Changed paths follow first-parent semantics. Sixty-six commits matched direct
+first-parent path sets without rename normalization. The remaining two
+differences were explained by Git renames for which RTPTorrent retained the
+destination path but omitted the source path. Dataset-native experiments must
+deduplicate commit-path pairs and preserve this contract. A repository-derived
+first-parent sensitivity variant may additionally retain explicit
+rename/delete information.
+
+No CSV header among all `275` CSV members contains an explicit start, finish,
+date, time, or timestamp column. Build and job identifiers provide ordering
+signals but are not substitutes for strict completion timestamps. The archived
+README also warns that jobs sharing a build ID may execute concurrently and
+must not be treated as completed history for one another.
+
+The artifact does not contain binary test-to-code coverage or independent
+fault identifiers. Coverage must be produced through a controlled historical
+replay before the complete coverage-aware method can be evaluated. Recorded
+test failures must be labelled as failure proxies rather than independently
+verified faults.
+
+Two exact commits are each reused by two targets. One repeated-commit group has
+different verdict vectors, and both groups have different duration vectors.
+These targets are dependent observations and may reflect environment or flaky
+behavior; grouped sensitivity analysis is required.
+
+The machine-readable audit record is stored in
+`configs/datasets/rtptorrent_littleproxy.yaml`.
 
 Sources:
 
@@ -174,18 +236,20 @@ Source:
 
 | Requirement | Defects4J 3.x | RTPTorrent 1.1 | ABB/NEUTRON |
 |---|---|---|---|
-| Controlled real faults | `Pass` | `Unknown` | `Gap` |
+| Controlled real faults | `Pass` | `Gap`; failure proxy only | `Gap` |
 | Longitudinal CI sequence | `Gap` | `Pass` | `Pass` |
 | Industrial provenance | `Not applicable` | `Not applicable` | `Pass` for ABB datasets |
-| Test-level verdicts | `Pass` | `Unknown` | `Pass` |
-| Historical failure sequence | `Conditional` | `Unknown` | `Pass` |
-| Test-level durations | `Conditional` | `Unknown` | `Pass` |
-| Binary coverage profiles | `Conditional` | `Unknown` | `Gap` |
-| Changed-entity information | `Pass` for fault-fix revisions | `Conditional` | `Gap` |
-| Stable test identifiers | `Pass` | `Unknown` | `Pass` |
-| Explicit fault mapping | `Pass` | `Unknown` | `Gap`; proxy only |
-| Flaky-test information | `Rejected` for flaky analysis | `Unknown` | `Unknown` |
-| Artifact license verified | `Conditional` | `Unknown` | `Unknown` |
+| Test-level verdicts | `Pass` | `Pass` at test-class level | `Pass` |
+| Historical failure sequence | `Conditional` | `Pass` with temporal constraints | `Pass` |
+| Test-level durations | `Conditional` | `Pass` with zero-value cleaning | `Pass` |
+| Binary coverage profiles | `Conditional` | `Gap`; replay required | `Gap` |
+| Changed-entity information | `Pass` for fault-fix revisions | `Pass` for file paths | `Gap` |
+| Stable test identifiers | `Pass` | `Pass` for LittleProxy class-level pilot | `Pass` |
+| Explicit fault mapping | `Pass` | `Gap`; failure proxy only | `Gap`; proxy only |
+| Explicit CI timestamps | `Not applicable` | `Gap` | `Conditional` |
+| Flaky-test information | `Rejected` for flaky analysis | `No labels`; repeated-run signals only | `Unknown` |
+| Artifact license verified | `Conditional` | `Unresolved` | `Unknown` |
+| Complete primary method | `Conditional` | `Blocked pending enrichment` | `Gap` |
 
 ## Provisional evaluation design
 
@@ -206,19 +270,28 @@ offline oracle unless it could have been available before selection.
 
 ### Track B: longitudinal CI evaluation
 
-Use an accepted longitudinal dataset to evaluate:
+Use RTPTorrent to evaluate:
 
 - historical failure rate;
-- failure recency;
+- failure recency under an explicitly declared ordering policy;
 - duration estimation;
-- chronological validation;
 - time-budget behavior;
 - failure detection over repeated target builds;
 - temporal stability;
 - decision overhead.
 
-RTPTorrent remains a candidate until artifact inspection confirms the
-required test-level fields.
+LittleProxy is accepted for the longitudinal and history-based tracks. It is
+not yet eligible for the complete primary method because binary coverage and
+strict CI completion timestamps are absent.
+
+The `62` untreated baseline jobs are failure-bearing evaluation targets.
+General-population conclusions must use the broader raw job history rather than
+presenting this target subset as representative of all builds.
+
+Strict leakage-safe chronology requires either authoritative external Travis
+timestamps or a controlled replay sequence. Ordering by build or job
+identifiers alone may be reported only as a declared surrogate and sensitivity
+condition.
 
 ### Track C: industrial external validation
 
@@ -310,14 +383,22 @@ Git stores only:
 
 ## Current decision
 
-No candidate has yet passed all mandatory gates for the complete method.
+Artifact-level inspection of RTPTorrent is complete for the LittleProxy pilot.
+No single candidate currently supports every component of the complete method.
 
-The next decision point occurs after artifact-level inspection of RTPTorrent
-and NEUTRON, followed by a minimal Defects4J extraction pilot.
+The evaluation therefore uses complementary tracks:
 
-Until then:
+- Defects4J remains the controlled real-fault and coverage candidate;
+- RTPTorrent is accepted as the longitudinal real-world open-source CI
+  candidate;
+- ABB/NEUTRON remains the industrial-history external-validation candidate.
 
-- Defects4J remains the controlled real-fault candidate;
-- RTPTorrent remains the longitudinal open-source CI candidate;
-- ABB/NEUTRON remains the industrial-history candidate;
-- the final longitudinal dataset remains an open protocol decision.
+RTPTorrent must not be described as industrial. Its failures must not be
+described as independently identified faults.
+
+The next feasibility gate is a controlled LittleProxy replay that produces
+real per-test binary coverage with JaCoCo. If the replay succeeds, enriched
+RTPTorrent may support the complete clustering and outlier-retention pipeline.
+If it fails, RTPTorrent remains a history/change/budget track and the complete
+coverage-aware method is evaluated on Defects4J or another reproducible
+coverage-bearing subject.
