@@ -1,5 +1,11 @@
 """Validated data contracts for regression test selection."""
 
+from outlier_aware_rts.data.artifact import (
+    DEFAULT_AUDIT_CHUNK_SIZE,
+    ZipArtifactAudit,
+    audit_zip_artifact,
+    verify_zip_integrity,
+)
 from outlier_aware_rts.data.coverage import CoverageMatrix
 from outlier_aware_rts.data.models import (
     SCHEMA_VERSION,
@@ -9,9 +15,13 @@ from outlier_aware_rts.data.models import (
 )
 
 __all__ = [
+    "DEFAULT_AUDIT_CHUNK_SIZE",
     "SCHEMA_VERSION",
     "BuildContext",
     "CoverageMatrix",
     "TestCaseFeatures",
     "TestCaseOutcome",
+    "ZipArtifactAudit",
+    "audit_zip_artifact",
+    "verify_zip_integrity",
 ]
