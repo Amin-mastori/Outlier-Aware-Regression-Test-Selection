@@ -49,6 +49,7 @@ if not arguments or arguments[0] != "run":
 mode = os.environ.get("FAKE_DOCKER_MODE", "success")
 if mode == "fail-run":
     raise SystemExit(91)
+is_skipped = mode == "skipped"
 
 volumes: dict[str, Path] = {}
 for index, argument in enumerate(arguments):
@@ -85,6 +86,12 @@ surefire_xml = (
     f'  <testcase classname="{test_name}" name="fixture" time="0.25"/>\\n'
     "</testsuite>\\n"
 )
+if is_skipped:
+    surefire_xml = (
+        surefire_xml.replace('skipped="0"', 'skipped="1"')
+        .replace("/>", "><skipped/></testcase>")
+    )
+
 (surefire_directory / f"TEST-{test_name}.xml").write_text(
     surefire_xml,
     encoding="utf-8",
@@ -126,6 +133,15 @@ jacoco_xml = (
     '  <counter type="CLASS" missed="0" covered="1"/>\\n'
     "</report>\\n"
 )
+if is_skipped:
+    jacoco_xml = jacoco_xml.replace(
+        'missed="0" covered="1"',
+        'missed="1" covered="0"',
+    ).replace(
+        'mi="0" ci="1"',
+        'mi="1" ci="0"',
+    )
+
 (jacoco_directory / "jacoco.xml").write_text(
     jacoco_xml,
     encoding="utf-8",
@@ -360,7 +376,7 @@ def test_execute_publishes_validated_atomic_evidence(tmp_path: Path) -> None:
     assert "replay_skipped_cases: 0" in completed.stdout
     assert "execution_complete: true" in completed.stdout
     assert completed.stderr == ""
-    assert result["schema_version"] == 2
+    assert result["schema_version"] == 3
     assert result["status"] == "complete"
     assert result["java_tool_options"] == DEFAULT_JAVA_TOOL_OPTIONS
     assert result["manifest_case"]["test_name"] == "org.example.AlphaTest"
@@ -489,6 +505,54 @@ def test_execute_marks_outcome_mismatch_ineligible(tmp_path: Path) -> None:
     assert result["outcome_matches_manifest"] is False
     assert result["coverage_eligible"] is False
     assert "replay_outcome_matches_manifest: 000-alpha false" in completed.stdout
+    assert "replay_coverage_eligible: 000-alpha false" in completed.stdout
+    assert completed.stderr == ""
+
+
+def test_execute_marks_zero_coverage_ineligible(tmp_path: Path) -> None:
+    fixture = _create_fixture(tmp_path)
+    _write_manifest(
+        fixture.manifest_path,
+        [
+            {
+                "index": "0",
+                "test_name": "org.example.AlphaTest",
+                "source_path": ("src/test/java/org/example/AlphaTest.java"),
+                "recorded_duration_seconds": "0.25",
+                "recorded_test_methods": "1",
+                "recorded_failures": "0",
+                "recorded_errors": "0",
+                "recorded_skipped": "1",
+                "recorded_failed": "False",
+            },
+        ],
+    )
+
+    completed = _run_cli(
+        fixture,
+        "--execute",
+        "--limit",
+        "1",
+        fake_mode="skipped",
+    )
+
+    assert completed.returncode == 0, completed.stderr
+
+    result_path = fixture.output_directory / "000-alpha/result.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+
+    assert result["schema_version"] == 3
+    assert result["status"] == "complete"
+    assert result["surefire"]["tests"] == 1
+    assert result["surefire"]["skipped"] == 1
+    assert result["surefire"]["failed"] is False
+    assert result["coverage"]["n_tests"] == 1
+    assert result["coverage"]["n_entities"] == 1
+    assert result["coverage"]["covered_entities"] == 0
+    assert result["coverage"]["jacoco_exec_bytes"] > 0
+    assert result["outcome_matches_manifest"] is True
+    assert result["coverage_eligible"] is False
+    assert "replay_outcome_matches_manifest: 000-alpha true" in completed.stdout
     assert "replay_coverage_eligible: 000-alpha false" in completed.stdout
     assert completed.stderr == ""
 

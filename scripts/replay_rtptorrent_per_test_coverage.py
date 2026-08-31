@@ -32,7 +32,7 @@ DEFAULT_REPLAY_IMAGE = (
 )
 DEFAULT_MAVEN_CACHE_VOLUME = "dbscan-rts-rtptorrent-maven-cache"
 DEFAULT_JACOCO_VERSION = "0.8.12"
-REPLAY_RESULT_SCHEMA_VERSION = 2
+REPLAY_RESULT_SCHEMA_VERSION = 3
 DEFAULT_JAVA_TOOL_OPTIONS = (
     "-Djdk.tls.client.protocols=TLSv1.2 "
     "-Djdk.tls.server.protocols=TLSv1.2 "
@@ -41,7 +41,7 @@ DEFAULT_JAVA_TOOL_OPTIONS = (
 DEFAULT_REPLAY_ROOT = REPOSITORY_ROOT / "data/interim/rtptorrent/1.1/replays" / DEFAULT_JOB_ID
 DEFAULT_MANIFEST_PATH = DEFAULT_REPLAY_ROOT / "per-test-coverage/inputs/test-classes.csv"
 DEFAULT_WORKTREE_PATH = REPOSITORY_ROOT / "data/interim/rtptorrent/1.1/worktrees" / DEFAULT_JOB_ID
-DEFAULT_OUTPUT_DIRECTORY = DEFAULT_REPLAY_ROOT / "per-test-coverage/runs-v2-tls12"
+DEFAULT_OUTPUT_DIRECTORY = DEFAULT_REPLAY_ROOT / "per-test-coverage/runs-v3-tls12"
 _ORIGINAL_ARGLINE = "<argLine>-Xmx1g -XX:MaxPermSize=256m</argLine>"
 _JACOCO_ARGLINE = "<argLine>@{argLine} -Xmx1g -XX:MaxPermSize=256m</argLine>"
 
@@ -337,6 +337,22 @@ def _outcome_matches_manifest(
     )
 
 
+def _coverage_is_eligible(
+    *,
+    outcome_matches_manifest: bool,
+    coverage: dict[str, object],
+) -> bool:
+    """Require outcome reproduction and at least one covered entity."""
+
+    covered_entities = coverage.get("covered_entities")
+    return (
+        outcome_matches_manifest
+        and isinstance(covered_entities, int)
+        and not isinstance(covered_entities, bool)
+        and covered_entities > 0
+    )
+
+
 def _is_complete(
     directory: Path,
     case: PerTestCoverageCase,
@@ -385,13 +401,22 @@ def _is_complete(
     if not isinstance(surefire, dict):
         return False
 
+    coverage = loaded.get("coverage")
+    if not isinstance(coverage, dict):
+        return False
+
     outcome_matches_manifest = _outcome_matches_manifest(
         case,
         surefire,
     )
     if loaded.get("outcome_matches_manifest") != outcome_matches_manifest:
         return False
-    if loaded.get("coverage_eligible") != outcome_matches_manifest:
+
+    coverage_eligible = _coverage_is_eligible(
+        outcome_matches_manifest=outcome_matches_manifest,
+        coverage=coverage,
+    )
+    if loaded.get("coverage_eligible") != coverage_eligible:
         return False
 
     required_paths = (
@@ -724,6 +749,10 @@ def _execute_case(
             case,
             surefire,
         )
+        coverage_eligible = _coverage_is_eligible(
+            outcome_matches_manifest=outcome_matches_manifest,
+            coverage=coverage,
+        )
 
         finished_at = datetime.now(UTC)
         result = {
@@ -739,7 +768,7 @@ def _execute_case(
             "docker_command": list(command),
             "maven_exit_code": completed.returncode,
             "outcome_matches_manifest": outcome_matches_manifest,
-            "coverage_eligible": outcome_matches_manifest,
+            "coverage_eligible": coverage_eligible,
             "certificate_mutated_and_restored": certificate_changed,
             "started_at_utc": started_at.isoformat(),
             "finished_at_utc": finished_at.isoformat(),
@@ -771,7 +800,7 @@ def _execute_case(
     print(
         "replay_coverage_eligible:",
         case.output_key,
-        str(outcome_matches_manifest).lower(),
+        str(coverage_eligible).lower(),
         flush=True,
     )
     print("replay_completed:", case.output_key, flush=True)
