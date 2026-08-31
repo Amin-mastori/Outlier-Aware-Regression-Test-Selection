@@ -1,0 +1,232 @@
+schema_version: 1
+
+dataset:
+  id: rtptorrent-1.1
+  name: RTPTorrent
+  version: "1.1"
+  release_date: 2020-09-23
+  provenance: real_world_open_source_ci
+  industrial: false
+  source:
+    zenodo_url: https://zenodo.org/records/4046180
+    dataset_doi: 10.5281/zenodo.4046180
+    paper_doi: 10.1145/3379597.3387458
+    upstream_sources:
+      - TravisTorrent
+      - GHTorrent
+
+artifact:
+  filename: rtp-torrent-v11.zip
+  repository_relative_path: data/external/rtptorrent/1.1/rtp-torrent-v11.zip
+  size_bytes: 5016963482
+  md5: 1f7fa822b0cf155bd007a94d1a24a336
+  sha256: bff52563d75aee2f4bab9693188cdefbfd887dc4bcf63395d49eaff1ecf7b6c1
+  zip_members: 2883
+  zip_total_uncompressed_bytes: 7417224205
+  zip_total_compressed_bytes: 5016234884
+  zip_integrity: passed
+  published_md5_match: true
+  tracked_in_git: false
+
+archived_readme:
+  member: rtp-torrent/readme.md
+  size_bytes: 4700
+  sha256: 1952297caf9c51102b3abbd138abf1359b58465906901ddafdfa4ae998d5c458
+  declares_version: true
+  declares_test_granularity: true
+  declares_duration_unit: true
+  declares_license: false
+
+licensing:
+  status: unresolved
+  reason: no_license_identifier_in_archived_readme_or_separate_license_member
+  required_before_redistribution: true
+
+subject:
+  id: adamfisk-littleproxy
+  owner: adamfisk
+  project: LittleProxy
+  language: Java
+  archive_root: rtp-torrent/adamfisk@LittleProxy
+  raw_results_member: rtp-torrent/adamfisk@LittleProxy/adamfisk@LittleProxy.csv
+  patches_member: rtp-torrent/adamfisk@LittleProxy/adamfisk@LittleProxy-patches.csv
+  baseline_member: rtp-torrent/adamfisk@LittleProxy/baseline/LittleProxy@untreated.csv
+  job_commit_mapping_member: rtp-torrent/tr_all_built_commits.csv
+  archived_git_member: rtp-torrent/repo/adamfisk@LittleProxy
+  test_identifier_granularity: java_test_class
+  duration_unit: seconds
+
+archive_schema_audit:
+  csv_members_scanned: 275
+  unreadable_csv_members: 0
+  members_with_duration: 213
+  temporal_column_patterns: 0
+  explicit_ci_start_or_finish_timestamp: false
+
+raw_execution_audit:
+  execution_rows: 15799
+  distinct_jobs: 581
+  distinct_test_classes: 52
+  raw_failure_jobs: 77
+  mapped_raw_jobs: 431
+  failure_jobs_without_commit_mapping: 15
+  failure_job_ids_without_commit_mapping:
+    - 2286063
+    - 2288526
+    - 2290276
+    - 2290433
+    - 2291195
+    - 2291223
+    - 2328628
+    - 3613936
+    - 3614023
+    - 3614170
+    - 73757226
+    - 73758553
+    - 98569154
+    - 116475096
+    - 132109921
+  duration_available: true
+  zero_duration_observations_present: true
+  duplicate_job_test_observations_present: true
+
+target_definition:
+  source: untreated_baseline
+  rule: failure_bearing_jobs_with_at_least_one_valid_job_commit_mapping
+  target_jobs: 62
+  distinct_target_test_classes: 48
+  mapped_failure_jobs: 62
+  baseline_equals_mapped_failure_jobs: true
+  expected_targets_absent_from_baseline: 0
+  unexpected_baseline_targets: 0
+  target_outcome_selected_sample: true
+  permitted_use:
+    - failure_detection_evaluation
+    - longitudinal_history_analysis
+    - change_aware_pilot_after_coverage_enrichment
+  prohibited_interpretation:
+    - unbiased_population_of_all_ci_jobs
+    - independent_real_fault_benchmark
+
+job_commit_mapping_audit:
+  mapping_rows_for_raw_jobs: 553
+  unique_mapping_pairs_for_raw_jobs: 553
+  duplicate_mapping_pairs_for_raw_jobs: 0
+  target_jobs_with_mapping: 62
+  target_jobs_without_mapping: 0
+  distinct_target_commits: 68
+  commits_per_target_distribution:
+    "1": 56
+    "2": 4
+    "3": 2
+  multi_commit_targets: 6
+  maximum_commits_per_target: 3
+
+change_set_audit:
+  target_patch_rows_before_deduplication: 181
+  duplicate_commit_path_pairs: 5
+  target_patch_pairs_after_deduplication: 176
+  distinct_changed_paths: 59
+  targets_with_empty_change_set: 0
+  paths_per_target:
+    minimum: 1
+    first_quartile: 1.0
+    median: 1.0
+    third_quartile: 2.0
+    maximum: 25
+  commits_reused_by_multiple_targets: 2
+  repeated_exact_commit_groups: 2
+  repeated_exact_change_path_groups: 5
+  dataset_native_contract:
+    basis: first_parent_diff
+    merge_parent_policy: first_parent
+    rename_policy: destination_path_only
+    duplicate_pairs_must_be_removed: true
+  git_comparison:
+    non_merge_commits: 61
+    merge_commits: 7
+    exact_first_parent_matches_without_rename_normalization: 66
+    mismatches_without_rename_normalization: 2
+    mismatches_explained_by_rename_source_paths: true
+    mismatching_commits:
+      - 6c08883b3e0ac4e352ada2ff4881bb56de3e64db
+      - ebcf7047777356e16cc19f69af6d07f661947cb5
+
+archived_repository_audit:
+  extracted_members: 28
+  extracted_uncompressed_bytes: 7987332
+  bare_repository: true
+  full_fsck: passed
+  git_objects: 13563
+  packs: 1
+  garbage_objects: 0
+  target_commits_audited: 68
+  target_commits_resolved: 68
+  missing_target_commits: 0
+  wrong_object_types: 0
+  target_merge_commits: 7
+  target_root_commits: 0
+  author_timestamp_min: "2012-08-29T12:19:36-07:00"
+  author_timestamp_max: "2016-05-28T11:11:04-07:00"
+  committer_timestamp_min: "2012-08-29T12:19:36-07:00"
+  committer_timestamp_max: "2016-05-28T11:11:04-07:00"
+
+repeated_target_audit:
+  exact_commit_groups: 2
+  groups:
+    - commit: 8cfcaee22146633aa626a97d612be49d5e92cc96
+      jobs:
+        - 12651632
+        - 12651633
+      same_test_set: true
+      same_status_vector: false
+      same_duration_vector: false
+    - commit: 34349a2d20a08918d35a68fd670215f650e612b9
+      jobs:
+        - 133623186
+        - 133623197
+      same_test_set: true
+      same_status_vector: true
+      same_duration_vector: false
+  interpretation: repeated_commit_targets_are_dependent_and_may_capture_environmental_or_flaky_variation
+
+feature_support:
+  stable_test_class_identifiers: supported_for_pilot
+  historical_failure: supported
+  failure_recency:
+    status: conditional
+    limitation: no_explicit_ci_start_or_finish_timestamp
+  estimated_execution_cost:
+    status: supported_with_cleaning
+    source: strictly_pre_target_positive_duration_history
+  changed_file_paths: supported
+  direct_test_to_change_impact:
+    status: missing
+    required_enrichment: historical_test_level_coverage
+  binary_test_to_code_coverage:
+    status: missing
+    required_enrichment: controlled_replay_with_jacoco
+  independent_fault_identifiers:
+    status: missing
+    allowed_label: failure_proxy
+
+leakage_constraints:
+  target_verdict_as_feature: forbidden
+  target_observed_duration_as_feature: forbidden
+  same_build_jobs_as_completed_history: forbidden
+  target_coverage_from_full_suite_as_online_feature: forbidden
+  parameter_tuning_on_target_outcomes: forbidden
+  target_outcomes_for_evaluation_only: true
+
+eligibility:
+  longitudinal_open_source_ci_track: accepted
+  history_only_ablation: accepted_with_constraints
+  change_aware_track: conditional_on_coverage_enrichment
+  full_primary_method: blocked_pending_coverage_and_chronology_enrichment
+  independent_real_fault_evaluation: not_supported
+  industrial_external_validation: not_supported
+
+next_gate:
+  name: littleproxy_controlled_coverage_replay
+  objective: produce_real_per_test_binary_coverage_without_using_target_outcomes_for_selection
+  required_before_scaling: true

@@ -50,15 +50,38 @@ selection:
     - 0.30
     - 0.50
     - 0.80
-  outlier_policy: provisional
+  outlier_policy: score_before_budget_selection
+  automatic_outlier_deletion: forbidden
 
 risk:
   features:
     - failure_history
     - failure_recency
     - change_impact
+  score_scope: all_candidates
+  outlier_scoring: required
   weight_strategy: validation
   fixed_thresholds: null
+  variants:
+    primary:
+      name: intrinsic_cost_separated
+      formula: FH+RF+CI
+      execution_cost_handling: hard_budget_only
+    required_cost_aware:
+      name: cost_penalized_outlier_retention
+      formula: FH+RF+CI-EC
+      execution_cost_handling: score_and_hard_budget
+  execution_cost:
+    source: pre_target_estimated_duration
+    normalization: validation_history
+    target_observed_duration_allowed: false
+  required_ablations:
+    - delete_all_outliers
+    - retain_all_outliers_without_scoring
+    - without_execution_cost
+    - without_failure_history
+    - without_failure_recency
+    - without_change_impact
 
 evaluation:
   stochastic_repetitions: 30
