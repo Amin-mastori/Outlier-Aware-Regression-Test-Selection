@@ -12,17 +12,19 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import cast
 
-from scipy.sparse import csr_matrix, load_npz, save_npz
+from scipy.sparse import save_npz
 
 from outlier_aware_rts.data import (
+    COVERAGE_ARTIFACT_SCHEMA_VERSION,
     CoverageMatrix,
     PerTestCoverageCase,
     build_jacoco_line_coverage_matrix,
+    load_coverage_artifact,
     load_per_test_coverage_manifest,
 )
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-ARTIFACT_SCHEMA_VERSION = 1
+ARTIFACT_SCHEMA_VERSION = COVERAGE_ARTIFACT_SCHEMA_VERSION
 REPLAY_RESULT_SCHEMA_VERSION = 3
 
 DEFAULT_JOB_ID = "job-133623203"
@@ -538,38 +540,6 @@ def _build_plan(
     )
 
 
-def _serialized_matrix_matches(
-    directory: Path,
-    coverage: CoverageMatrix,
-) -> bool:
-    """Return whether serialized identifiers and CSR data match."""
-
-    test_ids: object = json.loads(
-        (directory / "test-ids.json").read_text(
-            encoding="utf-8",
-        ),
-    )
-    entity_ids: object = json.loads(
-        (directory / "entity-ids.json").read_text(
-            encoding="utf-8",
-        ),
-    )
-
-    if test_ids != list(coverage.test_ids):
-        return False
-    if entity_ids != list(coverage.entity_ids):
-        return False
-
-    loaded = csr_matrix(
-        load_npz(directory / "matrix.npz"),
-    )
-    return (
-        loaded.shape == coverage.matrix.shape
-        and loaded.dtype == coverage.matrix.dtype
-        and (loaded != coverage.matrix).nnz == 0
-    )
-
-
 def _is_complete(
     directory: Path,
     plan: _MaterializationPlan,
@@ -578,10 +548,11 @@ def _is_complete(
 
     if not directory.is_dir():
         return False
-    if not _verify_checksums(directory):
-        return False
 
     try:
+        loaded = load_coverage_artifact(
+            directory,
+        )
         if (
             _load_json_object(
                 directory / "metadata.json",
@@ -590,9 +561,12 @@ def _is_complete(
         ):
             return False
 
-        return _serialized_matrix_matches(
-            directory,
-            plan.coverage,
+        return (
+            loaded.coverage.test_ids == plan.coverage.test_ids
+            and loaded.coverage.entity_ids == plan.coverage.entity_ids
+            and loaded.coverage.matrix.shape == plan.coverage.matrix.shape
+            and loaded.coverage.matrix.dtype == plan.coverage.matrix.dtype
+            and (loaded.coverage.matrix != plan.coverage.matrix).nnz == 0
         )
     except Exception:
         return False
