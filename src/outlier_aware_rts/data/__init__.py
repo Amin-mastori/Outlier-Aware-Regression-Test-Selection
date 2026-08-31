@@ -16,16 +16,24 @@ from outlier_aware_rts.data.models import (
     TestCaseFeatures,
     TestCaseOutcome,
 )
+from outlier_aware_rts.data.per_test import (
+    PerTestCoverageCase,
+    PerTestCoverageManifest,
+    load_per_test_coverage_manifest,
+)
 
 __all__ = [
     "DEFAULT_AUDIT_CHUNK_SIZE",
     "SCHEMA_VERSION",
     "BuildContext",
     "CoverageMatrix",
+    "PerTestCoverageCase",
+    "PerTestCoverageManifest",
     "TestCaseFeatures",
     "TestCaseOutcome",
     "ZipArtifactAudit",
     "audit_zip_artifact",
     "build_jacoco_line_coverage_matrix",
+    "load_per_test_coverage_manifest",
     "verify_zip_integrity",
 ]
