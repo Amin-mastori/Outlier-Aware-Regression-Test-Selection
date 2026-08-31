@@ -7,6 +7,9 @@ from outlier_aware_rts.data.artifact import (
     verify_zip_integrity,
 )
 from outlier_aware_rts.data.coverage import CoverageMatrix
+from outlier_aware_rts.data.jacoco import (
+    build_jacoco_line_coverage_matrix,
+)
 from outlier_aware_rts.data.models import (
     SCHEMA_VERSION,
     BuildContext,
@@ -23,5 +26,6 @@ __all__ = [
     "TestCaseOutcome",
     "ZipArtifactAudit",
     "audit_zip_artifact",
+    "build_jacoco_line_coverage_matrix",
     "verify_zip_integrity",
 ]
