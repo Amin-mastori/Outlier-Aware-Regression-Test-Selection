@@ -26,6 +26,12 @@ FIELDS = (
 )
 ORIGINAL_POM = "<project>\n  <argLine>-Xmx1g -XX:MaxPermSize=256m</argLine>\n</project>\n"
 OVERLAY_POM = "<project>\n  <argLine>@{argLine} -Xmx1g -XX:MaxPermSize=256m</argLine>\n</project>\n"
+DEFAULT_JAVA_TOOL_OPTIONS = (
+    "-Djdk.tls.client.protocols=TLSv1.2 "
+    "-Djdk.tls.server.protocols=TLSv1.2 "
+    "-Dhttps.protocols=TLSv1.2"
+)
+ALTERNATE_JAVA_TOOL_OPTIONS = "-Djdk.tls.client.protocols=TLSv1.1"
 FAKE_DOCKER_SCRIPT = """#!/usr/bin/env python3
 from __future__ import annotations
 
@@ -327,6 +333,7 @@ def test_plan_validates_and_selects_contiguous_window(
     assert "001-beta" in completed.stdout
     assert "plan_case: 0" not in completed.stdout
     assert "preflight_valid: true" in completed.stdout
+    assert f"java_tool_options: {DEFAULT_JAVA_TOOL_OPTIONS}" in completed.stdout
     assert completed.stderr == ""
     assert not fixture.output_directory.exists()
 
@@ -353,12 +360,23 @@ def test_execute_publishes_validated_atomic_evidence(tmp_path: Path) -> None:
     assert "replay_skipped_cases: 0" in completed.stdout
     assert "execution_complete: true" in completed.stdout
     assert completed.stderr == ""
+    assert result["schema_version"] == 2
     assert result["status"] == "complete"
+    assert result["java_tool_options"] == DEFAULT_JAVA_TOOL_OPTIONS
     assert result["manifest_case"]["test_name"] == "org.example.AlphaTest"
     assert result["surefire"]["tests"] == 1
     assert result["coverage"]["n_tests"] == 1
     assert result["coverage"]["covered_entities"] == 1
+    assert result["outcome_matches_manifest"] is True
+    assert result["coverage_eligible"] is True
     assert result["certificate_mutated_and_restored"] is True
+    assert "replay_outcome_matches_manifest: 000-alpha true" in completed.stdout
+    assert "replay_coverage_eligible: 000-alpha true" in completed.stdout
+
+    java_options_argument = f"JAVA_TOOL_OPTIONS={DEFAULT_JAVA_TOOL_OPTIONS}"
+    java_options_index = result["docker_command"].index(java_options_argument)
+    assert result["docker_command"][java_options_index - 1] == "--env"
+
     assert (fixture.worktree / "littleproxy_cert").read_text(
         encoding="utf-8"
     ) == "committed certificate\n"
@@ -401,6 +419,78 @@ def test_execute_resumes_by_skipping_complete_evidence(tmp_path: Path) -> None:
     assert "replay_skipped_cases: 1" in resumed.stdout
     assert "execution_complete: true" in resumed.stdout
     assert resumed.stderr == ""
+
+
+def test_resume_rejects_changed_java_tool_options(tmp_path: Path) -> None:
+    fixture = _create_fixture(tmp_path)
+    first = _run_cli(
+        fixture,
+        "--execute",
+        "--limit",
+        "1",
+    )
+    assert first.returncode == 0
+
+    result_path = fixture.output_directory / "000-alpha/result.json"
+    original_result = result_path.read_text(encoding="utf-8")
+
+    resumed = _run_cli(
+        fixture,
+        "--execute",
+        "--limit",
+        "1",
+        f"--java-tool-options={ALTERNATE_JAVA_TOOL_OPTIONS}",
+        fake_mode="fail-run",
+    )
+
+    assert resumed.returncode == 1
+    assert "incomplete or invalid final replay directory exists" in resumed.stderr
+    assert "replay_skipped_complete" not in resumed.stdout
+    assert "Traceback" not in resumed.stderr
+    assert result_path.read_text(encoding="utf-8") == original_result
+
+
+def test_execute_marks_outcome_mismatch_ineligible(tmp_path: Path) -> None:
+    fixture = _create_fixture(tmp_path)
+    _write_manifest(
+        fixture.manifest_path,
+        [
+            {
+                "index": "0",
+                "test_name": "org.example.AlphaTest",
+                "source_path": ("src/test/java/org/example/AlphaTest.java"),
+                "recorded_duration_seconds": "0.25",
+                "recorded_test_methods": "1",
+                "recorded_failures": "1",
+                "recorded_errors": "0",
+                "recorded_skipped": "0",
+                "recorded_failed": "True",
+            },
+        ],
+    )
+
+    completed = _run_cli(
+        fixture,
+        "--execute",
+        "--limit",
+        "1",
+    )
+
+    assert completed.returncode == 0, completed.stderr
+
+    result_path = fixture.output_directory / "000-alpha/result.json"
+    result = json.loads(result_path.read_text(encoding="utf-8"))
+
+    assert result["status"] == "complete"
+    assert result["manifest_case"]["recorded_failures"] == 1
+    assert result["manifest_case"]["recorded_failed"] is True
+    assert result["surefire"]["failures"] == 0
+    assert result["surefire"]["failed"] is False
+    assert result["outcome_matches_manifest"] is False
+    assert result["coverage_eligible"] is False
+    assert "replay_outcome_matches_manifest: 000-alpha false" in completed.stdout
+    assert "replay_coverage_eligible: 000-alpha false" in completed.stdout
+    assert completed.stderr == ""
 
 
 def test_execute_refuses_corrupted_final_evidence(tmp_path: Path) -> None:

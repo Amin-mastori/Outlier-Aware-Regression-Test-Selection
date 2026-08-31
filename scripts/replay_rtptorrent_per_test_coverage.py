@@ -1,4 +1,4 @@
-"""Plan deterministic per-test JaCoCo replays for RTPTorrent LittleProxy."""
+"""Plan and execute deterministic per-test JaCoCo replays for RTPTorrent."""
 
 from __future__ import annotations
 
@@ -32,10 +32,16 @@ DEFAULT_REPLAY_IMAGE = (
 )
 DEFAULT_MAVEN_CACHE_VOLUME = "dbscan-rts-rtptorrent-maven-cache"
 DEFAULT_JACOCO_VERSION = "0.8.12"
+REPLAY_RESULT_SCHEMA_VERSION = 2
+DEFAULT_JAVA_TOOL_OPTIONS = (
+    "-Djdk.tls.client.protocols=TLSv1.2 "
+    "-Djdk.tls.server.protocols=TLSv1.2 "
+    "-Dhttps.protocols=TLSv1.2"
+)
 DEFAULT_REPLAY_ROOT = REPOSITORY_ROOT / "data/interim/rtptorrent/1.1/replays" / DEFAULT_JOB_ID
 DEFAULT_MANIFEST_PATH = DEFAULT_REPLAY_ROOT / "per-test-coverage/inputs/test-classes.csv"
 DEFAULT_WORKTREE_PATH = REPOSITORY_ROOT / "data/interim/rtptorrent/1.1/worktrees" / DEFAULT_JOB_ID
-DEFAULT_OUTPUT_DIRECTORY = DEFAULT_REPLAY_ROOT / "per-test-coverage/runs"
+DEFAULT_OUTPUT_DIRECTORY = DEFAULT_REPLAY_ROOT / "per-test-coverage/runs-v2-tls12"
 _ORIGINAL_ARGLINE = "<argLine>-Xmx1g -XX:MaxPermSize=256m</argLine>"
 _JACOCO_ARGLINE = "<argLine>@{argLine} -Xmx1g -XX:MaxPermSize=256m</argLine>"
 
@@ -56,6 +62,17 @@ def _positive_integer(value: str) -> int:
     if parsed <= 0:
         raise argparse.ArgumentTypeError("value must be a positive integer")
     return parsed
+
+
+def _non_empty_text(value: str) -> str:
+    """Normalize and require one non-empty command-line string."""
+
+    normalized = value.strip()
+    if not normalized:
+        raise argparse.ArgumentTypeError(
+            "value must contain non-whitespace characters",
+        )
+    return normalized
 
 
 def _run_text(
@@ -305,6 +322,21 @@ def _verify_checksums(directory: Path) -> bool:
     )
 
 
+def _outcome_matches_manifest(
+    case: PerTestCoverageCase,
+    surefire: dict[str, object],
+) -> bool:
+    """Return whether observed Surefire outcomes reproduce the manifest."""
+
+    return (
+        surefire.get("tests") == case.recorded_test_methods
+        and surefire.get("failures") == case.recorded_failures
+        and surefire.get("errors") == case.recorded_errors
+        and surefire.get("skipped") == case.recorded_skipped
+        and surefire.get("failed") == case.recorded_failed
+    )
+
+
 def _is_complete(
     directory: Path,
     case: PerTestCoverageCase,
@@ -314,6 +346,7 @@ def _is_complete(
     replay_image: str,
     maven_cache_volume: str,
     jacoco_version: str,
+    java_tool_options: str,
 ) -> bool:
     """Recognize a complete, configuration-matching replay for resume."""
 
@@ -332,19 +365,33 @@ def _is_complete(
         return False
 
     expected_values: dict[str, object] = {
-        "schema_version": 1,
+        "schema_version": REPLAY_RESULT_SCHEMA_VERSION,
         "status": "complete",
         "subject_commit": expected_commit,
         "job_id": job_id,
         "replay_image": replay_image,
         "maven_cache_volume": maven_cache_volume,
         "jacoco_version": jacoco_version,
+        "java_tool_options": java_tool_options,
         "manifest_case": _case_metadata(case),
     }
     if any(
         loaded.get(field_name) != expected_value
         for field_name, expected_value in expected_values.items()
     ):
+        return False
+
+    surefire = loaded.get("surefire")
+    if not isinstance(surefire, dict):
+        return False
+
+    outcome_matches_manifest = _outcome_matches_manifest(
+        case,
+        surefire,
+    )
+    if loaded.get("outcome_matches_manifest") != outcome_matches_manifest:
+        return False
+    if loaded.get("coverage_eligible") != outcome_matches_manifest:
         return False
 
     required_paths = (
@@ -368,6 +415,7 @@ def _docker_command(
     replay_image: str,
     maven_cache_volume: str,
     jacoco_version: str,
+    java_tool_options: str,
 ) -> tuple[str, ...]:
     """Build the exact shell-free Docker and Maven replay command."""
 
@@ -383,6 +431,8 @@ def _docker_command(
         "LANG=C.UTF-8",
         "--env",
         "LC_ALL=C.UTF-8",
+        "--env",
+        f"JAVA_TOOL_OPTIONS={java_tool_options}",
         "--volume",
         f"{worktree}:/workspace",
         "--volume",
@@ -586,6 +636,7 @@ def _execute_case(
     replay_image: str,
     maven_cache_volume: str,
     jacoco_version: str,
+    java_tool_options: str,
 ) -> str:
     """Execute, validate, and atomically publish one test-class replay."""
 
@@ -599,6 +650,7 @@ def _execute_case(
             replay_image=replay_image,
             maven_cache_volume=maven_cache_volume,
             jacoco_version=jacoco_version,
+            java_tool_options=java_tool_options,
         ):
             print("replay_skipped_complete:", case.output_key, flush=True)
             return "skipped"
@@ -625,6 +677,7 @@ def _execute_case(
         replay_image=replay_image,
         maven_cache_volume=maven_cache_volume,
         jacoco_version=jacoco_version,
+        java_tool_options=java_tool_options,
     )
     started_at = datetime.now(UTC)
     started_monotonic = time.perf_counter()
@@ -667,19 +720,26 @@ def _execute_case(
             manifest,
             expected_commit=expected_commit,
         )
+        outcome_matches_manifest = _outcome_matches_manifest(
+            case,
+            surefire,
+        )
 
         finished_at = datetime.now(UTC)
         result = {
-            "schema_version": 1,
+            "schema_version": REPLAY_RESULT_SCHEMA_VERSION,
             "status": "complete",
             "subject_commit": expected_commit,
             "job_id": job_id,
             "replay_image": replay_image,
             "maven_cache_volume": maven_cache_volume,
             "jacoco_version": jacoco_version,
+            "java_tool_options": java_tool_options,
             "manifest_case": _case_metadata(case),
             "docker_command": list(command),
             "maven_exit_code": completed.returncode,
+            "outcome_matches_manifest": outcome_matches_manifest,
+            "coverage_eligible": outcome_matches_manifest,
             "certificate_mutated_and_restored": certificate_changed,
             "started_at_utc": started_at.isoformat(),
             "finished_at_utc": finished_at.isoformat(),
@@ -702,6 +762,18 @@ def _execute_case(
             f"replay failed; incomplete evidence retained at {result_directory}",
         ) from error
 
+    print(
+        "replay_outcome_matches_manifest:",
+        case.output_key,
+        str(outcome_matches_manifest).lower(),
+        flush=True,
+    )
+    print(
+        "replay_coverage_eligible:",
+        case.output_key,
+        str(outcome_matches_manifest).lower(),
+        flush=True,
+    )
     print("replay_completed:", case.output_key, flush=True)
     return "completed"
 
@@ -753,6 +825,15 @@ def _parse_arguments(
         default=DEFAULT_JACOCO_VERSION,
     )
     parser.add_argument(
+        "--java-tool-options",
+        type=_non_empty_text,
+        default=DEFAULT_JAVA_TOOL_OPTIONS,
+        help=(
+            "Pinned compatibility options applied to every Java process "
+            "inside the replay container."
+        ),
+    )
+    parser.add_argument(
         "--start-index",
         type=_non_negative_integer,
         default=0,
@@ -785,6 +866,7 @@ def _run(arguments: argparse.Namespace) -> int:
     replay_image = cast(str, arguments.replay_image)
     maven_cache_volume = cast(str, arguments.maven_cache_volume)
     jacoco_version = cast(str, arguments.jacoco_version)
+    java_tool_options = cast(str, arguments.java_tool_options)
     plan = cast(bool, arguments.plan)
     execute = cast(bool, arguments.execute)
 
@@ -822,6 +904,7 @@ def _run(arguments: argparse.Namespace) -> int:
     print("replay_image:", replay_image)
     print("maven_cache_volume:", maven_cache_volume)
     print("jacoco_version:", jacoco_version)
+    print("java_tool_options:", java_tool_options)
 
     for case in selected_cases:
         print(
@@ -855,6 +938,7 @@ def _run(arguments: argparse.Namespace) -> int:
             replay_image=replay_image,
             maven_cache_volume=maven_cache_volume,
             jacoco_version=jacoco_version,
+            java_tool_options=java_tool_options,
         )
         if outcome == "completed":
             completed_cases += 1
