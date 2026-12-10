@@ -56,3 +56,46 @@ uv run --no-sync python -m scripts.run_littleproxy_relevance_per_second evaluate
 The freeze step retains the original P90 profile hashes and verifies the
 reference selections. Evaluation checks the reference outcome rows and
 writes one pair for each target, deadline, and tie-breaking rule.
+
+## Results
+
+The six target jobs, historical roster, P90 estimates, and absolute
+deadlines matched the reference. All 1,230 existing selections and
+outcome rows were reproduced exactly. The opt-in score added 60 ranked
+selections. All 60 paired comparisons had known recorded-time prefixes.
+
+| Ranking | 10% | 20% | 30% | 50% | 80% | Full-list overruns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standalone change relevance | 0 | 0 | 1 | 1 | 1 | 6 / 30 |
+| Standalone relevance per P90 second | 0 | 0 | 0 | 0 | 0 | 6 / 30 |
+| DBSCAN change relevance | 0 | 0 | 1 | 1 | 1 | 5 / 30 |
+| DBSCAN relevance per P90 second | 0 | 0 | 0 | 0 | 0 | 5 / 30 |
+
+The current rankings completed `EncryptedUDTChainedProxyTest` on
+`b5796db` in 32.139 seconds at the 30%, 50%, and 80% deadlines.
+Each per-second variant completed zero failed classes. All seven recorded
+failure observations were in the historical roster. The six changed
+detection outcomes were the same failed class across two tie-breaking
+rules and three deadlines.
+
+Five revisions had all-zero change-impact scores. Dividing by P90
+preserved those ties and the selected order. The remaining revision,
+`b5796db`, had 13 positive scores among 15 candidates. It accounts
+for all 10 changes in selected order and all eight changes in membership.
+
+### Why the previous detection was lost
+
+The failed class had change relevance 0.751724 and a P90 duration of
+38.771 seconds, giving a quotient of 0.019389 per second. It moved
+from first to eleventh in both complete ranked lists. Packing these
+complete lists reproduced the frozen selections. When the per-second
+rankings reached the failed class at the 80% deadline, the higher-ranked
+selections had left 29.5134 seconds in the budget. The failed class
+therefore stayed out of both selected lists.
+
+Full-list overruns count selections whose recorded total duration
+exceeds their deadline. The per-second variants retained the same
+aggregate overrun counts as the corresponding current rankings. These
+observations describe the previously evaluated six-target cohort.
+
+The [frozen cohort](../../experiments/littleproxy-relevance-per-second/cohort.json) has SHA-256 `8ce1fea65c60efe5ca0bfd718953701b9753aca585fb01fdeda1779dad18b843`.
