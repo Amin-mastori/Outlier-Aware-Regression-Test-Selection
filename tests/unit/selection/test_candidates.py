@@ -173,3 +173,24 @@ def test_change_relevance_keeps_dbscan_priority_on_zero_signal_and_packs_slack(
         )
         == ()
     )
+
+
+def test_change_relevance_per_second_uses_cost_and_preserves_dbscan_ties(
+    clustered_example: ClusteredExample,
+) -> None:
+    clustering, distances, features, _ = clustered_example
+    scores = {"a-medoid": 0.9, "b-z": 0.4, "outlier-low": 0.8}
+    updated = [
+        item.model_copy(update={"change_impact_score": scores.get(item.test_id, 0.0)})
+        for item in features
+    ]
+    assert select_dbscan_with_change_relevance(
+        clustering, distances, test_features=updated, budget_seconds=3.0
+    ) == ("a-medoid",)
+    assert select_dbscan_with_change_relevance(
+        clustering,
+        distances,
+        test_features=updated,
+        budget_seconds=3.0,
+        relevance_per_second=True,
+    ) == ("outlier-low", "b-z")
