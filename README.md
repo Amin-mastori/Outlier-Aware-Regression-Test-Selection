@@ -65,6 +65,9 @@ reports which recorded failures complete under those deadlines.
 The [DBSCAN change-relevance comparison](docs/protocol/littleproxy-dbscan-relevance.md)
 repeats those deadlines with a ranking that gives DBSCAN nominations priority in ties.
 
+The [additional LittleProxy failure-target comparison](docs/protocol/littleproxy-relevance-new-failure-targets.md)
+repeats the paired ranking comparison on six new historical revisions.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

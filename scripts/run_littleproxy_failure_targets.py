@@ -16,7 +16,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from outlier_aware_rts.features.durations import SHA256, DurationJob, TravisID
+from outlier_aware_rts.features.durations import SHA256, DurationJob, RevisionID, TravisID
 from scripts import run_littleproxy_budget_comparison as comparison
 from scripts.audit_rtptorrent_chronology import _sha256
 from scripts.prepare_littleproxy_duration_profile import _first_parents, _matrix_job
@@ -24,7 +24,7 @@ from scripts.prepare_littleproxy_historical_replay import _MAPPING_MEMBER
 
 _ARCHIVED_MASTER = "70edbe1c502d79449fb5ceb9d00cca6a0759d56f"
 _DEVELOPMENT_REVISION = "6d8cdcd7a32c9a7ed51c13140201fbe9018d9aa9"
-_MATRIX_SIZE = 3
+_DEFAULT_MATRIX_SIZE = 3
 _BUDGET_REFERENCE_SECONDS = 152.193
 
 
@@ -51,6 +51,12 @@ class _FailureCohort(BaseModel):
     archived_master_tip: str
     excluded_development_revision: str
     examined_revisions: int
+    matrix_size: int = Field(
+        default=_DEFAULT_MATRIX_SIZE, gt=0, exclude_if=lambda size: size == _DEFAULT_MATRIX_SIZE
+    )
+    before_revision: RevisionID | None = Field(
+        default=None, exclude_if=lambda revision: revision is None
+    )
     rtptorrent_member_sha256: SHA256
     travistorrent_sha256: SHA256
     budget_reference_seconds: float
@@ -73,14 +79,22 @@ def _failed_jobs(archive: Path, identity: comparison._ResultsIdentity) -> set[st
 
 
 def _discover(
-    repository: Path, archive: Path, snapshot: Path, provenance: _SourceProvenance
+    repository: Path,
+    archive: Path,
+    snapshot: Path,
+    provenance: _SourceProvenance,
+    *,
+    matrix_size: int = _DEFAULT_MATRIX_SIZE,
+    before_revision: str | None = None,
 ) -> tuple[tuple[_Target, ...], int]:
     chain = _first_parents(repository, _ARCHIVED_MASTER)
     source = provenance.source
+    source_index = chain.index(source.revision)
+    start_index = 0 if before_revision is None else chain.index(before_revision) + 1
+    if start_index >= source_index:
+        raise ValueError("the target window must end after the source revision")
     candidates = tuple(
-        rev
-        for rev in reversed(chain[: chain.index(source.revision)])
-        if rev != _DEVELOPMENT_REVISION
+        rev for rev in reversed(chain[start_index:source_index]) if rev != _DEVELOPMENT_REVISION
     )
     candidate_set = set(candidates)
     if _sha256(snapshot) != provenance.travistorrent.sha256:
@@ -103,7 +117,7 @@ def _discover(
                 continue
             entry = _matrix_job(row)
             job = entry.identity
-            if len(entry.matrix) != _MATRIX_SIZE:
+            if len(entry.matrix) != matrix_size:
                 continue
             position = entry.matrix.index(job.job_id)
             if job == source:
@@ -111,7 +125,7 @@ def _discover(
             elif revision in candidate_set and job.build_id != source.build_id:
                 choices[revision].add((int(job.build_id), int(job.job_id), position))
     if anchor_positions != {0}:
-        raise ValueError("the source must be the first job of a three-job matrix")
+        raise ValueError("the source must be the first job of the requested matrix size")
 
     candidate_ids = {str(job) for matches in choices.values() for _, job, _ in matches}
     matching_revisions: dict[str, set[str]] = defaultdict(set)
@@ -150,7 +164,12 @@ def _freeze(args: argparse.Namespace) -> None:
     root: Path = args.output_directory
     source = _SourceProvenance.model_validate_json(args.provenance.read_bytes())
     targets, examined_revisions = _discover(
-        args.repository, args.rtptorrent, args.travistorrent, source
+        args.repository,
+        args.rtptorrent,
+        args.travistorrent,
+        source,
+        matrix_size=args.matrix_size,
+        before_revision=args.before_revision,
     )
     root.mkdir(parents=True, exist_ok=False)
 
@@ -200,6 +219,8 @@ def _freeze(args: argparse.Namespace) -> None:
         archived_master_tip=_ARCHIVED_MASTER,
         excluded_development_revision=_DEVELOPMENT_REVISION,
         examined_revisions=examined_revisions,
+        matrix_size=args.matrix_size,
+        before_revision=args.before_revision,
         rtptorrent_member_sha256=source.rtptorrent.member_sha256,
         travistorrent_sha256=source.travistorrent.sha256,
         budget_reference_seconds=_BUDGET_REFERENCE_SECONDS,
@@ -279,12 +300,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Include the optional DBSCAN change-relevance selector.",
     )
+    freeze.add_argument(
+        "--matrix-size",
+        type=int,
+        default=_DEFAULT_MATRIX_SIZE,
+        help="Require this many jobs in the source and target matrices.",
+    )
+    freeze.add_argument(
+        "--before-revision",
+        help="Exclude this first-parent revision and everything after it from target discovery.",
+    )
     for key in ("repository", "travistorrent", "coverage", "manifest", "provenance"):
         freeze.add_argument(f"--{key}", type=Path, required=True)
     for mode in (freeze, evaluate):
         mode.add_argument("--rtptorrent", type=Path, required=True)
         mode.add_argument("--output-directory", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.mode == "freeze" and args.matrix_size <= 0:
+        parser.error("--matrix-size must be positive")
     previous_limit = csv.field_size_limit(10_000_000)
     try:
         if args.mode == "freeze":
