@@ -59,6 +59,9 @@ and P90 cost estimates using the same execution deadlines.
 The [LittleProxy multi-target comparison](docs/protocol/littleproxy-multitarget.md)
 uses the same selectors and execution deadlines on four additional revisions.
 
+The [LittleProxy failure-target comparison](docs/protocol/littleproxy-failure-targets.md)
+reports which recorded failures complete under those deadlines.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure
