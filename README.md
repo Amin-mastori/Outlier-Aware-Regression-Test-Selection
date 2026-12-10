@@ -56,6 +56,9 @@ same budgets on the LittleProxy development case.
 The [LittleProxy historical duration study](docs/protocol/littleproxy-historical-duration.md) compares one-job, median,
 and P90 cost estimates using the same execution deadlines.
 
+The [LittleProxy multi-target comparison](docs/protocol/littleproxy-multitarget.md)
+uses the same selectors and execution deadlines on four additional revisions.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure
