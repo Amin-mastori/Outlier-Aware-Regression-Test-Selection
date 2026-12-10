@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "original_ci_completion_verified": false,
+  "source": {
+    "job_id": "131004893",
+    "build_id": "131004892",
+    "revision": "59abde80e8c785fd2c7d21fcd0195f4b18439f00"
+  },
+  "development_target": {
+    "job_id": "133623203",
+    "build_id": "133623202",
+    "revision": "6d8cdcd7a32c9a7ed51c13140201fbe9018d9aa9"
+  },
+  "archived_master_tip": "70edbe1c502d79449fb5ceb9d00cca6a0759d56f",
+  "post_development_revisions": 26,
+  "rtptorrent_member_sha256": "4e41b18241133d877951eb32aa796898e6cb167cf6d3740e29996c8763824b95",
+  "travistorrent_sha256": "cde855a0d9573b11b1d5f4a0e0b3805cca13db00eabd9441cba410087ad32c69",
+  "duration_profile_sha256": "81b9ec5ff39d2beadca34155b71df10513b77218a0b6682bbe38f46177ade733",
+  "targets": [
+    {
+      "job_id": "133632897",
+      "build_id": "133632896",
+      "revision": "3c085459d84059bdac4b64f37898a390d88b9735"
+    },
+    {
+      "job_id": "135941637",
+      "build_id": "135941636",
+      "revision": "8518e4a614794bc21181bac68409ed80210977b8"
+    },
+    {
+      "job_id": "149073603",
+      "build_id": "149073602",
+      "revision": "e975eac2f5bf8672b1346322e458547fbc0e4b8a"
+    },
+    {
+      "job_id": "150456526",
+      "build_id": "150456525",
+      "revision": "6c4e2b4fffccaee5b178d44ec1253ddda3f9ae0e"
+    }
+  ],
+  "selections": {
+    "133632897": {
+      "single": "489b16ef0fb55fbf30675c9431b2167711c3e39f73616dce3f37099bd24e522e",
+      "median": "e3c32c5b0758b6f61cf439eef16646cfc7e56065c5426edb6af9030a7abfdca1",
+      "p90": "e0d2997d1170989b933e04d02bacd757d681b80fb5b95753ce25d458b4e74942"
+    },
+    "135941637": {
+      "single": "fd7be9ca0fdfd2e89853ccee3c95b70ec0637fc033fde7ed60b951101e991c0b",
+      "median": "db4b59867f91c4b57a9fdb618ea2d54f2a4358137f2074d8851f34e00b84aa5d",
+      "p90": "6fff7f45e1d37713f8b2be04d558b666a266735ea4c3744a2028ec24fc366874"
+    },
+    "149073603": {
+      "single": "145bf7303fc6cf171619de9afc0009d45d1f1d16635a5567e61a6e94952b7f8f",
+      "median": "425407822f7286eb22f31fe682bcd8e5d9cc5f0cb6657762d2f8d4b437f2d558",
+      "p90": "8fa03a91cabd4dcb5f99166e46e2beb223b8154cf1765faa3a676ea3df7d4f05"
+    },
+    "150456526": {
+      "single": "f225530110f7e0718f610bdbb2fb68cf652a9d918c2cc2a132881071cb599130",
+      "median": "8721e7d75e6f7d2dda880c2b9bec8bd656cad74c47ac2330efcef0764f478227",
+      "p90": "7d83dc35149151fd660944b80c66951194914d650109ce9bbeea1fd2b71736f0"
+    }
+  }
+}
