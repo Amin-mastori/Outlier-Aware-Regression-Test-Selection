@@ -112,24 +112,21 @@ def _git(
 
 
 def _validate_pom_overlay(worktree: Path) -> None:
-    """Require the exact JaCoCo-compatible Surefire argLine overlay."""
+    """Validate the exact compatibility overlay or a clean POM without an argLine."""
 
-    committed_pom = _git(
-        worktree,
-        ("show", "HEAD:pom.xml"),
-    ).stdout
-    if committed_pom.count(_ORIGINAL_ARGLINE) != 1:
-        raise ValueError(
-            "committed pom.xml does not contain the expected Surefire argLine",
-        )
-
-    expected_pom = committed_pom.replace(
-        _ORIGINAL_ARGLINE,
-        _JACOCO_ARGLINE,
-    )
+    committed_pom = _git(worktree, ("show", "HEAD:pom.xml")).stdout
+    if committed_pom.count(_ORIGINAL_ARGLINE) == 1:
+        expected_pom = committed_pom.replace(_ORIGINAL_ARGLINE, _JACOCO_ARGLINE)
+        mismatch = "pom.xml does not match the exact JaCoCo replay overlay"
+    elif "<argLine" not in committed_pom:
+        # JaCoCo supplies the Maven argLine property when Surefire has no override.
+        expected_pom = committed_pom
+        mismatch = "pom.xml does not match the approved JaCoCo replay configuration"
+    else:
+        raise ValueError("committed pom.xml has an unsupported Surefire argLine")
     observed_pom = (worktree / "pom.xml").read_text(encoding="utf-8")
     if observed_pom != expected_pom:
-        raise ValueError("pom.xml does not match the exact JaCoCo replay overlay")
+        raise ValueError(mismatch)
 
 
 def _validate_worktree(
@@ -160,7 +157,7 @@ def _validate_worktree(
             "--untracked-files=all",
         ),
     ).stdout.splitlines()
-    if status_lines != [" M pom.xml"]:
+    if status_lines not in ([], [" M pom.xml"]):
         raise ValueError(
             "worktree must contain only the approved pom.xml overlay; "
             f"observed status: {status_lines!r}",

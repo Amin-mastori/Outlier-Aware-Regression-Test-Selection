@@ -190,7 +190,7 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
     changes = _changed_paths(args.repository, provenance.target.revision)
     coverage, features = _feature_inputs(artifact.coverage, args.manifest, changes)
     profile_reference = None
-    budget_reference = None
+    budget_reference = args.budget_reference_seconds
     if args.duration_profile is not None:
         features, profile_reference, budget_reference = _apply_duration_profile(
             features, provenance, args.duration_profile, args.duration_estimator
@@ -391,6 +391,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Include the optional cluster-member coverage fill variant.",
     )
+    select.add_argument(
+        "--budget-reference-seconds",
+        type=float,
+        help="Keep the absolute caps tied to this suite duration.",
+    )
     select.add_argument("--duration-profile", type=Path)
     select.add_argument("--duration-estimator", choices=("median", "p90"))
     evaluate = modes.add_parser(
@@ -403,6 +408,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.duration_estimator is None
     ):
         parser.error("--duration-profile and --duration-estimator must be used together")
+    if args.mode == "select" and args.budget_reference_seconds is not None:
+        if args.duration_profile is not None:
+            parser.error("--budget-reference-seconds cannot be combined with --duration-profile")
+        if not math.isfinite(args.budget_reference_seconds) or args.budget_reference_seconds <= 0:
+            parser.error("--budget-reference-seconds must be finite and positive")
     try:
         if args.mode == "select":
             plan = _select(args)
