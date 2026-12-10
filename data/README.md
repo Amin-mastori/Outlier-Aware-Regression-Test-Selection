@@ -12,3 +12,5 @@ Large files are excluded from Git. Every dataset must have a manifest containing
 Raw and external data must never be edited in place. Transformations must write to `interim/` or `processed/`.
 
 Small deterministic fixtures used by automated tests belong under `tests/fixtures/`.
+
+See the [LittleProxy chronology audit](../docs/protocol/littleproxy-chronology.md) for the job-to-build join and the contract for external CI timestamps.

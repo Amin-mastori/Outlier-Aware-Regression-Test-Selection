@@ -39,7 +39,7 @@ Execution cost is treated as a hard budget constraint rather than being penalize
 
 ## Research Status
 
-The project is currently in the protocol and infrastructure phase. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
+The project is preparing its first pre-target evaluation. The [LittleProxy retrospective run](docs/protocol/littleproxy-retrospective.md) checks the selection pipeline, and the [chronology audit](docs/protocol/littleproxy-chronology.md) records which CI builds have usable temporal evidence. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
 
 No experimental effectiveness claims are made at this stage.
 
