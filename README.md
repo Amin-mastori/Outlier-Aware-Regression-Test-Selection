@@ -45,6 +45,10 @@ The [historical coverage replay](docs/protocol/littleproxy-historical-coverage.m
 reconstructs coverage from a separate earlier LittleProxy revision and records
 the available CI timing evidence.
 
+The [LittleProxy equal-budget comparison](docs/protocol/littleproxy-budget-comparison.md)
+reports a controlled single-target reconstruction, including the distinction
+between estimated selection budgets and recorded target runtimes.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

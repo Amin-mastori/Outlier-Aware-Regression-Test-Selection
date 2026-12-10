@@ -83,3 +83,68 @@ unknown for that run. Means for recorded costs use only complete runs and the
 report includes their count. Historical coverage measures lines in the source
 matrix. Ordering-dependent metrics are outside this subset comparison because
 the exact selector does not establish an execution order.
+
+## Pilot results
+
+The source roster contained 38 candidates with an estimated suite duration of
+`152.193` seconds. The target had 38 executed classes, two fully skipped
+classes and one recorded failing class, `UnencryptedUDTChainedProxyTest`. That
+class was in the common source roster. All 195 selections met their estimated
+caps. The frozen selection SHA-256 was
+`3b329a757f8cd1e5423abfeba6587b6b6b789fea82c05127751618672078e8f1`.
+
+### Failed-class recall by estimated-budget ratio
+
+| Method | 10% | 20% | 30% | 50% | 80% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Proposed (native) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Proposed (neutral-risk diagnostic) | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| DBSCAN medoids only | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Agglomerative medoids | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| HDBSCAN medoids and noise | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Full-pool knapsack | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Failure-history ranking | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Change-relevance ranking | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Greedy additional coverage | 0.0% | 100.0% | 100.0% | 100.0% | 100.0% |
+| Random (mean of 30) | 13.3% | 26.7% | 23.3% | 50.0% | 76.7% |
+
+### Illustration at the 30% budget
+
+The common estimated limit was `45.6579` seconds. The historical line count
+was `1,988`. The recorded duration is the sum for selected test classes in
+the archived target, rather than a new run at a time limit.
+
+| Method | Classes | Estimated s | Recorded s | Historical coverage |
+| --- | ---: | ---: | ---: | ---: |
+| Proposed (native) | 0 | 0.00 | 0.00 | 0.0% |
+| Proposed (neutral-risk diagnostic) | 5 | 5.32 | 5.78 | 60.4% |
+| DBSCAN medoids only | 1 | 2.72 | 3.13 | 58.4% |
+| Agglomerative medoids | 5 | 5.32 | 5.78 | 60.4% |
+| HDBSCAN medoids and noise | 19 | 43.91 | 115.14 | 72.6% |
+| Full-pool knapsack | 26 | 45.34 | 117.07 | 76.7% |
+| Failure-history ranking | 21 | 45.08 | 36.72 | 75.7% |
+| Change-relevance ranking | 21 | 45.08 | 36.72 | 75.7% |
+| Greedy additional coverage | 17 | 44.18 | 116.13 | 79.9% |
+| Random (mean of 30) | 16.5 | 45.45 | 58.93 | 74.8% |
+
+### Findings
+
+- Native risk was zero for every candidate, so the existing cost tie-break
+  returned the empty subset at every budget. The neutral-risk diagnostic
+  selected the only DBSCAN medoid and four outliers at every budget. The
+  failing class was a member of the cluster and was neither its medoid nor
+  an outlier, so this diagnostic still missed it.
+- Greedy additional coverage, full-pool knapsack, and HDBSCAN included the
+  failing class at 20% and above, but each of those selections exceeded its
+  budget when measured using recorded target durations. The failing class
+  was estimated at `3.101` seconds from the source and took `73.211` seconds
+  in the target.
+- No sampled selection both found the failing class and fit its cap when
+  measured using recorded target durations, including the 150 random subsets.
+  These results identify two separate limits in this example: candidate
+  nomination can miss an ordinary cluster member, and a single previous
+  duration can badly underestimate target cost.
+
+The results describe one outcome-selected target job and one failing class.
+Original CI precedence remains unverified. This run does not establish a
+general advantage for any method.
