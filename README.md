@@ -68,6 +68,9 @@ repeats those deadlines with a ranking that gives DBSCAN nominations priority in
 The [additional LittleProxy failure-target comparison](docs/protocol/littleproxy-relevance-new-failure-targets.md)
 repeats the paired ranking comparison on six new historical revisions.
 
+The [LittleProxy P90 reassessment](docs/protocol/littleproxy-failure-p90.md)
+traces missed failures and repeats both rankings using historical P90 costs.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

@@ -1,0 +1,48 @@
+{
+  "reference_cohort_sha256": "c3730183cedbf1ee9143a98de2826ecf4afb1ae34e574161963f86f317a221e0",
+  "source_jobs": [
+    {
+      "job_id": "13866780",
+      "build_id": "13866779",
+      "revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424"
+    },
+    {
+      "job_id": "13760851",
+      "build_id": "13760850",
+      "revision": "120f31ad987fa4be1e9e25f8faced2e6b12e9c64"
+    },
+    {
+      "job_id": "13760502",
+      "build_id": "13760501",
+      "revision": "73653eeaa2bc32684419738e55b0eaa3fe2143a6"
+    },
+    {
+      "job_id": "13683018",
+      "build_id": "13683017",
+      "revision": "cf514dbf7892f826ad7ff55539fd7180279fab33"
+    },
+    {
+      "job_id": "13221140",
+      "build_id": "13221139",
+      "revision": "b036fd00b1c1bf34087e4783e03422186cec90af"
+    }
+  ],
+  "samples_per_test": {
+    "org.littleshoot.proxy.BadClientAuthenticationTCPChainedProxyTest": 5,
+    "org.littleshoot.proxy.ChainedProxyWithFallbackTest": 5,
+    "org.littleshoot.proxy.ClientAuthenticationNotRequiredTCPChainedProxyTest": 5,
+    "org.littleshoot.proxy.EncryptedTCPChainedProxyTest": 5,
+    "org.littleshoot.proxy.EncryptedUDTChainedProxyTest": 5,
+    "org.littleshoot.proxy.HttpFilterTest": 5,
+    "org.littleshoot.proxy.HttpStreamingFilterTest": 5,
+    "org.littleshoot.proxy.IdlingProxyTest": 5,
+    "org.littleshoot.proxy.MitmProxyTest": 5,
+    "org.littleshoot.proxy.SimpleProxyTest": 5,
+    "org.littleshoot.proxy.UnencryptedTCPChainedProxyTest": 5,
+    "org.littleshoot.proxy.UnencryptedUDTChainedProxyTest": 5,
+    "org.littleshoot.proxy.UsernamePasswordAuthenticatingProxyTest": 5,
+    "org.littleshoot.proxy.impl.NetworkUtilsTest": 1,
+    "org.littleshoot.proxy.impl.ProxyUtilsTest": 1
+  },
+  "original_ci_completion_verified": false
+}
