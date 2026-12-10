@@ -201,6 +201,25 @@ def _target_results(
     return target, skipped_classes
 
 
+def _recorded_prefix(
+    order: Sequence[str],
+    target: dict[str, _RecordedResult],
+    budget: Fraction,
+) -> tuple[str, ...] | None:
+    """Simulate sequential execution with the frozen order and recorded durations."""
+    completed: list[str] = []
+    for test_id in order:
+        observed = target.get(test_id)
+        if observed is None:
+            return None
+        duration = Fraction(str(observed.seconds))
+        if duration > budget:
+            break
+        completed.append(test_id)
+        budget -= duration
+    return tuple(completed)
+
+
 def _metrics(
     plan: _FrozenSelection,
     target: dict[str, _RecordedResult],
@@ -227,6 +246,8 @@ def _metrics(
             if missing
             else sum((Fraction(str(target[name].seconds)) for name in selected), Fraction(0))
         )
+        prefix = _recorded_prefix(run.test_ids, target, Fraction(str(run.budget_seconds)))
+        prefix_failed = sorted(failures.intersection(prefix)) if prefix is not None else None
         row = {
             **run.model_dump(mode="json"),
             "selected_count": len(selected),
@@ -238,6 +259,13 @@ def _metrics(
             "recorded_target_seconds": float(observed) if observed is not None else None,
             "recorded_budget_overrun": (
                 observed > Fraction(str(run.budget_seconds)) if observed is not None else None
+            ),
+            "recorded_prefix_test_ids": prefix,
+            "recorded_prefix_detected_failed_tests": prefix_failed,
+            "recorded_prefix_failed_test_recall": (
+                len(prefix_failed) / len(failures)
+                if prefix_failed is not None and failures
+                else None
             ),
         }
         groups[run.budget_percent, run.method].append(row)
@@ -256,6 +284,12 @@ def _metrics(
                 "mean_estimated_seconds": _mean_available(rows, "estimated_seconds"),
                 "mean_recorded_target_seconds": _mean_available(rows, "recorded_target_seconds"),
                 "mean_historical_line_coverage": _mean_available(rows, "historical_line_coverage"),
+                "mean_recorded_prefix_failed_test_recall": _mean_available(
+                    rows, "recorded_prefix_failed_test_recall"
+                ),
+                "runs_with_known_recorded_prefix": sum(
+                    row["recorded_prefix_test_ids"] is not None for row in rows
+                ),
                 "runs_with_complete_target_durations": sum(
                     row["recorded_target_seconds"] is not None for row in rows
                 ),

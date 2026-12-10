@@ -146,5 +146,8 @@ def test_evaluate_counts_unreachable_failures_and_does_not_cap_actual_time(
     assert runs["proposed_neutral_fallback"]["failed_test_recall"] == 0.5
     assert runs["proposed_neutral_fallback"]["recorded_target_seconds"] == 5
     assert runs["proposed_neutral_fallback"]["recorded_budget_overrun"] is True
+    assert runs["proposed_neutral_fallback"]["recorded_prefix_test_ids"] == ["d"]
+    assert runs["proposed_neutral_fallback"]["recorded_prefix_failed_test_recall"] == 0.5
     assert runs["dbscan_medoids_only"]["missing_target_outcomes"] == ["a"]
     assert runs["dbscan_medoids_only"]["recorded_target_seconds"] is None
+    assert runs["dbscan_medoids_only"]["recorded_prefix_test_ids"] is None

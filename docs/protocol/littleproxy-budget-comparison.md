@@ -81,8 +81,8 @@ Actual recorded costs may exceed the common estimated cap. When a selected
 class has no executed outcome, the recorded cost and the budget overrun are
 unknown for that run. Means for recorded costs use only complete runs and the
 report includes their count. Historical coverage measures lines in the source
-matrix. Ordering-dependent metrics are outside this subset comparison because
-the exact selector does not establish an execution order.
+matrix. The primary metrics describe subsets. A separate stop simulation uses
+the order already frozen in the exact and heuristic method outputs.
 
 ## Pilot results
 
@@ -139,7 +139,7 @@ the archived target, rather than a new run at a time limit.
   budget when measured using recorded target durations. The failing class
   was estimated at `3.101` seconds from the source and took `73.211` seconds
   in the target.
-- No sampled selection both found the failing class and fit its cap when
+- No full selected subset both found the failing class and fit its cap when
   measured using recorded target durations, including the 150 random subsets.
   These results identify two separate limits in this example: candidate
   nomination can miss an ordinary cluster member, and a single previous
@@ -148,3 +148,23 @@ the archived target, rather than a new run at a time limit.
 The results describe one outcome-selected target job and one failing class.
 Original CI precedence remains unverified. This run does not establish a
 general advantage for any method.
+
+### Recorded-time stop simulation
+
+Using each already frozen order, the simulation accumulated the archived
+durations sequentially. A test contributed a verdict only if it finished by
+the common cap. It stopped before crediting the first test that could not
+finish within the remaining time. For exact subsets the frozen order is
+lexicographic, so the diagnostic does not evaluate a learned priority. It does not
+model setup time, parallelism, or a new test execution.
+
+| Method | 10% | 20% | 30% | 50% | 80% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Greedy additional coverage | 0% | 0% | 0% | 0% | 100% |
+| Random (30 runs) | 0% | 0% | 0% | 0% | 30% (9/30) |
+| All other methods | 0% | 0% | 0% | 0% | 0% |
+
+At 80%, the greedy ordering finished the failing class within `121.7544`
+seconds even though the full selected subset would have overrun the cap.
+This distinction is why full-subset recall and the stop simulation are
+reported separately.
