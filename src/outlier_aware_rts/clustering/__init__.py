@@ -5,6 +5,7 @@ from outlier_aware_rts.clustering.dbscan import (
     DBSCANClusteringConfig,
     DBSCANClusteringResult,
     cluster_precomputed_dbscan,
+    select_cluster_medoids,
 )
 
 __all__ = [
@@ -12,4 +13,5 @@ __all__ = [
     "DBSCANClusteringConfig",
     "DBSCANClusteringResult",
     "cluster_precomputed_dbscan",
+    "select_cluster_medoids",
 ]

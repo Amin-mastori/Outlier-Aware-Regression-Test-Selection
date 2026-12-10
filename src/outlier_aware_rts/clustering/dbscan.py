@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+import math
+from collections.abc import Collection, Sequence
 from dataclasses import dataclass, field
 from typing import Final
 
@@ -317,3 +318,43 @@ def cluster_precomputed_dbscan(
         labels=labels,
         core_sample_indices=estimator.core_sample_indices_,
     )
+
+
+def select_cluster_medoids(
+    clustering: DBSCANClusteringResult,
+    distances: ArrayLike,
+    *,
+    eligible_cluster_labels: Collection[int] | None = None,
+) -> tuple[str, ...]:
+    """Return one medoid per eligible cluster in ascending label order.
+
+    Rows and columns follow ``clustering.test_ids`` and use the distances
+    supplied to DBSCAN. A medoid minimizes the total distance to the other
+    members, including border samples. Ties prefer the smaller test identifier.
+    With no eligibility filter, all non-noise clusters are included.
+    """
+
+    if not isinstance(clustering, DBSCANClusteringResult):
+        raise TypeError("clustering must be a DBSCANClusteringResult")
+
+    available_labels = set(range(clustering.n_clusters))
+    labels = available_labels
+    if eligible_cluster_labels is not None:
+        labels = set(eligible_cluster_labels)
+        if not labels <= available_labels:
+            raise ValueError("eligible cluster labels must refer to non-noise clusters")
+
+    matrix = _normalize_precomputed_distances(distances, n_tests=clustering.n_tests)
+    medoids: list[str] = []
+    for label in sorted(labels):
+        members = np.flatnonzero(clustering.labels == label)
+        best_index = min(
+            members,
+            key=lambda index: (
+                math.fsum(matrix[index, members]),
+                clustering.test_ids[index],
+            ),
+        )
+        medoids.append(clustering.test_ids[best_index])
+
+    return tuple(medoids)
