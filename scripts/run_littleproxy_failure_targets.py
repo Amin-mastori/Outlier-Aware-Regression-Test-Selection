@@ -14,7 +14,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from outlier_aware_rts.features.durations import SHA256, DurationJob, TravisID
 from scripts import run_littleproxy_budget_comparison as comparison
@@ -54,6 +54,7 @@ class _FailureCohort(BaseModel):
     rtptorrent_member_sha256: SHA256
     travistorrent_sha256: SHA256
     budget_reference_seconds: float
+    dbscan_change_relevance: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     targets: tuple[_Target, ...]
     selections: dict[TravisID, SHA256]
 
@@ -163,24 +164,25 @@ def _freeze(args: argparse.Namespace) -> None:
             {**source.model_dump(), "target": target.job, "ci_precedence": "unverified"}
         )
         comparison._write_new(provenance_path, provenance.model_dump(mode="json"))
-        comparison.main(
-            [
-                "select",
-                "--cluster-coverage-fill",
-                "--coverage",
-                str(args.coverage),
-                "--manifest",
-                str(args.manifest),
-                "--provenance",
-                str(provenance_path),
-                "--repository",
-                str(args.repository),
-                "--output",
-                str(selection),
-                "--budget-reference-seconds",
-                str(_BUDGET_REFERENCE_SECONDS),
-            ]
-        )
+        command = [
+            "select",
+            "--cluster-coverage-fill",
+            "--coverage",
+            str(args.coverage),
+            "--manifest",
+            str(args.manifest),
+            "--provenance",
+            str(provenance_path),
+            "--repository",
+            str(args.repository),
+            "--output",
+            str(selection),
+            "--budget-reference-seconds",
+            str(_BUDGET_REFERENCE_SECONDS),
+        ]
+        if args.dbscan_change_relevance:
+            command.append("--dbscan-change-relevance")
+        comparison.main(command)
         plan = comparison._FrozenSelection.model_validate_json(selection.read_bytes())
         current = {
             (row.method, row.budget_percent, row.seed): row.budget_seconds
@@ -201,6 +203,7 @@ def _freeze(args: argparse.Namespace) -> None:
         rtptorrent_member_sha256=source.rtptorrent.member_sha256,
         travistorrent_sha256=source.travistorrent.sha256,
         budget_reference_seconds=_BUDGET_REFERENCE_SECONDS,
+        dbscan_change_relevance=args.dbscan_change_relevance,
         targets=targets,
         selections=hashes,
     )
@@ -226,6 +229,7 @@ def _evaluate(root: Path, archive: Path) -> None:
             or plan.provenance.rtptorrent.member_sha256 != cohort.rtptorrent_member_sha256
             or plan.comparison.settings.budget_reference_total_seconds
             != cohort.budget_reference_seconds
+            or plan.comparison.settings.dbscan_change_relevance != cohort.dbscan_change_relevance
         ):
             raise ValueError(f"selection does not match the frozen cohort: {selection}")
         plans[job] = plan
@@ -269,6 +273,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     evaluate = modes.add_parser(
         "evaluate", help="Score verified selections against archived target outcomes"
+    )
+    freeze.add_argument(
+        "--dbscan-change-relevance",
+        action="store_true",
+        help="Include the optional DBSCAN change-relevance selector.",
     )
     for key in ("repository", "travistorrent", "coverage", "manifest", "provenance"):
         freeze.add_argument(f"--{key}", type=Path, required=True)

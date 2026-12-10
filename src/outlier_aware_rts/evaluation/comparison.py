@@ -31,9 +31,11 @@ from outlier_aware_rts.selection import (
     compute_risk_scores,
     select_additional_coverage,
     select_dbscan_under_budget,
+    select_dbscan_with_change_relevance,
     select_dbscan_with_coverage_fill,
     select_under_budget,
 )
+from outlier_aware_rts.selection.budget import pack_in_order
 
 
 class ComparisonSettings(BaseModel):
@@ -48,6 +50,7 @@ class ComparisonSettings(BaseModel):
     epsilon: float = Field(default=0.2, gt=0.0, le=1.0)
     min_samples: int = Field(default=3, ge=2)
     cluster_coverage_fill: bool = False
+    dbscan_change_relevance: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     budget_reference_total_seconds: float | None = Field(default=None, gt=0.0)
 
 
@@ -80,17 +83,6 @@ class BudgetComparison(BaseModel):
     dbscan_medoids: tuple[str, ...]
     dbscan_outliers: tuple[str, ...]
     runs: tuple[SelectionRun, ...]
-
-
-def _pack_in_order(
-    order: Sequence[str], costs: dict[str, Fraction], limit: Fraction
-) -> tuple[str, ...]:
-    selected: list[str] = []
-    for test_id in order:
-        if costs[test_id] <= limit:
-            selected.append(test_id)
-            limit -= costs[test_id]
-    return tuple(selected)
 
 
 def _cluster_pool(
@@ -205,6 +197,11 @@ def compare_at_equal_budgets(
             budget_seconds=budget_seconds,
         )
         subsets.append(("proposed_native", native.selection.selected_test_ids, None))
+        if settings.dbscan_change_relevance:
+            ranked = select_dbscan_with_change_relevance(
+                dbscan, distances, test_features=features, budget_seconds=budget_seconds
+            )
+            subsets.append(("proposed_dbscan_change_relevance", ranked, None))
         if settings.cluster_coverage_fill:
             filled = select_dbscan_with_coverage_fill(
                 dbscan,
@@ -236,8 +233,8 @@ def compare_at_equal_budgets(
             subsets.append((method, subset.selected_test_ids, None))
         subsets.extend(
             [
-                ("failure_history_ranking", _pack_in_order(history_order, costs, budget), None),
-                ("change_relevance_ranking", _pack_in_order(change_order, costs, budget), None),
+                ("failure_history_ranking", pack_in_order(history_order, costs, budget), None),
+                ("change_relevance_ranking", pack_in_order(change_order, costs, budget), None),
                 (
                     "greedy_additional_coverage",
                     select_additional_coverage(
@@ -253,7 +250,7 @@ def compare_at_equal_budgets(
         ):
             order = sorted(ids)
             random.Random(random_seed).shuffle(order)
-            subsets.append(("random", _pack_in_order(order, costs, budget), random_seed))
+            subsets.append(("random", pack_in_order(order, costs, budget), random_seed))
 
         for method, selected, seed in subsets:
             used = sum((costs[key] for key in selected), Fraction(0))

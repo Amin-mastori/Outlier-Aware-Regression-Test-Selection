@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "sampling": "conditioned_on_at_least_one_recorded_class_failure",
+  "original_ci_completion_verified": false,
+  "source": {
+    "job_id": "78691894",
+    "build_id": "78691893",
+    "revision": "d3cc639fb946d0bed342599a968da51a64bb138d"
+  },
+  "archived_master_tip": "70edbe1c502d79449fb5ceb9d00cca6a0759d56f",
+  "excluded_development_revision": "6d8cdcd7a32c9a7ed51c13140201fbe9018d9aa9",
+  "examined_revisions": 56,
+  "rtptorrent_member_sha256": "4e41b18241133d877951eb32aa796898e6cb167cf6d3740e29996c8763824b95",
+  "travistorrent_sha256": "cde855a0d9573b11b1d5f4a0e0b3805cca13db00eabd9441cba410087ad32c69",
+  "budget_reference_seconds": 152.193,
+  "dbscan_change_relevance": true,
+  "targets": [
+    {
+      "job": {
+        "job_id": "81303547",
+        "build_id": "81303545",
+        "revision": "94b308413ee66a9cb83b9e9f4a0e911985e89c7d"
+      },
+      "matrix_position": 1
+    },
+    {
+      "job": {
+        "job_id": "116517422",
+        "build_id": "116517420",
+        "revision": "73748277093faf9136e75b5287903c955680466f"
+      },
+      "matrix_position": 1
+    },
+    {
+      "job": {
+        "job_id": "123233391",
+        "build_id": "123233388",
+        "revision": "a6e6c3449d921a833a0ea9fb0dd09d1ccbd65188"
+      },
+      "matrix_position": 2
+    },
+    {
+      "job": {
+        "job_id": "133623186",
+        "build_id": "133623185",
+        "revision": "34349a2d20a08918d35a68fd670215f650e612b9"
+      },
+      "matrix_position": 0
+    }
+  ],
+  "selections": {
+    "81303547": "357ab2e69917e2c41fd58787c75f1f45ca0e9b7cfb46c738213a4486d4b280f8",
+    "116517422": "5aad2a8dc2e106d6ca46db0e5cd6adc9e1ba26573db8f12a3d2cc080eae7a3c6",
+    "123233391": "16267868e876d7f3fcb0f87b5f688fc7f4dc0508abdf1c5b6d1d80a32ffc7244",
+    "133623186": "c2d7a9b57a2c13973a52a550c518df96fca5fb890817a45b7e26123266b2218b"
+  }
+}

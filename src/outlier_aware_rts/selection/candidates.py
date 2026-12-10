@@ -10,7 +10,12 @@ from numpy.typing import ArrayLike
 
 from outlier_aware_rts.clustering import DBSCANClusteringResult, select_cluster_medoids
 from outlier_aware_rts.data import CoverageMatrix, TestCaseFeatures
-from outlier_aware_rts.selection.budget import BudgetSelectionResult, select_under_budget
+from outlier_aware_rts.selection.budget import (
+    BudgetSelectionResult,
+    _budget_as_fraction,
+    pack_in_order,
+    select_under_budget,
+)
 from outlier_aware_rts.selection.coverage import select_additional_coverage
 from outlier_aware_rts.selection.risk import RiskScoreVector
 
@@ -22,6 +27,22 @@ class DBSCANBudgetSelectionResult:
     representative_test_ids: tuple[str, ...]
     outlier_test_ids: tuple[str, ...]
     selection: BudgetSelectionResult
+
+
+def _indexed_features(
+    clustering: DBSCANClusteringResult, test_features: Sequence[TestCaseFeatures]
+) -> dict[str, TestCaseFeatures]:
+    """Match pre-execution features to the clustered test inventory."""
+    features_by_id: dict[str, TestCaseFeatures] = {}
+    for features in test_features:
+        if not isinstance(features, TestCaseFeatures):
+            raise TypeError("test_features must contain only TestCaseFeatures")
+        if features.test_id in features_by_id:
+            raise ValueError("feature test identifiers must be unique")
+        features_by_id[features.test_id] = features
+    if features_by_id.keys() != set(clustering.test_ids):
+        raise ValueError("feature test identifiers must match clustered test identifiers")
+    return features_by_id
 
 
 def select_dbscan_under_budget(
@@ -48,15 +69,7 @@ def select_dbscan_under_budget(
     )
     outlier_test_ids = clustering.noise_test_ids
 
-    features_by_id: dict[str, TestCaseFeatures] = {}
-    for features in test_features:
-        if not isinstance(features, TestCaseFeatures):
-            raise TypeError("test_features must contain only TestCaseFeatures")
-        if features.test_id in features_by_id:
-            raise ValueError("feature test identifiers must be unique")
-        features_by_id[features.test_id] = features
-    if features_by_id.keys() != set(clustering.test_ids):
-        raise ValueError("feature test identifiers must match clustered test identifiers")
+    features_by_id = _indexed_features(clustering, test_features)
 
     candidates = [
         features_by_id[test_id] for test_id in (*representative_test_ids, *outlier_test_ids)
@@ -67,6 +80,37 @@ def select_dbscan_under_budget(
         budget_seconds=budget_seconds,
     )
     return DBSCANBudgetSelectionResult(representative_test_ids, outlier_test_ids, selection)
+
+
+def select_dbscan_with_change_relevance(
+    clustering: DBSCANClusteringResult,
+    distances: ArrayLike,
+    *,
+    test_features: Sequence[TestCaseFeatures],
+    budget_seconds: float,
+) -> tuple[str, ...]:
+    """Rank the full inventory by change impact, using DBSCAN nominations for ties.
+
+    Representatives and outliers precede ordinary members at equal impact.
+    Identifiers break remaining ties. Affordable tests retain their ranking order.
+    """
+    budget = _budget_as_fraction(budget_seconds)
+    medoids = select_cluster_medoids(clustering, distances)
+    nominated = {*medoids, *clustering.noise_test_ids}
+    features = _indexed_features(clustering, test_features)
+    order = sorted(
+        features,
+        key=lambda test_id: (
+            -features[test_id].change_impact_score,
+            test_id not in nominated,
+            test_id,
+        ),
+    )
+    costs = {
+        test_id: Fraction(str(item.estimated_duration_seconds))
+        for test_id, item in features.items()
+    }
+    return pack_in_order(order, costs, budget)
 
 
 @dataclass(frozen=True, slots=True)

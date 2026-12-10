@@ -151,3 +151,32 @@ def test_evaluate_counts_unreachable_failures_and_does_not_cap_actual_time(
     assert runs["dbscan_medoids_only"]["missing_target_outcomes"] == ["a"]
     assert runs["dbscan_medoids_only"]["recorded_target_seconds"] is None
     assert runs["dbscan_medoids_only"]["recorded_prefix_test_ids"] is None
+
+
+def test_change_relevance_variant_is_opt_in(comparison: BudgetComparison) -> None:
+    ids = ("a", "b", "c", "d", "e")
+    coverage = CoverageMatrix(
+        test_ids=ids,
+        entity_ids=("line-a", "line-d", "line-e"),
+        matrix=csr_matrix([[1, 0, 0], [1, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]),
+    )
+    features = [
+        CaseFeatures(
+            test_id=test_id,
+            historical_executions=1,
+            historical_failures=0,
+            change_impact_score=0,
+            estimated_duration_seconds=cost,
+        )
+        for test_id, cost in zip(ids, (4.0, 4.0, 4.0, 2.0, 2.0), strict=True)
+    ]
+    method = "proposed_dbscan_change_relevance"
+    settings = comparison.settings.model_copy(update={"dbscan_change_relevance": True})
+    enabled = compare_at_equal_budgets(coverage, features, settings=settings)
+
+    assert "dbscan_change_relevance" not in comparison.settings.model_dump()
+    assert enabled.settings.model_dump()["dbscan_change_relevance"] is True
+    assert tuple(row for row in enabled.runs if row.method != method) == comparison.runs
+    new_runs = [row for row in enabled.runs if row.method == method]
+    assert len(new_runs) == len(settings.budget_percentages)
+    assert all(row.estimated_seconds <= row.budget_seconds for row in new_runs)
