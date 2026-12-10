@@ -6,7 +6,7 @@ import csv
 import math
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path, PurePosixPath
 
 _MANIFEST_FIELDS = (
@@ -234,6 +234,17 @@ def _parse_case(row: Mapping[str, str]) -> PerTestCoverageCase:
         recorded_skipped=_non_negative_integer(row, "recorded_skipped"),
         recorded_failed=_boolean(row, "recorded_failed"),
     )
+
+
+def write_per_test_coverage_manifest(
+    manifest: PerTestCoverageManifest,
+    manifest_path: Path,
+) -> None:
+    """Write a validated manifest to a new UTF-8 CSV using the loader schema."""
+    with manifest_path.open("x", encoding="utf-8", newline="") as manifest_file:
+        writer = csv.DictWriter(manifest_file, fieldnames=_MANIFEST_FIELDS)
+        writer.writeheader()
+        writer.writerows(asdict(case) for case in manifest.cases)
 
 
 def load_per_test_coverage_manifest(

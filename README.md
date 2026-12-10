@@ -41,6 +41,10 @@ Execution cost is treated as a hard budget constraint rather than being penalize
 
 The project is preparing its first pre-target evaluation. The [LittleProxy retrospective run](docs/protocol/littleproxy-retrospective.md) checks the selection pipeline, and the [chronology audit](docs/protocol/littleproxy-chronology.md) records which CI builds have usable temporal evidence. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
 
+The [historical coverage replay](docs/protocol/littleproxy-historical-coverage.md)
+reconstructs coverage from a separate earlier LittleProxy revision and records
+the available CI timing evidence.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure
