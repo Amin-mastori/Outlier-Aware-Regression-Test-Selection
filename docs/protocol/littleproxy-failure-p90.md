@@ -65,3 +65,71 @@ The freeze step writes selection hashes and source history identities. The
 evaluation produces the paired failure traces and the comparable recorded
 outcomes. The traces explain misses under the frozen order and observed
 durations.
+
+## Results
+
+The P90 profile used one archived job from each of five first-parent
+revisions. Thirteen classes had five positive observations.
+`NetworkUtilsTest` and `ProxyUtilsTest` each had one,
+so their estimates equalled the original source costs. Seven of the
+15 costs changed. The estimated suite cost rose from 293.354 to
+341.116 seconds.
+
+| Historical job | Build | Revision |
+| --- | --- | --- |
+| `13866780` | `13866779` | `a506ada` |
+| `13760851` | `13760850` | `120f31a` |
+| `13760502` | `13760501` | `73653ee` |
+| `13683018` | `13683017` | `cf514db` |
+| `13221140` | `13221139` | `b036fd0` |
+
+### Why six failures were missed
+
+At the largest cap (121.7544 s), all seven recorded failed classes were
+in the source roster and each individual recorded runtime fit the cap.
+The single-job trace accounts for the six missed observations.
+
+- In `6abc5c6`, `e88cc97`, `ee42c49`, `739bc04`, `1808a41`, both rankings passed over
+  `EncryptedUDTChainedProxyTest` because affordable tests earlier
+  in the order had used too much estimated budget. The remaining
+  budgets were 16.5774 s for standalone ranking and 28.2404 s for the
+  DBSCAN ranking, versus a 33.503 s estimate for that class.
+- In `e88cc97`, the standalone ranking selected
+  `ClientAuthenticationNotRequiredTCPChainedProxyTest`.
+  Its recorded runtime was 89.227 s against an estimate of 30.124 s.
+  Including preceding tests, its recorded completion would have been at
+  224.546 s. The DBSCAN ranking had 28.2404 s left when it reached the
+  class, so it passed over it.
+
+### P90 at the same deadlines
+
+Each detection column counts completed failed classes across the six
+targets at one cap. Full-list overruns use recorded durations of the
+entire selected list across the 30 target and budget settings.
+
+| Cost estimate | Method | 10% | 20% | 30% | 50% | 80% | Full-list overruns |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Single historical job | Standalone change relevance | 0 | 0 | 1 | 1 | 1 | 21 / 30 |
+| Single historical job | DBSCAN change-relevance ranking | 0 | 0 | 1 | 1 | 1 | 13 / 30 |
+| Historical P90 | Standalone change relevance | 0 | 0 | 1 | 1 | 1 | 6 / 30 |
+| Historical P90 | DBSCAN change-relevance ranking | 0 | 0 | 1 | 1 | 1 | 5 / 30 |
+
+P90 preserved the identity of every detected failure across all 60
+matched method, target, and deadline comparisons. Both rankings still
+completed only `EncryptedUDTChainedProxyTest` on `b5796db`,
+in 32.139 s at the 30%, 50%, and 80% caps.
+
+At 80%, the five omitted encrypted UDT failures had a higher estimate of
+38.771 s, with 6.3484 s remaining in the standalone ranking and 10.4434 s
+in the DBSCAN ranking. In `e88cc97`, the authentication test's
+P90 estimate stayed at 30.124 s. Standalone ranking passed over it and the
+DBSCAN ranking selected it. Its recorded scheduled completion would
+have been at 165.323 s, after the deadline.
+
+The mean absolute class-duration error across the six targets went from
+4.037 s to 2.722 s. Full-list overruns dropped from 21 to six for
+standalone ranking and from 13 to five for the DBSCAN ranking. These
+scheduling improvements apply to the observed cohort. Detection still
+depends on priority and on large test-specific timing deviations.
+
+The [frozen P90 cohort](../../experiments/littleproxy-failure-p90/cohort.json) has SHA-256 `230eba93c660978c225542aeab204340f304ce5236a5934cd45e24b3d2f7b29c`.
