@@ -59,7 +59,7 @@ explicit Surefire `argLine` and can use JaCoCo's default instrumentation
 with the clean source checkout. Keep the same pinned Java and JaCoCo
 settings.
 
-From the repository root, freeze all selections before evaluating:
+Freeze all selections from the repository root before evaluating.
 
 ~~~bash
 root=data/interim/rtptorrent/1.1
@@ -81,3 +81,77 @@ uv run --no-sync python -m scripts.run_littleproxy_failure_targets evaluate \
 The cohort records each selection's SHA-256. Evaluation checks every hash
 and target identity before reading individual outcomes, then writes a
 comparison file per target and a combined summary.
+
+## Results
+
+Four of 56 examined first-parent revisions qualified. The source replay
+matched the archived verdicts for all 29 manifest classes and produced a
+1,913-line coverage matrix. The selector used 28 historical classes after
+excluding one with zero recorded duration. Those 28 costs total 99.611
+seconds. The five caps continued to use the 152.193-second reference from
+the previous stage. Each of the 800 frozen selections had a known
+recorded-time execution prefix.
+
+| Revision | Travis job / build | Matrix position (0-based) | Executed classes | Recorded failed class | Time (s) | In historical roster |
+| --- | --- | ---: | ---: | --- | ---: | --- |
+| `94b3084` | `81303547` / `81303545` | 1 | 29 | `EncryptedUDTChainedProxyTest` | 12.703 | Yes |
+| `7374827` | `116517422` / `116517420` | 1 | 38 | `EndToEndStoppingTest` | 71.100 | Yes |
+| `a6e6c34` | `123233391` / `123233388` | 2 | 38 | `UnencryptedUDTChainedProxyTest` | 74.505 | Yes |
+| `34349a2` | `133623186` / `133623185` | 0 | 38 | `MitmWithEncryptedUDTChainedProxyTest` | 74.126 | No |
+
+### Failed classes completed by the deadline
+
+Each deterministic method ran once per target and cap. The table counts
+completed failures across the four targets. A value of three means the
+method found every failure present in the historical roster.
+
+| Method | 10% (15.2193 s) | 20% (30.4386 s) | 30% (45.6579 s) | 50% (76.0965 s) | 80% (121.7544 s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DBSCAN selector | 0 | 0 | 0 | 0 | 0 |
+| DBSCAN with cluster coverage fill | 0 | 0 | 0 | 0 | 1 |
+| DBSCAN neutral-risk diagnostic | 0 | 0 | 0 | 0 | 0 |
+| Greedy additional coverage | 0 | 0 | 0 | 0 | 1 |
+| Full-pool knapsack | 0 | 1 | 1 | 1 | 2 |
+| Change-relevance ranking | 0 | 0 | 1 | 1 | 3 |
+| Failure-history ranking | 0 | 0 | 1 | 1 | 2 |
+| DBSCAN medoids only | 0 | 0 | 0 | 0 | 0 |
+| Agglomerative medoids | 0 | 0 | 0 | 0 | 0 |
+| HDBSCAN medoids and noise | 0 | 0 | 0 | 0 | 1 |
+
+- `EncryptedUDTChainedProxyTest` first completed under a deterministic
+  method at 20%, with full-pool knapsack. Change-relevance ranking and
+  failure-history ranking first completed it at 30%.
+- `EndToEndStoppingTest` completed at 80% under change-relevance
+  ranking, failure-history ranking, full-pool knapsack, and HDBSCAN.
+- `UnencryptedUDTChainedProxyTest` was in the cluster-fill selection
+  at every cap. It completed at 80%, where cluster coverage fill, greedy
+  additional coverage, and change-relevance ranking found it.
+- `MitmWithEncryptedUDTChainedProxyTest` was outside the historical
+  candidate roster, so none of the methods could schedule it.
+
+The original DBSCAN selector completed no failures. Cluster coverage fill
+completed one, matching greedy additional coverage. At 80%, change-relevance
+ranking found all three rostered failures and gave the highest
+deterministic recall on this cohort.
+
+### Random baseline
+
+Each cell gives the number of the 30 seeds that completed the failed class
+within the budget for that target.
+
+| Recorded failed class | 10% | 20% | 30% | 50% | 80% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `EncryptedUDTChainedProxyTest` | 3/30 | 5/30 | 9/30 | 21/30 | 30/30 |
+| `EndToEndStoppingTest` | 0/30 | 0/30 | 0/30 | 3/30 | 12/30 |
+| `UnencryptedUDTChainedProxyTest` | 0/30 | 0/30 | 0/30 | 1/30 | 9/30 |
+| `MitmWithEncryptedUDTChainedProxyTest` | 0/30 | 0/30 | 0/30 | 0/30 | 0/30 |
+
+The two rostered failures whose individual runtimes exceeded 70 seconds
+could fit at the 50% deadline in isolation. Some random orderings completed
+them within that deadline. The deterministic orderings completed neither
+by 50%, even when the class was in the selected subset.
+
+### Frozen record
+
+- [Frozen cohort](../../experiments/littleproxy-failure-targets/cohort.json) SHA-256 `f3288634ed02eb401edb31f007cdf333514cac70d7dcc53f8a301d3373e0591c`
+- Coverage checksum-list SHA-256 `f63269b68b3772385f31686288789fd8b8d14b94fbc2a79056ce829656603c04`
