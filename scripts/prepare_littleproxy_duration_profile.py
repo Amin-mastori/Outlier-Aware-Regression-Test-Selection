@@ -102,13 +102,16 @@ def _source_jobs(
     target: DurationJob,
     revisions: tuple[str, ...],
     available_jobs: set[str],
+    *,
+    skip_unmatched_revisions: bool = False,
 ) -> tuple[tuple[DurationJob, ...], int, int]:
+    revision_set = set(revisions)
     matches: dict[str, list[_MatrixJob]] = defaultdict(list)
     with gzip.open(snapshot, "rt", encoding="utf-8-sig", newline="") as records:
         for row in csv.DictReader(records):
             if (
                 row["gh_project_name"].casefold() == _PROJECT
-                and row["tr_original_commit"] in revisions
+                and row["tr_original_commit"] in revision_set
                 and row["tr_original_commit"] == row["git_trigger_commit"]
                 and row["tr_job_id"] in available_jobs
                 and row["tr_build_id"] != target.build_id
@@ -130,10 +133,16 @@ def _source_jobs(
             and entry.matrix[position] == entry.identity.job_id
         ]
         if not compatible:
+            if skip_unmatched_revisions:
+                continue
             raise ValueError(
                 f"missing a matching matrix-position job for source revision {revision}"
             )
         results.append(min(compatible, key=lambda job: (int(job.build_id), int(job.job_id))))
+        if skip_unmatched_revisions and len(results) == _SOURCE_REVISIONS:
+            break
+    if skip_unmatched_revisions and len(results) != _SOURCE_REVISIONS:
+        raise ValueError("fewer than five compatible historical revisions have archive jobs")
     return tuple(results), position, len(anchor.matrix)
 
 
@@ -178,7 +187,9 @@ def _observations(
     }
 
 
-def _prepare(args: argparse.Namespace) -> DurationProfile:
+def _prepare(
+    args: argparse.Namespace, *, skip_unmatched_revisions: bool = False
+) -> DurationProfile:
     reference_bytes = args.reference_plan.read_bytes()
     reference = _ReferencePlan.model_validate_json(reference_bytes)
     source, target = reference.provenance.source, reference.provenance.target
@@ -186,14 +197,20 @@ def _prepare(args: argparse.Namespace) -> DurationProfile:
     if source.revision not in chain[1:]:
         raise ValueError("source revision must precede the target on its first-parent chain")
     start = chain.index(source.revision)
-    revisions = chain[start : start + _SOURCE_REVISIONS]
-    if len(revisions) != _SOURCE_REVISIONS:
+    stop = len(chain) if skip_unmatched_revisions else start + _SOURCE_REVISIONS
+    revisions = chain[start:stop]
+    if len(revisions) < _SOURCE_REVISIONS:
         raise ValueError("not enough first-parent revisions for the planned duration profile")
 
     raw = _read_archive(args.rtptorrent, reference.provenance.rtptorrent)
     available_jobs = {r["travisJobId"] for r in csv.DictReader(io.StringIO(raw, newline=""))}
     jobs, position, size = _source_jobs(
-        args.travistorrent, source, target, revisions, available_jobs
+        args.travistorrent,
+        source,
+        target,
+        revisions,
+        available_jobs,
+        skip_unmatched_revisions=skip_unmatched_revisions,
     )
     with args.travistorrent.open("rb") as snapshot:
         snapshot_sha = hashlib.file_digest(snapshot, "sha256").hexdigest()
@@ -220,10 +237,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("reference-plan", "rtptorrent", "travistorrent", "repository", "output"):
         parser.add_argument(f"--{key}", type=Path, required=True)
+    parser.add_argument(
+        "--skip-unmatched-revisions",
+        action="store_true",
+        help="Take the five nearest compatible source revisions when archive coverage has gaps.",
+    )
     args = parser.parse_args(argv)
     previous_limit = csv.field_size_limit(10_000_000)
     try:
-        profile = _prepare(args)
+        profile = _prepare(args, skip_unmatched_revisions=args.skip_unmatched_revisions)
         with args.output.open("x", encoding="utf-8") as stream:
             stream.write(profile.model_dump_json(indent=2) + "\n")
     except (

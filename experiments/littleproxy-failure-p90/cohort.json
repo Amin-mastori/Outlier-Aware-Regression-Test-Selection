@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "sampling": "conditioned_on_at_least_one_recorded_class_failure",
+  "original_ci_completion_verified": false,
+  "source": {
+    "job_id": "13866780",
+    "build_id": "13866779",
+    "revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424"
+  },
+  "archived_master_tip": "70edbe1c502d79449fb5ceb9d00cca6a0759d56f",
+  "excluded_development_revision": "6d8cdcd7a32c9a7ed51c13140201fbe9018d9aa9",
+  "examined_revisions": 97,
+  "matrix_size": 1,
+  "before_revision": "d3cc639fb946d0bed342599a968da51a64bb138d",
+  "rtptorrent_member_sha256": "4e41b18241133d877951eb32aa796898e6cb167cf6d3740e29996c8763824b95",
+  "travistorrent_sha256": "cde855a0d9573b11b1d5f4a0e0b3805cca13db00eabd9441cba410087ad32c69",
+  "budget_reference_seconds": 152.193,
+  "dbscan_change_relevance": true,
+  "targets": [
+    {
+      "job": {
+        "job_id": "14862139",
+        "build_id": "14862138",
+        "revision": "6abc5c6112f1a807c4b099a9016dffbb100a3172"
+      },
+      "matrix_position": 0
+    },
+    {
+      "job": {
+        "job_id": "15729368",
+        "build_id": "15729367",
+        "revision": "b5796db2d96dac4f2bfd930e9f57d4ce6118625d"
+      },
+      "matrix_position": 0
+    },
+    {
+      "job": {
+        "job_id": "15729978",
+        "build_id": "15729977",
+        "revision": "e88cc97b103ebf8cabe0e688d7af9ae8ff92c962"
+      },
+      "matrix_position": 0
+    },
+    {
+      "job": {
+        "job_id": "15732105",
+        "build_id": "15732104",
+        "revision": "ee42c499ef26b8b3a36f3d5ae2121568785c33c4"
+      },
+      "matrix_position": 0
+    },
+    {
+      "job": {
+        "job_id": "15732158",
+        "build_id": "15732157",
+        "revision": "739bc047a5219748f363ea1ffcad839f982507ff"
+      },
+      "matrix_position": 0
+    },
+    {
+      "job": {
+        "job_id": "15732178",
+        "build_id": "15732177",
+        "revision": "1808a4130b47663242ad7c26568b580a05eab530"
+      },
+      "matrix_position": 0
+    }
+  ],
+  "selections": {
+    "14862139": "a6173f3f8f7bdcecf953533bd997e798a170130b7a7db80e4f2c94fad0081980",
+    "15729368": "20aa30c0a16829fe7de960c69a024b6664477125ca556ff57541440b26b7194e",
+    "15729978": "fe0503514d4a606f45fd1514ac1863256db5954269f784011d0cefc61373ddaa",
+    "15732105": "8d3d0e048304ecf7a49128c7b17f0a1dce4e364f7579e3a47d97c3b1c69ab308",
+    "15732158": "014ce67a30fd4d9fe78f7c43885d506bf5cf7d14c38b7926c6f7b9f6d8be44f9",
+    "15732178": "6b09bfda12fd79079527ebc2338d05d1024affc2ebbe76b6be096c854889c1c5"
+  }
+}

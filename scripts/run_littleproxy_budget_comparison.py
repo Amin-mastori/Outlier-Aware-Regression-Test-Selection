@@ -192,9 +192,11 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
     profile_reference = None
     budget_reference = args.budget_reference_seconds
     if args.duration_profile is not None:
-        features, profile_reference, budget_reference = _apply_duration_profile(
+        features, profile_reference, anchor_reference = _apply_duration_profile(
             features, provenance, args.duration_profile, args.duration_estimator
         )
+        if budget_reference is None:
+            budget_reference = anchor_reference
     return _FrozenSelection(
         duration_profile=profile_reference,
         provenance=provenance,
@@ -415,8 +417,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     ):
         parser.error("--duration-profile and --duration-estimator must be used together")
     if args.mode == "select" and args.budget_reference_seconds is not None:
-        if args.duration_profile is not None:
-            parser.error("--budget-reference-seconds cannot be combined with --duration-profile")
         if not math.isfinite(args.budget_reference_seconds) or args.budget_reference_seconds <= 0:
             parser.error("--budget-reference-seconds must be finite and positive")
     try:
