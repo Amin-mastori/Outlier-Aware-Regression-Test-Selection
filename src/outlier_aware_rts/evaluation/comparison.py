@@ -29,7 +29,9 @@ from outlier_aware_rts.selection import (
     RiskScoreVector,
     RiskScoringConfig,
     compute_risk_scores,
+    select_additional_coverage,
     select_dbscan_under_budget,
+    select_dbscan_with_coverage_fill,
     select_under_budget,
 )
 
@@ -45,6 +47,7 @@ class ComparisonSettings(BaseModel):
     jaccard_weight: float = Field(default=0.5, ge=0.0, le=1.0)
     epsilon: float = Field(default=0.2, gt=0.0, le=1.0)
     min_samples: int = Field(default=3, ge=2)
+    cluster_coverage_fill: bool = False
 
 
 class SelectionRun(BaseModel):
@@ -86,28 +89,6 @@ def _pack_in_order(
         if costs[test_id] <= limit:
             selected.append(test_id)
             limit -= costs[test_id]
-    return tuple(selected)
-
-
-def _pack_additional_coverage(
-    lines: dict[str, set[int]], costs: dict[str, Fraction], limit: Fraction
-) -> tuple[str, ...]:
-    remaining = set(lines)
-    covered: set[int] = set()
-    selected: list[str] = []
-    while remaining:
-        gains = {
-            test_id: len(lines[test_id] - covered)
-            for test_id in remaining
-            if costs[test_id] <= limit
-        }
-        if not gains or max(gains.values()) == 0:
-            break
-        test_id = min(gains, key=lambda key: (-gains[key] / costs[key], -gains[key], key))
-        remaining.remove(test_id)
-        selected.append(test_id)
-        covered.update(lines[test_id])
-        limit -= costs[test_id]
     return tuple(selected)
 
 
@@ -213,18 +194,36 @@ def compare_at_equal_budgets(
         budget = Fraction(str(budget_seconds))
         subsets: list[tuple[str, tuple[str, ...], int | None]] = []
 
-        for method, risk in (
-            ("proposed_native", native_risk),
-            ("proposed_neutral_fallback", comparison_risk),
-        ):
-            result = select_dbscan_under_budget(
+        native = select_dbscan_under_budget(
+            dbscan,
+            distances,
+            test_features=features,
+            risk_scores=native_risk,
+            budget_seconds=budget_seconds,
+        )
+        subsets.append(("proposed_native", native.selection.selected_test_ids, None))
+        if settings.cluster_coverage_fill:
+            filled = select_dbscan_with_coverage_fill(
+                dbscan,
+                distances,
+                coverage=coverage,
+                test_features=features,
+                risk_scores=comparison_risk,
+                budget_seconds=budget_seconds,
+            )
+            neutral_selection = filled.primary
+            subsets.append(("proposed_cluster_coverage_fill", filled.selected_test_ids, None))
+        else:
+            neutral_selection = select_dbscan_under_budget(
                 dbscan,
                 distances,
                 test_features=features,
-                risk_scores=risk,
+                risk_scores=comparison_risk,
                 budget_seconds=budget_seconds,
             )
-            subsets.append((method, result.selection.selected_test_ids, None))
+        subsets.append(
+            ("proposed_neutral_fallback", neutral_selection.selection.selected_test_ids, None)
+        )
         for method, pool in pools.items():
             subset = select_under_budget(
                 [split[key] for key in pool],
@@ -238,7 +237,9 @@ def compare_at_equal_budgets(
                 ("change_relevance_ranking", _pack_in_order(change_order, costs, budget), None),
                 (
                     "greedy_additional_coverage",
-                    _pack_additional_coverage(lines, costs, budget),
+                    select_additional_coverage(
+                        coverage, test_features=features, budget_seconds=budget_seconds
+                    ),
                     None,
                 ),
             ]
