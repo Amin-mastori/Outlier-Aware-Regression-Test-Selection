@@ -44,6 +44,11 @@ DEFAULT_WORKTREE_PATH = REPOSITORY_ROOT / "data/interim/rtptorrent/1.1/worktrees
 DEFAULT_OUTPUT_DIRECTORY = DEFAULT_REPLAY_ROOT / "per-test-coverage/runs-v3-tls12"
 _ORIGINAL_ARGLINE = "<argLine>-Xmx1g -XX:MaxPermSize=256m</argLine>"
 _JACOCO_ARGLINE = "<argLine>@{argLine} -Xmx1g -XX:MaxPermSize=256m</argLine>"
+_PGINSTRUMENT_ARGLINE = (
+    "<argLine>-javaagent:pginstrument-0.1.0-shadow.jar "
+    "-Xbootclasspath/a:pginstrument-0.1.0-shadow.jar "
+    "-Dpginstrument.outfile=LittleProxy.pro</argLine>"
+)
 
 
 def _non_negative_integer(value: str) -> int:
@@ -117,6 +122,10 @@ def _validate_pom_overlay(worktree: Path) -> None:
     committed_pom = _git(worktree, ("show", "HEAD:pom.xml")).stdout
     if committed_pom.count(_ORIGINAL_ARGLINE) == 1:
         expected_pom = committed_pom.replace(_ORIGINAL_ARGLINE, _JACOCO_ARGLINE)
+        mismatch = "pom.xml does not match the exact JaCoCo replay overlay"
+    elif committed_pom.count(_PGINSTRUMENT_ARGLINE) == 1:
+        # Removing the legacy override lets JaCoCo supply the Surefire argLine.
+        expected_pom = committed_pom.replace(_PGINSTRUMENT_ARGLINE, "")
         mismatch = "pom.xml does not match the exact JaCoCo replay overlay"
     elif "<argLine" not in committed_pom:
         # JaCoCo supplies the Maven argLine property when Surefire has no override.
