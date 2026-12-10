@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 
@@ -38,6 +38,31 @@ def _nondominated_subsets(states: dict[Fraction, _Subset]) -> dict[Fraction, _Su
     return frontier
 
 
+def _budget_as_fraction(budget_seconds: float) -> Fraction:
+    """Validate an estimated-time budget and preserve its decimal value."""
+    if isinstance(budget_seconds, bool) or not isinstance(budget_seconds, int | float):
+        raise TypeError("budget_seconds must be a number")
+    try:
+        finite_budget = math.isfinite(budget_seconds)
+    except OverflowError as error:
+        raise ValueError("budget_seconds must be finite and non-negative") from error
+    if not finite_budget or budget_seconds < 0:
+        raise ValueError("budget_seconds must be finite and non-negative")
+    return Fraction(str(budget_seconds))
+
+
+def pack_in_order(
+    order: Sequence[str], costs: Mapping[str, Fraction], limit: Fraction
+) -> tuple[str, ...]:
+    """Take affordable tests in priority order, skipping those that do not fit."""
+    selected: list[str] = []
+    for test_id in order:
+        if costs[test_id] <= limit:
+            selected.append(test_id)
+            limit -= costs[test_id]
+    return tuple(selected)
+
+
 def select_under_budget(
     candidates: Sequence[TestCaseFeatures],
     *,
@@ -59,15 +84,7 @@ def select_under_budget(
 
     if not isinstance(risk_scores, RiskScoreVector):
         raise TypeError("risk_scores must be a RiskScoreVector")
-    if isinstance(budget_seconds, bool) or not isinstance(budget_seconds, int | float):
-        raise TypeError("budget_seconds must be a number")
-    try:
-        finite_budget = math.isfinite(budget_seconds)
-    except OverflowError as error:
-        raise ValueError("budget_seconds must be finite and non-negative") from error
-    if not finite_budget or budget_seconds < 0:
-        raise ValueError("budget_seconds must be finite and non-negative")
-    budget = Fraction(str(budget_seconds))
+    budget = _budget_as_fraction(budget_seconds)
 
     scores = dict(zip(risk_scores.test_ids, risk_scores.scores, strict=True))
     features_by_id: dict[str, TestCaseFeatures] = {}

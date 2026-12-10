@@ -18,6 +18,7 @@ from outlier_aware_rts.selection import (
     BudgetSelectionResult,
     RiskScoreVector,
     select_dbscan_under_budget,
+    select_dbscan_with_change_relevance,
 )
 
 ClusteredExample = tuple[
@@ -141,3 +142,34 @@ def test_an_outlier_must_have_a_risk_score(clustered_example: ClusteredExample) 
         select_dbscan_under_budget(
             clustering, distances, test_features=features, risk_scores=scores, budget_seconds=8
         )
+
+
+def test_change_relevance_admits_ordinary_members_and_uses_dbscan_for_ties(
+    clustered_example: ClusteredExample,
+) -> None:
+    clustering, distances, features, _ = clustered_example
+    scores = {"a-edge": 0.75, "b-z": 0.65, "outlier-low": 0.75, "outlier-hi": 1.0}
+    updated = [
+        item.model_copy(update={"change_impact_score": scores.get(item.test_id, 0.0)})
+        for item in features
+    ]
+
+    assert select_dbscan_with_change_relevance(
+        clustering, distances, test_features=updated, budget_seconds=4.0
+    ) == ("outlier-low", "a-edge", "b-z")
+
+
+def test_change_relevance_keeps_dbscan_priority_on_zero_signal_and_packs_slack(
+    clustered_example: ClusteredExample,
+) -> None:
+    clustering, distances, features, _ = clustered_example
+
+    assert select_dbscan_with_change_relevance(
+        clustering, distances, test_features=features, budget_seconds=4.0
+    ) == ("a-medoid", "a-edge")
+    assert (
+        select_dbscan_with_change_relevance(
+            clustering, distances, test_features=features, budget_seconds=0.0
+        )
+        == ()
+    )
