@@ -164,7 +164,11 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
         coverage_checksum_sha256=_sha((args.coverage / "SHA256SUMS").read_bytes()),
         changed_paths=changes,
         sklearn_version=sklearn_version,
-        comparison=compare_at_equal_budgets(coverage, features, settings=ComparisonSettings()),
+        comparison=compare_at_equal_budgets(
+            coverage,
+            features,
+            settings=ComparisonSettings(cluster_coverage_fill=args.cluster_coverage_fill),
+        ),
     )
 
 
@@ -327,6 +331,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     for key in ("coverage", "manifest", "provenance", "repository", "output"):
         select.add_argument(f"--{key}", type=Path, required=True)
+    select.add_argument(
+        "--cluster-coverage-fill",
+        action="store_true",
+        help="Include the optional cluster-member coverage fill variant.",
+    )
     evaluate = modes.add_parser(
         "evaluate", help="Compare frozen classes with archived target outcomes"
     )

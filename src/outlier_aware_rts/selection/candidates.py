@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 
 from numpy.typing import ArrayLike
 
 from outlier_aware_rts.clustering import DBSCANClusteringResult, select_cluster_medoids
-from outlier_aware_rts.data import TestCaseFeatures
+from outlier_aware_rts.data import CoverageMatrix, TestCaseFeatures
 from outlier_aware_rts.selection.budget import BudgetSelectionResult, select_under_budget
+from outlier_aware_rts.selection.coverage import select_additional_coverage
 from outlier_aware_rts.selection.risk import RiskScoreVector
 
 
@@ -65,3 +67,63 @@ def select_dbscan_under_budget(
         budget_seconds=budget_seconds,
     )
     return DBSCANBudgetSelectionResult(representative_test_ids, outlier_test_ids, selection)
+
+
+@dataclass(frozen=True, slots=True)
+class DBSCANCoverageFillResult:
+    """The unchanged risk-based selection followed by coverage additions."""
+
+    primary: DBSCANBudgetSelectionResult
+    additional_test_ids: tuple[str, ...]
+    estimated_duration_seconds: float
+
+    @property
+    def selected_test_ids(self) -> tuple[str, ...]:
+        """Return the primary subset in its original order, then the additions."""
+        return (*self.primary.selection.selected_test_ids, *self.additional_test_ids)
+
+
+def select_dbscan_with_coverage_fill(
+    clustering: DBSCANClusteringResult,
+    distances: ArrayLike,
+    *,
+    coverage: CoverageMatrix,
+    test_features: Sequence[TestCaseFeatures],
+    risk_scores: RiskScoreVector,
+    budget_seconds: float,
+    eligible_cluster_labels: Collection[int] | None = None,
+) -> DBSCANCoverageFillResult:
+    """Spend slack on ordinary members of eligible clusters with new coverage."""
+    coverage.require_test_order(clustering.test_ids)
+    primary = select_dbscan_under_budget(
+        clustering,
+        distances,
+        test_features=test_features,
+        risk_scores=risk_scores,
+        budget_seconds=budget_seconds,
+        eligible_cluster_labels=eligible_cluster_labels,
+    )
+    nominated = set(primary.representative_test_ids) | set(primary.outlier_test_ids)
+    ordinary = {
+        test_id
+        for test_id, label in zip(clustering.test_ids, clustering.labels, strict=True)
+        if test_id not in nominated
+        and (eligible_cluster_labels is None or label in eligible_cluster_labels)
+    }
+    added = select_additional_coverage(
+        coverage,
+        test_features=test_features,
+        budget_seconds=budget_seconds,
+        initial_test_ids=primary.selection.selected_test_ids,
+        eligible_test_ids=ordinary,
+    )
+    selected = set(primary.selection.selected_test_ids) | set(added)
+    total = sum(
+        (
+            Fraction(str(features.estimated_duration_seconds))
+            for features in test_features
+            if features.test_id in selected
+        ),
+        Fraction(0),
+    )
+    return DBSCANCoverageFillResult(primary, added, float(total))
