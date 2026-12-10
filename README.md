@@ -49,6 +49,10 @@ The [LittleProxy equal-budget comparison](docs/protocol/littleproxy-budget-compa
 reports a controlled single-target reconstruction, including the distinction
 between estimated selection budgets and recorded target runtimes.
 
+The [cluster coverage fill experiment](docs/protocol/littleproxy-cluster-coverage-fill.md)
+measures an optional admission rule for additional cluster members using the
+same budgets on the LittleProxy development case.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

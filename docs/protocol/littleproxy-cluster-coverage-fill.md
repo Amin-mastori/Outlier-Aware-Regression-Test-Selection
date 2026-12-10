@@ -54,3 +54,36 @@ repeat is a development-case diagnostic. Enforcing the estimated budget does
 not resolve underestimation of target duration. The report therefore keeps
 historical coverage, full-subset failure recall, and simulated detection at
 the recorded-time cap separate.
+
+## Results
+
+The added option produced five more plans. All 195 previous selections and
+their target evaluation rows reproduced exactly. The source inventory still
+contained 38 tests, with 1,988 distinct historical covered lines. The
+neutral-risk starting selection remained five tests covering 1,201 lines
+at every budget. It missed the one failing target class.
+
+| Budget | Filled tests | Historical lines | Estimated s | Recorded s, full list | Failure in list | Failure by cap |
+| ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 10% | 14 | 1,472 (74.0%) | 14.22 | 14.82 | No | No |
+| 20% | 18 | 1,528 (76.9%) | 27.10 | 98.62 | Yes | No |
+| 30% | 18 | 1,587 (79.8%) | 43.39 | 115.78 | Yes | No |
+| 50% | 21 | 1,627 (81.8%) | 74.42 | 137.70 | Yes | No |
+| 80% | 22 | 1,635 (82.2%) | 104.61 | 167.97 | Yes | Yes |
+
+At 30%, the added tests raised historical coverage by 386 lines and included
+the failed class. The class still did not finish by the recorded-time cap.
+At 80%, cluster fill and plain greedy additional coverage both covered 1,635
+historical lines and detected the failure before the simulated stop.
+
+| 80% budget comparison | Tests in full list | First recorded failure | Full recorded cost |
+| --- | ---: | ---: | ---: |
+| Cluster coverage fill | 22 | 94.913 s | 167.972 s |
+| Greedy additional coverage | 20 | 91.558 s | 164.617 s |
+
+The added option improved the nomination-only diagnostic on this development
+case. Greedy reached the same failure 3.355 seconds sooner at the 80% cap.
+Both full lists still exceeded that cap, and the original CI timing remains
+unverified.
+
+Frozen selection SHA-256: `a42d317c3a893b5997b3fd99323e3b1449a8ae8d777253305b13c65606ae83d8`.
