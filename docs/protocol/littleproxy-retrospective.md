@@ -6,7 +6,7 @@ outliers, and budgeted selection on the same input. Run this from the repository
 root in the project environment:
 
 ```bash
-uv run --no-sync python scripts/run_retrospective_coverage_demo.py \
+uv run --no-sync python scripts/run_littleproxy_retrospective.py \
   data/processed/rtptorrent/1.1/job-133623203/per-test-line-coverage-v1 \
   --epsilon 0.2 --min-samples 2 --budget-tests 5
 ```
