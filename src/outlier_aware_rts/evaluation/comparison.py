@@ -48,6 +48,7 @@ class ComparisonSettings(BaseModel):
     epsilon: float = Field(default=0.2, gt=0.0, le=1.0)
     min_samples: int = Field(default=3, ge=2)
     cluster_coverage_fill: bool = False
+    budget_reference_total_seconds: float | None = Field(default=None, gt=0.0)
 
 
 class SelectionRun(BaseModel):
@@ -130,6 +131,8 @@ def compare_at_equal_budgets(
     cost_values = {test_id: split[test_id].estimated_duration_seconds for test_id in ids}
     costs = {test_id: Fraction(str(value)) for test_id, value in cost_values.items()}
     total = sum(costs.values(), Fraction(0))
+    reference = settings.budget_reference_total_seconds
+    budget_base = total if reference is None else Fraction(str(reference))
     row_ptr = coverage.matrix.indptr
     lines = {
         test_id: set(int(j) for j in coverage.matrix.indices[row_ptr[i] : row_ptr[i + 1]])
@@ -190,7 +193,7 @@ def compare_at_equal_budgets(
 
     runs: list[SelectionRun] = []
     for percent in percentages:
-        budget_seconds = float(total * percent / 100)
+        budget_seconds = float(budget_base * percent / 100)
         budget = Fraction(str(budget_seconds))
         subsets: list[tuple[str, tuple[str, ...], int | None]] = []
 

@@ -31,12 +31,7 @@ from outlier_aware_rts.evaluation.comparison import (
     ComparisonSettings,
     compare_at_equal_budgets,
 )
-
-
-class _Revision(BaseModel):
-    job_id: str = Field(pattern=r"^[1-9][0-9]*$")
-    build_id: str = Field(pattern=r"^[1-9][0-9]*$")
-    revision: str = Field(pattern=r"^[0-9a-f]{40}$")
+from outlier_aware_rts.features.durations import DurationEstimator, DurationJob, DurationProfile
 
 
 class _ResultsIdentity(BaseModel):
@@ -47,11 +42,17 @@ class _ResultsIdentity(BaseModel):
 class _Provenance(BaseModel):
     schema_version: Literal[1]
     mode: Literal["reconstructed_historical_revision"]
-    source: _Revision
-    target: _Revision
+    source: DurationJob
+    target: DurationJob
     ci_precedence: Literal["unverified", "verified"]
     rtptorrent: _ResultsIdentity
     manifest_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class _DurationProfileReference(BaseModel):
+    estimator: DurationEstimator
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    original_ci_completion_verified: Literal[False] = False
 
 
 class _FrozenSelection(BaseModel):
@@ -65,6 +66,7 @@ class _FrozenSelection(BaseModel):
     changed_paths: tuple[str, ...]
     sklearn_version: str
     comparison: BudgetComparison
+    duration_profile: _DurationProfileReference | None = None
 
 
 class _RecordedResult(BaseModel):
@@ -140,6 +142,34 @@ def _feature_inputs(
     return selected_coverage, features
 
 
+def _apply_duration_profile(
+    features: list[TestCaseFeatures],
+    provenance: _Provenance,
+    path: Path,
+    estimator: DurationEstimator,
+) -> tuple[list[TestCaseFeatures], _DurationProfileReference, float]:
+    raw = path.read_bytes()
+    profile = DurationProfile.model_validate_json(raw)
+    anchor_costs = {f.test_id: f.estimated_duration_seconds for f in features}
+    if (
+        profile.source_jobs[0] != provenance.source
+        or profile.target != provenance.target
+        or profile.source_manifest_sha256 != provenance.manifest_sha256
+        or profile.rtptorrent_member_sha256 != provenance.rtptorrent.member_sha256
+        or profile.anchor_costs != anchor_costs
+    ):
+        raise ValueError("duration profile does not match the same source, target, and test roster")
+    costs = profile.estimate(estimator)
+    recosted = [
+        f.model_copy(update={"estimated_duration_seconds": costs[f.test_id]}) for f in features
+    ]
+    return (
+        recosted,
+        _DurationProfileReference(estimator=estimator, sha256=_sha(raw)),
+        profile.reference_seconds,
+    )
+
+
 def _select(args: argparse.Namespace) -> _FrozenSelection:
     provenance = _Provenance.model_validate_json(args.provenance.read_bytes())
     if (
@@ -159,7 +189,14 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
         raise ValueError("coverage artifact is not from the source job and revision")
     changes = _changed_paths(args.repository, provenance.target.revision)
     coverage, features = _feature_inputs(artifact.coverage, args.manifest, changes)
+    profile_reference = None
+    budget_reference = None
+    if args.duration_profile is not None:
+        features, profile_reference, budget_reference = _apply_duration_profile(
+            features, provenance, args.duration_profile, args.duration_estimator
+        )
     return _FrozenSelection(
+        duration_profile=profile_reference,
         provenance=provenance,
         coverage_checksum_sha256=_sha((args.coverage / "SHA256SUMS").read_bytes()),
         changed_paths=changes,
@@ -167,7 +204,10 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
         comparison=compare_at_equal_budgets(
             coverage,
             features,
-            settings=ComparisonSettings(cluster_coverage_fill=args.cluster_coverage_fill),
+            settings=ComparisonSettings(
+                cluster_coverage_fill=args.cluster_coverage_fill,
+                budget_reference_total_seconds=budget_reference,
+            ),
         ),
     )
 
@@ -303,12 +343,27 @@ def _metrics(
             }
         )
     return {
+        "duration_fit": _duration_fit(pool, target),
         "target_executed_classes": len(target),
         "target_fully_skipped_classes": skipped_classes,
         "target_failed_classes": sorted(failures),
         "failed_classes_outside_candidate_pool": sorted(failures - pool.keys()),
         "metrics": summaries,
         "runs": details,
+    }
+
+
+def _duration_fit(
+    costs: Mapping[str, float],
+    target: Mapping[str, _RecordedResult],
+) -> dict[str, int | float | None]:
+    observed = [(cost, target[key].seconds) for key, cost in costs.items() if key in target]
+    return {
+        "matched_tests": len(observed),
+        "mean_absolute_error_seconds": (
+            mean(abs(estimate - actual) for estimate, actual in observed) if observed else None
+        ),
+        "underestimated_tests": sum(estimate < actual for estimate, actual in observed),
     }
 
 
@@ -336,12 +391,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Include the optional cluster-member coverage fill variant.",
     )
+    select.add_argument("--duration-profile", type=Path)
+    select.add_argument("--duration-estimator", choices=("median", "p90"))
     evaluate = modes.add_parser(
         "evaluate", help="Compare frozen classes with archived target outcomes"
     )
     for key in ("selection", "rtptorrent", "output"):
         evaluate.add_argument(f"--{key}", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.mode == "select" and (args.duration_profile is None) != (
+        args.duration_estimator is None
+    ):
+        parser.error("--duration-profile and --duration-estimator must be used together")
     try:
         if args.mode == "select":
             plan = _select(args)
@@ -355,6 +416,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "schema_version": 1,
                 "mode": plan.mode,
                 "selection_sha256": _sha(raw),
+                "duration_profile": (
+                    plan.duration_profile.model_dump() if plan.duration_profile else None
+                ),
                 **_metrics(plan, observed, skipped),
             }
             _write_new(args.output, report)
