@@ -53,6 +53,9 @@ The [cluster coverage fill experiment](docs/protocol/littleproxy-cluster-coverag
 measures an optional admission rule for additional cluster members using the
 same budgets on the LittleProxy development case.
 
+The [LittleProxy historical duration study](docs/protocol/littleproxy-historical-duration.md) compares one-job, median,
+and P90 cost estimates using the same execution deadlines.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

@@ -76,3 +76,44 @@ using matched, executed target classes. For budgeted methods also report
 full-subset overruns and which failures finish within each fixed cap.
 This target has been used in prior development and does not provide an
 independent evaluation of cost policies.
+
+## Results
+
+The profile contained five positive source durations for each of the 38
+test classes, for 190 observations. The source job IDs were `131004893`,
+`130056657`, `123234342`, `123233417` and `123233389`. For each cost policy,
+the 200 selections used the same methods, budgets and random seeds. The
+single-job results reproduced the prior cluster fill comparison exactly.
+
+| Cost policy | Estimated suite s | Mean absolute error per class | Underestimates (of 38) | Full-list overruns (of 200) |
+| --- | ---: | ---: | ---: | ---: |
+| One source job | 152.193 | 2.251 s | 27 | 116 |
+| Five-job median | 145.106 | 1.950 s | 16 | 108 |
+| Five-job P90 | 164.653 | 2.356 s | 4 | 60 |
+
+The overrun counts use the same mix of methods and budgets for each
+estimator, including 150 random subsets. Median had the lowest mean
+absolute error. P90 had fewer underestimates and full-list overruns.
+
+| Cost policy | Estimated time for failing class | Cluster fill failure by the 80% cap | Greedy failure by the 80% cap |
+| --- | ---: | ---: | ---: |
+| One source job | 3.101 s | 94.913 s | 91.558 s |
+| Five-job median | 3.508 s | 119.810 s | 117.485 s |
+| Five-job P90 | 3.820 s | 115.779 s | 112.424 s |
+
+`UnencryptedUDTChainedProxyTest` actually took `73.211` seconds in the
+recorded target. The successful cases in the stop simulation remained the
+same for all three profiles: cluster fill, plain greedy, and 9 of 30 random
+runs at the 80% cap (`121.7544` seconds). None finished the failed class
+within the 10%, 20%, 30%, or 50% caps. The multi-job estimates changed the
+cost errors and scheduling order without improving detection in this
+development case.
+
+### Frozen inputs
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Duration profile | `81b9ec5ff39d2beadca34155b71df10513b77218a0b6682bbe38f46177ade733` |
+| One source job selections | `a42d317c3a893b5997b3fd99323e3b1449a8ae8d777253305b13c65606ae83d8` |
+| Five-job median selections | `ec764dcd3939c89041093be5ecc69c733de71280f1b072fb775397ac38f32860` |
+| Five-job P90 selections | `e162f09719275f0a6dfc4aae79628bbb940adda29c78bcc01598ef3093024c7e` |
