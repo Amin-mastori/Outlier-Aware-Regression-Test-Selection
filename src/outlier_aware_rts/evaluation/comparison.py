@@ -1,0 +1,282 @@
+"""Equal estimated-time comparison from selection-time inputs only."""
+
+from __future__ import annotations
+
+import random
+from collections.abc import Sequence
+from fractions import Fraction
+
+import numpy as np
+from numpy.typing import NDArray
+from pydantic import BaseModel, ConfigDict, Field
+from sklearn.cluster import HDBSCAN, AgglomerativeClustering
+
+from outlier_aware_rts.clustering import (
+    DBSCANClusteringConfig,
+    cluster_precomputed_dbscan,
+    select_cluster_medoids,
+)
+from outlier_aware_rts.data import CoverageMatrix, TestCaseFeatures
+from outlier_aware_rts.distance import DistanceCompositionConfig, pairwise_combined_distance
+from outlier_aware_rts.features import (
+    MetadataFeatureConfig,
+    RobustNormalizationConfig,
+    apply_robust_metadata_normalization,
+    build_metadata_features,
+    fit_robust_metadata_normalizer,
+)
+from outlier_aware_rts.selection import (
+    RiskScoreVector,
+    RiskScoringConfig,
+    compute_risk_scores,
+    select_dbscan_under_budget,
+    select_under_budget,
+)
+
+
+class ComparisonSettings(BaseModel):
+    """Fixed LittleProxy pilot settings, chosen without target outcomes."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+    budget_percentages: tuple[int, ...] = (10, 20, 30, 50, 80)
+    random_seed: int = Field(default=20260827, ge=0)
+    random_repetitions: int = Field(default=30, gt=0)
+    jaccard_weight: float = Field(default=0.5, ge=0.0, le=1.0)
+    epsilon: float = Field(default=0.2, gt=0.0, le=1.0)
+    min_samples: int = Field(default=3, ge=2)
+
+
+class SelectionRun(BaseModel):
+    """One fixed subset under an estimated-time limit."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+    method: str
+    budget_percent: int = Field(gt=0, le=100)
+    budget_seconds: float = Field(gt=0)
+    estimated_seconds: float = Field(ge=0)
+    test_ids: tuple[str, ...]
+    historical_covered_lines: int = Field(ge=0)
+    seed: int | None = None
+
+
+class BudgetComparison(BaseModel):
+    """Selections and diagnostics that require no target test results."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+    settings: ComparisonSettings
+    cost_seconds_by_test: dict[str, float]
+    total_estimated_seconds: float
+    historical_line_count: int
+    raw_risk_min: float
+    raw_risk_max: float
+    neutral_risk_used: bool
+    dbscan_medoids: tuple[str, ...]
+    dbscan_outliers: tuple[str, ...]
+    runs: tuple[SelectionRun, ...]
+
+
+def _pack_in_order(
+    order: Sequence[str], costs: dict[str, Fraction], limit: Fraction
+) -> tuple[str, ...]:
+    selected: list[str] = []
+    for test_id in order:
+        if costs[test_id] <= limit:
+            selected.append(test_id)
+            limit -= costs[test_id]
+    return tuple(selected)
+
+
+def _pack_additional_coverage(
+    lines: dict[str, set[int]], costs: dict[str, Fraction], limit: Fraction
+) -> tuple[str, ...]:
+    remaining = set(lines)
+    covered: set[int] = set()
+    selected: list[str] = []
+    while remaining:
+        gains = {
+            test_id: len(lines[test_id] - covered)
+            for test_id in remaining
+            if costs[test_id] <= limit
+        }
+        if not gains or max(gains.values()) == 0:
+            break
+        test_id = min(gains, key=lambda key: (-gains[key] / costs[key], -gains[key], key))
+        remaining.remove(test_id)
+        selected.append(test_id)
+        covered.update(lines[test_id])
+        limit -= costs[test_id]
+    return tuple(selected)
+
+
+def _cluster_pool(
+    ids: tuple[str, ...], distances: NDArray[np.float64], labels: NDArray[np.int64]
+) -> tuple[str, ...]:
+    """Return one medoid per cluster and all noise from the clustering baseline."""
+    members: dict[int, list[int]] = {}
+    candidates: list[str] = []
+    for index, label in enumerate(labels):
+        if label == -1:
+            candidates.append(ids[index])
+        else:
+            members.setdefault(int(label), []).append(index)
+    for cluster in members.values():
+        medoid = min(cluster, key=lambda j: (float(np.sum(distances[j, cluster])), ids[j]))
+        candidates.append(ids[medoid])
+    return tuple(candidates)
+
+
+def compare_at_equal_budgets(
+    coverage: CoverageMatrix,
+    features: Sequence[TestCaseFeatures],
+    *,
+    settings: ComparisonSettings,
+) -> BudgetComparison:
+    """Compare a native selector, its cold-start diagnostic, and eight baselines."""
+    ids = coverage.test_ids
+    coverage.require_test_order([item.test_id for item in features])
+    if len(ids) < settings.min_samples:
+        raise ValueError("candidate pool is too small for the planned clustering baselines")
+    percentages = settings.budget_percentages
+    if not percentages or tuple(sorted(set(percentages))) != percentages:
+        raise ValueError("budget percentages must be nonempty, unique, and in ascending order")
+    if percentages[0] <= 0 or percentages[-1] > 100:
+        raise ValueError("budget percentages must lie in (0, 100]")
+
+    split = dict(zip(ids, features, strict=True))
+    cost_values = {test_id: split[test_id].estimated_duration_seconds for test_id in ids}
+    costs = {test_id: Fraction(str(value)) for test_id, value in cost_values.items()}
+    total = sum(costs.values(), Fraction(0))
+    row_ptr = coverage.matrix.indptr
+    lines = {
+        test_id: set(int(j) for j in coverage.matrix.indices[row_ptr[i] : row_ptr[i + 1]])
+        for i, test_id in enumerate(ids)
+    }
+
+    metadata = build_metadata_features(
+        features,
+        config=MetadataFeatureConfig(
+            failure_prior_alpha=1.0, failure_prior_beta=1.0, recency_half_life_builds=5.0
+        ),
+    )
+    fitted = fit_robust_metadata_normalizer(
+        metadata, config=RobustNormalizationConfig(lower_quantile=0.05, upper_quantile=0.95)
+    )
+    normalized = apply_robust_metadata_normalization(metadata, normalizer=fitted)
+    native_risk = compute_risk_scores(
+        normalized,
+        config=RiskScoringConfig(
+            failure_history_weight=1 / 3, failure_recency_weight=1 / 3, change_impact_weight=1 / 3
+        ),
+    )
+    neutral = not np.any(native_risk.scores)
+    comparison_risk = (
+        RiskScoreVector(test_ids=ids, scores=np.ones(len(ids))) if neutral else native_risk
+    )
+    distances = pairwise_combined_distance(
+        coverage,
+        normalized,
+        config=DistanceCompositionConfig(jaccard_weight=settings.jaccard_weight),
+    )
+    dbscan = cluster_precomputed_dbscan(
+        ids,
+        distances,
+        config=DBSCANClusteringConfig(epsilon=settings.epsilon, min_samples=settings.min_samples),
+    )
+    medoids = select_cluster_medoids(dbscan, distances)
+    agglomerative = AgglomerativeClustering(
+        n_clusters=None,
+        metric="precomputed",
+        linkage="average",
+        distance_threshold=settings.epsilon,
+    ).fit_predict(distances.copy())
+    hdbscan = HDBSCAN(
+        min_cluster_size=settings.min_samples,
+        min_samples=settings.min_samples,
+        metric="precomputed",
+    ).fit_predict(distances.copy())
+    pools = {
+        "dbscan_medoids_only": medoids,
+        "agglomerative_medoids": _cluster_pool(ids, distances, agglomerative),
+        "hdbscan_medoids_and_noise": _cluster_pool(ids, distances, hdbscan),
+        "full_pool_knapsack": ids,
+    }
+    failure_scores = dict(zip(ids, metadata.values[:, 0], strict=True))
+    history_order = sorted(ids, key=lambda key: (-float(failure_scores[key]), key))
+    change_order = sorted(ids, key=lambda key: (-split[key].change_impact_score, key))
+
+    runs: list[SelectionRun] = []
+    for percent in percentages:
+        budget_seconds = float(total * percent / 100)
+        budget = Fraction(str(budget_seconds))
+        subsets: list[tuple[str, tuple[str, ...], int | None]] = []
+
+        for method, risk in (
+            ("proposed_native", native_risk),
+            ("proposed_neutral_fallback", comparison_risk),
+        ):
+            result = select_dbscan_under_budget(
+                dbscan,
+                distances,
+                test_features=features,
+                risk_scores=risk,
+                budget_seconds=budget_seconds,
+            )
+            subsets.append((method, result.selection.selected_test_ids, None))
+        for method, pool in pools.items():
+            subset = select_under_budget(
+                [split[key] for key in pool],
+                risk_scores=comparison_risk,
+                budget_seconds=budget_seconds,
+            )
+            subsets.append((method, subset.selected_test_ids, None))
+        subsets.extend(
+            [
+                ("failure_history_ranking", _pack_in_order(history_order, costs, budget), None),
+                ("change_relevance_ranking", _pack_in_order(change_order, costs, budget), None),
+                (
+                    "greedy_additional_coverage",
+                    _pack_additional_coverage(lines, costs, budget),
+                    None,
+                ),
+            ]
+        )
+
+        for random_seed in range(
+            settings.random_seed, settings.random_seed + settings.random_repetitions
+        ):
+            order = sorted(ids)
+            random.Random(random_seed).shuffle(order)
+            subsets.append(("random", _pack_in_order(order, costs, budget), random_seed))
+
+        for method, selected, seed in subsets:
+            used = sum((costs[key] for key in selected), Fraction(0))
+            if used > budget or len(set(selected)) != len(selected):
+                raise ValueError(f"{method} produced an invalid budgeted subset")
+            count = len(set().union(*(lines[key] for key in selected)))
+            runs.append(
+                SelectionRun(
+                    method=method,
+                    budget_percent=percent,
+                    budget_seconds=budget_seconds,
+                    estimated_seconds=float(used),
+                    test_ids=selected,
+                    historical_covered_lines=count,
+                    seed=seed,
+                )
+            )
+
+    return BudgetComparison(
+        settings=settings,
+        cost_seconds_by_test=cost_values,
+        total_estimated_seconds=float(total),
+        historical_line_count=coverage.n_entities,
+        raw_risk_min=float(np.min(native_risk.scores)),
+        raw_risk_max=float(np.max(native_risk.scores)),
+        neutral_risk_used=neutral,
+        dbscan_medoids=medoids,
+        dbscan_outliers=dbscan.noise_test_ids,
+        runs=tuple(runs),
+    )
