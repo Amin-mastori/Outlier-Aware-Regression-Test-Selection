@@ -1,0 +1,1488 @@
+{
+  "schema_version": 1,
+  "implementation_commit": "0f84321a7d6e2a7a33006da971498c49fed067b5",
+  "plan_sha256": "616985c6f83a5b812033673fc87df76373c9c22ad1f1f318e6d8410ee9c071e4",
+  "defects4j_cli": {
+    "cases": [
+      {
+        "bug": "Cli-1",
+        "buggy_revision": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+        "historical_parent": "f5577336f8755f0a95bb4d715157acf4aee2d8d7",
+        "failing_methods": [
+          "org.apache.commons.cli.bug.BugCLI13Test::testCLI13"
+        ],
+        "failing_classes": [
+          "org.apache.commons.cli.bug.BugCLI13Test"
+        ],
+        "total_candidates": 16,
+        "historical_profiles": 15,
+        "cold_start_tests": [
+          "org.apache.commons.cli.bug.BugCLI13Test"
+        ],
+        "positive_change_candidates": 0,
+        "selections_sha256": "dc0b0a88f96bb24b322081b534403a72baacc2539eadb50a545138ef3f42c73a"
+      },
+      {
+        "bug": "Cli-2",
+        "buggy_revision": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+        "historical_parent": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+        "failing_methods": [
+          "org.apache.commons.cli.bug.BugCLI51Test::test"
+        ],
+        "failing_classes": [
+          "org.apache.commons.cli.bug.BugCLI51Test"
+        ],
+        "total_candidates": 17,
+        "historical_profiles": 15,
+        "cold_start_tests": [
+          "org.apache.commons.cli.bug.BugCLI13Test",
+          "org.apache.commons.cli.bug.BugCLI51Test"
+        ],
+        "positive_change_candidates": 15,
+        "selections_sha256": "f76f32593a38d2330b06100c0937eb5461df6d5fb3bf099825af85c9ee0e543e"
+      },
+      {
+        "bug": "Cli-9",
+        "buggy_revision": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+        "historical_parent": "4f407378c93b9e2a8e24c855e8bed5eb12bf7a06",
+        "failing_methods": [
+          "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+          "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions"
+        ],
+        "failing_classes": [
+          "org.apache.commons.cli.OptionsTest",
+          "org.apache.commons.cli.ParseRequiredTest"
+        ],
+        "total_candidates": 22,
+        "historical_profiles": 22,
+        "cold_start_tests": [],
+        "positive_change_candidates": 16,
+        "selections_sha256": "c2ca1942f680ee91d37d3b004ab06fc26fda556d839f6cddf9f290158bbe4ff7"
+      }
+    ],
+    "metrics": {
+      "proposed_native": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        }
+      },
+      "proposed_dbscan_change_relevance": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        }
+      },
+      "proposed_cluster_coverage_fill": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        }
+      },
+      "proposed_neutral_fallback": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        }
+      },
+      "dbscan_medoids_only": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "agglomerative_medoids": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 2,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        }
+      },
+      "hdbscan_medoids_and_noise": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        }
+      },
+      "full_pool_knapsack": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 4.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        }
+      },
+      "failure_history_ranking": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 4.0,
+          "cases_with_failure_completed_per_draw": 3.0
+        }
+      },
+      "change_relevance_ranking": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        }
+      },
+      "greedy_additional_coverage": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 2,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "change_relevance_per_second": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        }
+      },
+      "proposed_dbscan_change_relevance_per_second": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        }
+      },
+      "change_relevance_with_failure_history": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        }
+      },
+      "proposed_dbscan_change_relevance_with_failure_history": {
+        "10": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "50": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 1,
+          "failed_classes_completed_per_draw": 1.0,
+          "cases_with_failure_completed_per_draw": 1.0
+        },
+        "80": {
+          "runs": 3,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 3.0,
+          "cases_with_failure_completed_per_draw": 2.0
+        }
+      },
+      "random": {
+        "10": {
+          "runs": 90,
+          "known_prefixes": 90,
+          "known_full_selection_durations": 90,
+          "full_selection_overruns": 5,
+          "failed_classes_completed_per_draw": 0.466667,
+          "cases_with_failure_completed_per_draw": 0.466667
+        },
+        "20": {
+          "runs": 90,
+          "known_prefixes": 90,
+          "known_full_selection_durations": 90,
+          "full_selection_overruns": 5,
+          "failed_classes_completed_per_draw": 0.9,
+          "cases_with_failure_completed_per_draw": 0.866667
+        },
+        "30": {
+          "runs": 90,
+          "known_prefixes": 90,
+          "known_full_selection_durations": 90,
+          "full_selection_overruns": 9,
+          "failed_classes_completed_per_draw": 1.1,
+          "cases_with_failure_completed_per_draw": 1.033333
+        },
+        "50": {
+          "runs": 90,
+          "known_prefixes": 90,
+          "known_full_selection_durations": 90,
+          "full_selection_overruns": 15,
+          "failed_classes_completed_per_draw": 1.8,
+          "cases_with_failure_completed_per_draw": 1.666667
+        },
+        "80": {
+          "runs": 90,
+          "known_prefixes": 90,
+          "known_full_selection_durations": 90,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 2.933333,
+          "cases_with_failure_completed_per_draw": 2.433333
+        }
+      }
+    }
+  },
+  "littleproxy_holdout": {
+    "cases": [
+      {
+        "job": "133622851",
+        "target_revision": "d3cda75657fae054370bb9a3edf696c9c177f704",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "823ce73d7b5b5e32db62ffd61741ad8018d1797cd849b80502af94607db62e3e"
+      },
+      {
+        "job": "130056657",
+        "target_revision": "070ceaa4c7b43a6d4d044db3babe63e9f2f1071f",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "2c11c6a32e6c15c1289d5060d161df33325683fe6adc10e10e0e4f4dd8f49bbe"
+      },
+      {
+        "job": "123234342",
+        "target_revision": "3667e7dab532774db60437d7c9ce10a6f8578a17",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "0c36442764d0cf6bb7a3783093e1ecef82f11ca0fdff023b7e57d7e927dd00f2"
+      },
+      {
+        "job": "123233417",
+        "target_revision": "67065592b2675a5cf92e69d07abde9619a5da663",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "dfeef1fb1cea2a2e5d7bf0690bb3491970e3d355c513918182973591c2feffca"
+      },
+      {
+        "job": "122135721",
+        "target_revision": "8064e101ebe63c7be118c95a17aa9c1f2547e554",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "6fa3b17740962c2f22747c74d56dc38af6b54b552a97388ff171bacffc407ff8"
+      },
+      {
+        "job": "118713821",
+        "target_revision": "b599ba994fe8cb1a123f19f4036b9b40dd3dc939",
+        "source_revision": "a506adac83bf84fafe1d23ed38717f0d5d7f9424",
+        "total_candidates": 15,
+        "observed_candidates": 14,
+        "observed_classes": 38,
+        "skipped_classes": 2,
+        "failing_classes": [],
+        "failing_classes_outside_roster": [],
+        "selections_sha256": "52c709e6f4071c4821aac3c0966e19a3c344ab16c10ebd4762d78f448a69cc2b"
+      }
+    ],
+    "metrics": {
+      "proposed_native": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "proposed_dbscan_change_relevance": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "proposed_cluster_coverage_fill": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 3,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "proposed_neutral_fallback": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "dbscan_medoids_only": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "agglomerative_medoids": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "hdbscan_medoids_and_noise": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 3,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "full_pool_knapsack": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 3,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "failure_history_ranking": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "change_relevance_ranking": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 5,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 5,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "greedy_additional_coverage": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 5,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "change_relevance_per_second": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "proposed_dbscan_change_relevance_per_second": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 0,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "change_relevance_with_failure_history": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 5,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 5,
+          "known_full_selection_durations": 5,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 6,
+          "known_full_selection_durations": 6,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "proposed_dbscan_change_relevance_with_failure_history": {
+        "10": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 6,
+          "known_prefixes": 2,
+          "known_full_selection_durations": 2,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 6,
+          "known_prefixes": 3,
+          "known_full_selection_durations": 3,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      },
+      "random": {
+        "10": {
+          "runs": 180,
+          "known_prefixes": 45,
+          "known_full_selection_durations": 0,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "20": {
+          "runs": 180,
+          "known_prefixes": 48,
+          "known_full_selection_durations": 48,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "30": {
+          "runs": 180,
+          "known_prefixes": 24,
+          "known_full_selection_durations": 24,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "50": {
+          "runs": 180,
+          "known_prefixes": 30,
+          "known_full_selection_durations": 30,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        },
+        "80": {
+          "runs": 180,
+          "known_prefixes": 30,
+          "known_full_selection_durations": 30,
+          "full_selection_overruns": 0,
+          "failed_classes_completed_per_draw": 0.0,
+          "cases_with_failure_completed_per_draw": 0.0
+        }
+      }
+    }
+  }
+}
