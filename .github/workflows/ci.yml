@@ -58,3 +58,8 @@ jobs:
           --cov=outlier_aware_rts
           --cov-report=term-missing
           --cov-fail-under=90
+
+      - name: Reproduce thesis results
+        run: >-
+          uv run --no-sync python -m scripts.reproduce_thesis replay
+          --verify-published --output-directory "$RUNNER_TEMP/thesis-reproduction"
