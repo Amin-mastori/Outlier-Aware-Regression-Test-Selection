@@ -81,7 +81,11 @@ The [Defects4J Cli feasibility pilot](docs/protocol/defects4j-cli-pilot.md) reco
 paired developer-suite verdicts, per-method wall-clock samples, and fixed-revision coverage
 on three benchmark bugs in Apache Commons CLI.
 
-No experimental effectiveness claims are made at this stage.
+The [equal-budget comparison](docs/protocol/final-budget-comparison.md) evaluates
+the selector and baselines on the three Defects4J Cli pilot faults and six held-out
+LittleProxy revisions using historical inputs and a recorded deadline replay.
+
+The reported findings apply to these cohorts and budget settings.
 
 ## Repository Structure
 
