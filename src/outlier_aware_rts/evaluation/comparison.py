@@ -20,6 +20,7 @@ from outlier_aware_rts.data import CoverageMatrix, TestCaseFeatures
 from outlier_aware_rts.distance import DistanceCompositionConfig, pairwise_combined_distance
 from outlier_aware_rts.features import (
     MetadataFeatureConfig,
+    MetadataFeatureMatrix,
     RobustNormalizationConfig,
     apply_robust_metadata_normalization,
     build_metadata_features,
@@ -109,6 +110,37 @@ def _cluster_pool(
     return tuple(candidates)
 
 
+def _selection_inputs(
+    coverage: CoverageMatrix,
+    features: Sequence[TestCaseFeatures],
+    *,
+    jaccard_weight: float,
+) -> tuple[MetadataFeatureMatrix, RiskScoreVector, NDArray[np.float64]]:
+    """Build the features, native risk, and distances used by both policies."""
+    metadata = build_metadata_features(
+        features,
+        config=MetadataFeatureConfig(
+            failure_prior_alpha=1.0, failure_prior_beta=1.0, recency_half_life_builds=5.0
+        ),
+    )
+    fitted = fit_robust_metadata_normalizer(
+        metadata, config=RobustNormalizationConfig(lower_quantile=0.05, upper_quantile=0.95)
+    )
+    normalized = apply_robust_metadata_normalization(metadata, normalizer=fitted)
+    native_risk = compute_risk_scores(
+        normalized,
+        config=RiskScoringConfig(
+            failure_history_weight=1 / 3, failure_recency_weight=1 / 3, change_impact_weight=1 / 3
+        ),
+    )
+    distances = pairwise_combined_distance(
+        coverage,
+        normalized,
+        config=DistanceCompositionConfig(jaccard_weight=jaccard_weight),
+    )
+    return metadata, native_risk, distances
+
+
 def compare_at_equal_budgets(
     coverage: CoverageMatrix,
     features: Sequence[TestCaseFeatures],
@@ -144,30 +176,12 @@ def compare_at_equal_budgets(
         for i, test_id in enumerate(ids)
     }
 
-    metadata = build_metadata_features(
-        features,
-        config=MetadataFeatureConfig(
-            failure_prior_alpha=1.0, failure_prior_beta=1.0, recency_half_life_builds=5.0
-        ),
-    )
-    fitted = fit_robust_metadata_normalizer(
-        metadata, config=RobustNormalizationConfig(lower_quantile=0.05, upper_quantile=0.95)
-    )
-    normalized = apply_robust_metadata_normalization(metadata, normalizer=fitted)
-    native_risk = compute_risk_scores(
-        normalized,
-        config=RiskScoringConfig(
-            failure_history_weight=1 / 3, failure_recency_weight=1 / 3, change_impact_weight=1 / 3
-        ),
+    metadata, native_risk, distances = _selection_inputs(
+        coverage, features, jaccard_weight=settings.jaccard_weight
     )
     neutral = not np.any(native_risk.scores)
     comparison_risk = (
         RiskScoreVector(test_ids=ids, scores=np.ones(len(ids))) if neutral else native_risk
-    )
-    distances = pairwise_combined_distance(
-        coverage,
-        normalized,
-        config=DistanceCompositionConfig(jaccard_weight=settings.jaccard_weight),
     )
     dbscan = cluster_precomputed_dbscan(
         ids,

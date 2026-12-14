@@ -85,6 +85,9 @@ The [equal-budget comparison](docs/protocol/final-budget-comparison.md) evaluate
 the selector and baselines on the three Defects4J Cli pilot faults and six held-out
 LittleProxy revisions using historical inputs and a recorded deadline replay.
 
+The [DBSCAN outlier and parameter sensitivity study](docs/protocol/dbscan-outlier-sensitivity.md) compares matched outlier policies
+and a 20-setting parameter grid at the established deadlines.
+
 The reported findings apply to these cohorts and budget settings.
 
 ## Repository Structure
