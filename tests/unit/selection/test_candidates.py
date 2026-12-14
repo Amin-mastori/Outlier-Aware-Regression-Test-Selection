@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from fractions import Fraction
 from typing import cast
 
 import pytest
@@ -20,6 +21,7 @@ from outlier_aware_rts.selection import (
     select_dbscan_under_budget,
     select_dbscan_with_change_relevance,
 )
+from outlier_aware_rts.selection.candidates import rank_by_change_relevance
 
 ClusteredExample = tuple[
     DBSCANClusteringResult, list[list[float]], list[CaseFeatures], RiskScoreVector
@@ -194,3 +196,21 @@ def test_change_relevance_per_second_uses_cost_and_preserves_dbscan_ties(
         budget_seconds=3.0,
         relevance_per_second=True,
     ) == ("outlier-low", "b-z")
+
+
+def test_history_priority_applies_only_when_all_change_scores_are_zero(
+    clustered_example: ClusteredExample,
+) -> None:
+    _, _, features, _ = clustered_example
+    by_id = {item.test_id: item for item in features}
+    rates = {test_id: Fraction(0) for test_id in by_id}
+    rates["b-z"] = Fraction(1, 5)
+    order = rank_by_change_relevance(
+        by_id, nominated_test_ids={"a-medoid", "outlier-low"}, failure_rates_when_no_change=rates
+    )
+    assert order[:3] == ("b-z", "a-medoid", "outlier-low")
+
+    by_id["a-edge"] = by_id["a-edge"].model_copy(update={"change_impact_score": 0.1})
+    assert rank_by_change_relevance(
+        by_id, nominated_test_ids={"a-medoid", "outlier-low"}, failure_rates_when_no_change=rates
+    ) == rank_by_change_relevance(by_id, nominated_test_ids={"a-medoid", "outlier-low"})

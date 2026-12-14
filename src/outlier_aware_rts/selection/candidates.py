@@ -87,11 +87,14 @@ def rank_by_change_relevance(
     *,
     nominated_test_ids: Collection[str] = (),
     costs: Mapping[str, Fraction] | None = None,
+    failure_rates_when_no_change: Mapping[str, Fraction] | None = None,
 ) -> tuple[str, ...]:
-    """Rank by impact or impact per estimated second, favoring nominees on ties."""
+    """Rank by impact and optionally use historical failure rates for all-zero impact."""
     scores = {
         test_id: Fraction(str(item.change_impact_score)) for test_id, item in features.items()
     }
+    if failure_rates_when_no_change is not None and not any(scores.values()):
+        scores = {test_id: failure_rates_when_no_change[test_id] for test_id in scores}
     if costs is not None:
         scores = {test_id: score / costs[test_id] for test_id, score in scores.items()}
     return tuple(
