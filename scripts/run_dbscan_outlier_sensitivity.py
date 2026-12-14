@@ -100,9 +100,7 @@ def _primary_cases(
     return actual
 
 
-def _cli_cases(
-    root: Path, published: list[dict[str, Any]], plan_digest: str
-) -> list[Case]:
+def _cli_cases(root: Path, published: list[dict[str, Any]], plan_digest: str) -> list[Case]:
     result = []
     for case in _primary_cases(root, published, ("bug", "buggy_revision"), plan_digest):
         directory = root / case["bug"]
@@ -244,8 +242,11 @@ def _freeze(case: Case, plan: SweepPlan) -> dict[str, Any]:
             baseline = original[percent]
             seconds = baseline.budget_seconds
             retained = select_dbscan_under_budget(
-                clustering, distances, test_features=case.features,
-                risk_scores=risk, budget_seconds=seconds,
+                clustering,
+                distances,
+                test_features=case.features,
+                risk_scores=risk,
+                budget_seconds=seconds,
             ).selection
             dropped = select_under_budget(
                 ablated_features, risk_scores=risk, budget_seconds=seconds
@@ -287,7 +288,9 @@ def _freeze(case: Case, plan: SweepPlan) -> dict[str, Any]:
 
 
 def _outcome(
-    selected: Sequence[str], observations: dict[str, budget._RecordedResult], deadline: float,
+    selected: Sequence[str],
+    observations: dict[str, budget._RecordedResult],
+    deadline: float,
 ) -> dict[str, Any]:
     prefix = budget._recorded_prefix(selected, observations, Fraction(str(deadline)))
     return {
@@ -299,7 +302,10 @@ def _outcome(
 
 
 def _evaluate(
-    case: Case, saved: Path, archive: bytes, reference_config: DBSCANClusteringConfig,
+    case: Case,
+    saved: Path,
+    archive: bytes,
+    reference_config: DBSCANClusteringConfig,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     frozen = _json(saved)
     evidence = _json(case.reference_evaluation)
@@ -321,7 +327,8 @@ def _evaluate(
     for setting in frozen["grid"]:
         epsilon, min_samples = setting["epsilon"], setting["min_samples"]
         is_reference = (epsilon, min_samples) == (
-            reference_config.epsilon, reference_config.min_samples
+            reference_config.epsilon,
+            reference_config.min_samples,
         )
         noise = set(setting["noise_test_ids"])
         if is_reference:
@@ -394,8 +401,12 @@ def _summarize(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         exclusive = list(zip(retained_sets, dropped_sets, strict=True))
         result.append(
             {
-                "cohort": cohort, "epsilon": eps, "min_samples": min_samples,
-                "budget_percent": percent, "cases": len(cell), "paired_cases": len(paired),
+                "cohort": cohort,
+                "epsilon": eps,
+                "min_samples": min_samples,
+                "budget_percent": percent,
+                "cases": len(cell),
+                "paired_cases": len(paired),
                 "retained_failures": sum(map(len, retained_sets)),
                 "dropped_failures": sum(map(len, dropped_sets)),
                 "retained_cases_detected": sum(map(bool, retained_sets)),
@@ -465,8 +476,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
     for name in (
-        "defects4j-run", "littleproxy-holdout", "littleproxy-reference",
-        "coverage", "manifest", "rtptorrent", "output-directory",
+        "defects4j-run",
+        "littleproxy-holdout",
+        "littleproxy-reference",
+        "coverage",
+        "manifest",
+        "rtptorrent",
+        "output-directory",
     ):
         parser.add_argument(f"--{name}", type=Path, required=True)
     args = parser.parse_args(argv)
