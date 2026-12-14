@@ -71,6 +71,9 @@ repeats the paired ranking comparison on six new historical revisions.
 The [LittleProxy P90 reassessment](docs/protocol/littleproxy-failure-p90.md)
 traces missed failures and repeats both rankings using historical P90 costs.
 
+The [LittleProxy relevance-per-second comparison](docs/protocol/littleproxy-relevance-per-second.md)
+tests whether dividing change relevance by P90 duration improves failure detection.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure

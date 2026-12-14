@@ -180,3 +180,16 @@ def test_change_relevance_variant_is_opt_in(comparison: BudgetComparison) -> Non
     new_runs = [row for row in enabled.runs if row.method == method]
     assert len(new_runs) == len(settings.budget_percentages)
     assert all(row.estimated_seconds <= row.budget_seconds for row in new_runs)
+
+    per_second_settings = enabled.settings.model_copy(update={"change_relevance_per_second": True})
+    per_second = compare_at_equal_budgets(coverage, features, settings=per_second_settings)
+    rate_methods = {
+        "change_relevance_per_second",
+        "proposed_dbscan_change_relevance_per_second",
+    }
+
+    assert "change_relevance_per_second" not in enabled.settings.model_dump()
+    assert tuple(row for row in per_second.runs if row.method not in rate_methods) == enabled.runs
+    rate_runs = [row for row in per_second.runs if row.method in rate_methods]
+    assert len(rate_runs) == 2 * len(settings.budget_percentages)
+    assert all(row.estimated_seconds <= row.budget_seconds for row in rate_runs)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Collection, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 
@@ -82,34 +82,50 @@ def select_dbscan_under_budget(
     return DBSCANBudgetSelectionResult(representative_test_ids, outlier_test_ids, selection)
 
 
+def rank_by_change_relevance(
+    features: Mapping[str, TestCaseFeatures],
+    *,
+    nominated_test_ids: Collection[str] = (),
+    costs: Mapping[str, Fraction] | None = None,
+) -> tuple[str, ...]:
+    """Rank by impact or impact per estimated second, favoring nominees on ties."""
+    scores = {
+        test_id: Fraction(str(item.change_impact_score)) for test_id, item in features.items()
+    }
+    if costs is not None:
+        scores = {test_id: score / costs[test_id] for test_id, score in scores.items()}
+    return tuple(
+        sorted(
+            scores,
+            key=lambda test_id: (-scores[test_id], test_id not in nominated_test_ids, test_id),
+        )
+    )
+
+
 def select_dbscan_with_change_relevance(
     clustering: DBSCANClusteringResult,
     distances: ArrayLike,
     *,
     test_features: Sequence[TestCaseFeatures],
     budget_seconds: float,
+    relevance_per_second: bool = False,
 ) -> tuple[str, ...]:
-    """Rank the full inventory by change impact, using DBSCAN nominations for ties.
+    """Rank by change impact or impact per estimated second, then pack the budget.
 
-    Representatives and outliers precede ordinary members at equal impact.
+    Representatives and outliers precede ordinary members at equal score.
     Identifiers break remaining ties. Affordable tests retain their ranking order.
     """
     budget = _budget_as_fraction(budget_seconds)
     medoids = select_cluster_medoids(clustering, distances)
     nominated = {*medoids, *clustering.noise_test_ids}
     features = _indexed_features(clustering, test_features)
-    order = sorted(
-        features,
-        key=lambda test_id: (
-            -features[test_id].change_impact_score,
-            test_id not in nominated,
-            test_id,
-        ),
-    )
     costs = {
         test_id: Fraction(str(item.estimated_duration_seconds))
         for test_id, item in features.items()
     }
+    order = rank_by_change_relevance(
+        features, nominated_test_ids=nominated, costs=costs if relevance_per_second else None
+    )
     return pack_in_order(order, costs, budget)
 
 

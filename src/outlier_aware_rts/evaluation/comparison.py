@@ -36,6 +36,7 @@ from outlier_aware_rts.selection import (
     select_under_budget,
 )
 from outlier_aware_rts.selection.budget import pack_in_order
+from outlier_aware_rts.selection.candidates import rank_by_change_relevance
 
 
 class ComparisonSettings(BaseModel):
@@ -51,6 +52,7 @@ class ComparisonSettings(BaseModel):
     min_samples: int = Field(default=3, ge=2)
     cluster_coverage_fill: bool = False
     dbscan_change_relevance: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
+    change_relevance_per_second: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
     budget_reference_total_seconds: float | None = Field(default=None, gt=0.0)
 
 
@@ -181,7 +183,12 @@ def compare_at_equal_budgets(
     }
     failure_scores = dict(zip(ids, metadata.values[:, 0], strict=True))
     history_order = sorted(ids, key=lambda key: (-float(failure_scores[key]), key))
-    change_order = sorted(ids, key=lambda key: (-split[key].change_impact_score, key))
+    change_order = rank_by_change_relevance(split)
+    per_second_order = (
+        rank_by_change_relevance(split, costs=costs)
+        if settings.change_relevance_per_second
+        else None
+    )
 
     runs: list[SelectionRun] = []
     for percent in percentages:
@@ -244,6 +251,23 @@ def compare_at_equal_budgets(
                 ),
             ]
         )
+
+        if per_second_order is not None:
+            subsets.append(
+                (
+                    "change_relevance_per_second",
+                    pack_in_order(per_second_order, costs, budget),
+                    None,
+                )
+            )
+            ranked_per_second = select_dbscan_with_change_relevance(
+                dbscan,
+                distances,
+                test_features=features,
+                budget_seconds=budget_seconds,
+                relevance_per_second=True,
+            )
+            subsets.append(("proposed_dbscan_change_relevance_per_second", ranked_per_second, None))
 
         for random_seed in range(
             settings.random_seed, settings.random_seed + settings.random_repetitions

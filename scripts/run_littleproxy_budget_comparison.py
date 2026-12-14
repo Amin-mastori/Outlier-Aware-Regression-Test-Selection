@@ -209,6 +209,7 @@ def _select(args: argparse.Namespace) -> _FrozenSelection:
             settings=ComparisonSettings(
                 cluster_coverage_fill=args.cluster_coverage_fill,
                 dbscan_change_relevance=args.dbscan_change_relevance,
+                change_relevance_per_second=args.change_relevance_per_second,
                 budget_reference_total_seconds=budget_reference,
             ),
         ),
@@ -403,6 +404,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--dbscan-change-relevance",
         action="store_true",
         help="Include the change-relevance selector with DBSCAN tie-breaking.",
+    )
+    select.add_argument(
+        "--change-relevance-per-second",
+        action="store_true",
+        help="Include standalone and DBSCAN rankings by change relevance per estimated second.",
     )
     select.add_argument("--duration-profile", type=Path)
     select.add_argument("--duration-estimator", choices=("median", "p90"))
