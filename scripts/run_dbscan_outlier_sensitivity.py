@@ -71,7 +71,7 @@ class Case:
     features: tuple[TestCaseFeatures, ...]
     reference: BudgetComparison
     reference_selection_digest: str
-    reference_evaluation: Path
+    reference_evaluation: Path | None = None
 
 
 def _json(path: Path) -> dict[str, Any]:
@@ -301,27 +301,14 @@ def _outcome(
     }
 
 
-def _evaluate(
-    case: Case,
-    saved: Path,
-    archive: bytes,
+def _score_grid(
+    frozen: dict[str, Any],
+    observations: dict[str, budget._RecordedResult],
     reference_config: DBSCANClusteringConfig,
-) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    frozen = _json(saved)
-    evidence = _json(case.reference_evaluation)
-    digest = evidence.get("selections_sha256", evidence.get("selection_sha256"))
-    if digest != case.reference_selection_digest:
-        raise ValueError(f"The prior outcome evidence differs from the plan for {case.name}.")
-
-    if case.cohort == "defects4j_cli":
-        observations = {
-            key: budget._RecordedResult.model_validate(value)
-            for key, value in evidence["target_results"].items()
-        }
-    else:
-        observations, _ = budget._read_job_results(archive, case.name)
-    recorded = {key for key, observation in observations.items() if observation.failed}
-    previous = {row["budget_percent"]: row for row in evidence["runs"] if row["method"] == NATIVE}
+    *,
+    previous: dict[int, Any] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Score paired deadlines from one grid and its recorded class outcomes."""
     default_noise = []
     rows = []
     for setting in frozen["grid"]:
@@ -337,7 +324,7 @@ def _evaluate(
             percent, deadline = row["budget_percent"], row["budget_seconds"]
             retained = _outcome(row["retain_outliers"]["selected_test_ids"], observations, deadline)
             dropped = _outcome(row["drop_outliers"]["selected_test_ids"], observations, deadline)
-            if is_reference:
+            if is_reference and previous is not None:
                 original = previous[percent]
                 if retained != {
                     "completed_test_ids": original.get(
@@ -348,11 +335,11 @@ def _evaluate(
                         original.get("recorded_prefix_detected_failed_tests"),
                     ),
                 }:
-                    raise ValueError(f"The native reference outcome differs for {case.name}.")
+                    raise ValueError(f"The native reference outcome differs for {frozen['case']}.")
             rows.append(
                 {
-                    "cohort": case.cohort,
-                    "case": case.name,
+                    "cohort": frozen["cohort"],
+                    "case": frozen["case"],
                     "epsilon": epsilon,
                     "min_samples": min_samples,
                     "budget_percent": percent,
@@ -365,6 +352,33 @@ def _evaluate(
                     "dropped_count": len(row["drop_outliers"]["selected_test_ids"]),
                 }
             )
+    return rows, default_noise
+
+
+def _evaluate(
+    case: Case,
+    saved: Path,
+    archive: bytes,
+    reference_config: DBSCANClusteringConfig,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    frozen = _json(saved)
+    if case.reference_evaluation is None:
+        raise ValueError(f"Missing prior evaluation for {case.name}.")
+    evidence = _json(case.reference_evaluation)
+    digest = evidence.get("selections_sha256", evidence.get("selection_sha256"))
+    if digest != case.reference_selection_digest:
+        raise ValueError(f"The prior outcome evidence differs from the plan for {case.name}.")
+
+    if case.cohort == "defects4j_cli":
+        observations = {
+            key: budget._RecordedResult.model_validate(value)
+            for key, value in evidence["target_results"].items()
+        }
+    else:
+        observations, _ = budget._read_job_results(archive, case.name)
+    recorded = {key for key, observation in observations.items() if observation.failed}
+    previous = {row["budget_percent"]: row for row in evidence["runs"] if row["method"] == NATIVE}
+    rows, default_noise = _score_grid(frozen, observations, reference_config, previous=previous)
     summary = {
         "cohort": case.cohort,
         "case": case.name,

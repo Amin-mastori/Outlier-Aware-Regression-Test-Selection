@@ -154,6 +154,15 @@ The proposed method will be compared with:
 
 Primary metrics include NAPFD, APFDc, fault-revealing test recall, time to first failure, decision overhead, execution cost, and outlier contribution.
 
+## Reproduce the Thesis Results
+
+The thesis reproduction package provides a checked-in numeric replay of the final
+equal-budget comparison and DBSCAN outlier sensitivity study. The guide includes
+commands to rebuild the tables and the three figures, verify the published counts,
+and collect fresh Defects4J Cli and archived LittleProxy observations.
+[English reproduction guide](docs/protocol/thesis-reproduction.md).
+[Reference tables and figures](experiments/thesis-reproduction/tables.md).
+
 ## License
 
 No public license has been assigned while the repository remains a private research project.
