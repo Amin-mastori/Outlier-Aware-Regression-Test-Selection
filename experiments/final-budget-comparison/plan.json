@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "comparison": {
+    "budget_percentages": [
+      10,
+      20,
+      30,
+      50,
+      80
+    ],
+    "random_seed": 20260827,
+    "random_repetitions": 30,
+    "jaccard_weight": 0.5,
+    "epsilon": 0.2,
+    "min_samples": 3,
+    "cluster_coverage_fill": true,
+    "dbscan_change_relevance": true,
+    "change_relevance_per_second": true
+  },
+  "cli": {
+    "cohort": "experiments/defects4j-cli-pilot/cohort.json",
+    "historical_duration_repetitions": 3,
+    "benchmark_java_major": 11,
+    "jars": {
+      "junit-4.13.2.jar": "8e495b634469d64fb8acfa3495a065cbacc8a0fff55ce1e31007be4c16dc57d3",
+      "hamcrest-core-1.3.jar": "66fdef91e9739348df7a096aa384a5685f4e875584cce89386a7a47251c4d8e9",
+      "org.jacoco.agent-0.8.13-runtime.jar": "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b",
+      "org.jacoco.cli-0.8.13-nodeps.jar": "8f748683833d4dc4d72cea5d6b43f49344687b831e0582c97bcb9b984e3de0a3"
+    }
+  },
+  "littleproxy": {
+    "holdout_revisions": 6,
+    "archived_first_parent_tip": "70edbe1c502d79449fb5ceb9d00cca6a0759d56f",
+    "archive_size_bytes": 5016963482,
+    "archive_sha256": "bff52563d75aee2f4bab9693188cdefbfd887dc4bcf63395d49eaff1ecf7b6c1",
+    "executions_member": "rtp-torrent/adamfisk@LittleProxy/adamfisk@LittleProxy.csv",
+    "executions_sha256": "4e41b18241133d877951eb32aa796898e6cb167cf6d3740e29996c8763824b95",
+    "mapping_member": "rtp-torrent/tr_all_built_commits.csv",
+    "duration_anchor_job": "14862139",
+    "duration_anchor_cohort": "experiments/littleproxy-history-fallback/cohort.json",
+    "budget_reference_seconds": 152.193,
+    "mapping_sha256": "11e60b8c36d8b6968d10106f84eed76c544164cfde80513fccf29b8f10a8ba96"
+  }
+}

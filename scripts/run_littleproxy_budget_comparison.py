@@ -223,12 +223,16 @@ def _target_results(
         raw = source.read(provenance.rtptorrent.member)
     if _sha(raw) != provenance.rtptorrent.member_sha256:
         raise ValueError("result archive does not match the frozen selection provenance")
+    return _read_job_results(raw, provenance.target.job_id)
+
+
+def _read_job_results(raw: bytes, job_id: str) -> tuple[dict[str, _RecordedResult], int]:
     target: dict[str, _RecordedResult] = {}
     seen: set[str] = set()
     skipped_classes = 0
     with io.StringIO(raw.decode("utf-8-sig"), newline="") as records:
         for row in csv.DictReader(records):
-            if row["travisJobId"] != provenance.target.job_id:
+            if row["travisJobId"] != job_id:
                 continue
             name = row["testName"]
             if name in seen:
