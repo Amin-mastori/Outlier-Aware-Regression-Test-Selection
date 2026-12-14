@@ -64,3 +64,52 @@ uv run --no-sync python -m scripts.run_littleproxy_history_fallback evaluate \
 The freeze step writes the historical execution and failure counts and
 each selection's hash. Evaluation validates the frozen plans before
 scoring and writes the paired outcomes.
+
+## Results
+
+All 1,290 reference selections and outcome rows were reproduced exactly.
+The experiment added 60 selections across the six targets and five
+deadlines. All paired recorded-time prefixes were known.
+
+| Ranking | 10% | 20% | 30% | 50% | 80% | Full-list overruns |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standalone change relevance | 0 | 0 | 1 | 1 | 1 | 6 / 30 |
+| Standalone with historical failure fallback | 0 | 0 | 1 | 1 | 1 | 7 / 30 |
+| DBSCAN change relevance | 0 | 0 | 1 | 1 | 1 | 5 / 30 |
+| DBSCAN with historical failure fallback | 0 | 0 | 1 | 1 | 1 | 8 / 30 |
+
+Both rankings with the historical fallback completed the same one of the
+seven failed class observations as their references. They completed
+`EncryptedUDTChainedProxyTest` on `b5796db` in 32.139 seconds
+at the 30%, 50%, and 80% deadlines. That target had positive change
+relevance, so it kept its previous ranking.
+
+Across targets with zero change scores, the fallback changed the
+selected order in 45 comparisons and changed test membership in 20.
+Ten of the 15 candidates shared the same historical failure rate of
+one in five. All ten failures came from historical job `13760502`.
+Thus, the failure rate left the ten candidates tied, and the original
+tie-breaking rules determined their relative ranks.
+
+### Why the missed failures stayed out
+
+In the five zero-change targets, the failing encrypted UDT class
+had an estimated cost of 38.771 seconds. At the 121.7544-second
+deadline, neither fallback had that much budget left when the class
+came up. The authentication failure on `e88cc97` was selected
+by both fallbacks at that deadline. Its own recorded runtime was
+89.227 seconds against a P90 estimate of 30.124 seconds. The table
+shows its scheduled completion if the selected order kept running.
+
+| History fallback | Encrypted UDT rank | Budget left at that rank | Scheduled authentication completion |
+| --- | ---: | ---: | ---: |
+| Standalone with historical failure fallback | 4 | 28.9814 s | 147.919 s |
+| DBSCAN with historical failure fallback | 5 | 12.2674 s | 165.322 s |
+
+Full-list overruns use the recorded duration of every selected class.
+Adding the fallback increased these overruns from six to seven for
+standalone ranking and from five to eight for DBSCAN ranking. The
+detection comparison concerns these six previously evaluated targets
+and a historical failure signal concentrated in one archived job.
+
+The [frozen cohort](../../experiments/littleproxy-history-fallback/cohort.json) has SHA-256 `1c1601880c2143e3addeafa346b0af856db1c3e32c676bbdb85998bcf605a297`.

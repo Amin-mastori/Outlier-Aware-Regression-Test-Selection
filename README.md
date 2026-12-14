@@ -74,6 +74,9 @@ traces missed failures and repeats both rankings using historical P90 costs.
 The [LittleProxy relevance-per-second comparison](docs/protocol/littleproxy-relevance-per-second.md)
 tests whether dividing change relevance by P90 duration improves failure detection.
 
+The [LittleProxy failure-history comparison](docs/protocol/littleproxy-history-fallback.md)
+tests a historical failure-rate fallback for targets with zero change relevance.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure
