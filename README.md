@@ -77,6 +77,10 @@ tests whether dividing change relevance by P90 duration improves failure detecti
 The [LittleProxy failure-history comparison](docs/protocol/littleproxy-history-fallback.md)
 tests a historical failure-rate fallback for targets with zero change relevance.
 
+The [Defects4J Cli feasibility pilot](docs/protocol/defects4j-cli-pilot.md) records
+paired developer-suite verdicts, per-method wall-clock samples, and fixed-revision coverage
+on three benchmark bugs in Apache Commons CLI.
+
 No experimental effectiveness claims are made at this stage.
 
 ## Repository Structure
