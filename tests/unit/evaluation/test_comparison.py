@@ -16,6 +16,7 @@ from scipy.sparse import csr_matrix
 from outlier_aware_rts.data import CoverageMatrix
 from outlier_aware_rts.data import TestCaseFeatures as CaseFeatures
 from outlier_aware_rts.evaluation.comparison import (
+    HISTORY_FALLBACK_VARIANTS,
     BudgetComparison,
     ComparisonSettings,
     compare_at_equal_budgets,
@@ -193,3 +194,16 @@ def test_change_relevance_variant_is_opt_in(comparison: BudgetComparison) -> Non
     rate_runs = [row for row in per_second.runs if row.method in rate_methods]
     assert len(rate_runs) == 2 * len(settings.budget_percentages)
     assert all(row.estimated_seconds <= row.budget_seconds for row in rate_runs)
+
+    failure_rates = dict.fromkeys(ids, Fraction(0))
+    failure_rates["e"] = Fraction(1, 5)
+    fallback = compare_at_equal_budgets(
+        coverage, features, settings=per_second_settings, failure_rates_when_no_change=failure_rates
+    )
+    variants = [row for row in fallback.runs if row.method in HISTORY_FALLBACK_VARIANTS]
+    assert len(variants) == 2 * len(settings.budget_percentages)
+    assert all(row.test_ids[0] == "e" for row in variants)
+    assert (
+        tuple(row for row in fallback.runs if row.method not in HISTORY_FALLBACK_VARIANTS)
+        == per_second.runs
+    )

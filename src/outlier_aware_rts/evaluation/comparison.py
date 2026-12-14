@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import random
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from fractions import Fraction
 
 import numpy as np
@@ -37,6 +37,11 @@ from outlier_aware_rts.selection import (
 )
 from outlier_aware_rts.selection.budget import pack_in_order
 from outlier_aware_rts.selection.candidates import rank_by_change_relevance
+
+HISTORY_FALLBACK_VARIANTS: Mapping[str, str] = {
+    "change_relevance_with_failure_history": "change_relevance_ranking",
+    "proposed_dbscan_change_relevance_with_failure_history": "proposed_dbscan_change_relevance",
+}
 
 
 class ComparisonSettings(BaseModel):
@@ -109,10 +114,16 @@ def compare_at_equal_budgets(
     features: Sequence[TestCaseFeatures],
     *,
     settings: ComparisonSettings,
+    failure_rates_when_no_change: Mapping[str, Fraction] | None = None,
 ) -> BudgetComparison:
     """Compare a native selector, its cold-start diagnostic, and eight baselines."""
     ids = coverage.test_ids
     coverage.require_test_order([item.test_id for item in features])
+    if failure_rates_when_no_change is not None and (
+        failure_rates_when_no_change.keys() != set(ids)
+        or any(not 0 <= rate <= 1 for rate in failure_rates_when_no_change.values())
+    ):
+        raise ValueError("historical failure rates must cover the roster and lie in [0, 1]")
     if len(ids) < settings.min_samples:
         raise ValueError("candidate pool is too small for the planned clustering baselines")
     percentages = settings.budget_percentages
@@ -189,6 +200,20 @@ def compare_at_equal_budgets(
         if settings.change_relevance_per_second
         else None
     )
+
+    history_orders: dict[str, tuple[str, ...]] = {}
+    if failure_rates_when_no_change is not None:
+        for method, baseline in HISTORY_FALLBACK_VARIANTS.items():
+            nominees = (
+                (*medoids, *dbscan.noise_test_ids)
+                if baseline == "proposed_dbscan_change_relevance"
+                else ()
+            )
+            history_orders[method] = rank_by_change_relevance(
+                split,
+                nominated_test_ids=nominees,
+                failure_rates_when_no_change=failure_rates_when_no_change,
+            )
 
     runs: list[SelectionRun] = []
     for percent in percentages:
@@ -268,6 +293,11 @@ def compare_at_equal_budgets(
                 relevance_per_second=True,
             )
             subsets.append(("proposed_dbscan_change_relevance_per_second", ranked_per_second, None))
+
+        subsets.extend(
+            (method, pack_in_order(order, costs, budget), None)
+            for method, order in history_orders.items()
+        )
 
         for random_seed in range(
             settings.random_seed, settings.random_seed + settings.random_repetitions

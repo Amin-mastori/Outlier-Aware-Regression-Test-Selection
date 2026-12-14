@@ -7,7 +7,7 @@ import csv
 import json
 import subprocess
 import zipfile
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from outlier_aware_rts.data import load_coverage_artifact
@@ -140,8 +140,21 @@ def _evaluate(root: Path, reference: Path, archive: Path) -> None:
     else:
         cohort_runner._evaluate(root, archive)
 
+    _write_rank_comparison(root, reference, old, new, variants=_VARIANTS, variant_key="per_second")
+
+
+def _write_rank_comparison(
+    root: Path,
+    reference: Path,
+    old: cohort_runner._FailureCohort,
+    new: cohort_runner._FailureCohort,
+    *,
+    variants: Mapping[str, str],
+    variant_key: str,
+) -> None:
+    """Verify unchanged reference outcomes and pair variants with their original ranks."""
     paired = []
-    for job in baseline_plans:
+    for job in old.selections:
         original = json.loads((reference / job / "comparison.json").read_bytes())
         evaluated = json.loads((root / job / "comparison.json").read_bytes())
         if (
@@ -149,22 +162,22 @@ def _evaluate(root: Path, reference: Path, archive: Path) -> None:
             or evaluated["selection_sha256"] != new.selections[job]
             or original["target_failed_classes"] != evaluated["target_failed_classes"]
             or original["runs"]
-            != [run for run in evaluated["runs"] if run["method"] not in _VARIANTS]
+            != [run for run in evaluated["runs"] if run["method"] not in variants]
         ):
-            raise ValueError(f"the per-second comparisons changed a reference outcome: {job}")
+            raise ValueError(f"the ranking comparison changed a reference outcome: {job}")
         outcomes = {
             (r["method"], r["budget_percent"]): r for r in evaluated["runs"] if r["seed"] is None
         }
         for (method, cap), row in outcomes.items():
-            if method in _VARIANTS:
-                baseline = outcomes[_VARIANTS[method], cap]
+            if method in variants:
+                baseline = outcomes[variants[method], cap]
                 paired.append(
                     {
                         "target_job": job,
                         "budget_percent": cap,
                         "budget_seconds": row["budget_seconds"],
                         "baseline": {key: baseline[key] for key in _FIELDS},
-                        "per_second": {key: row[key] for key in _FIELDS},
+                        variant_key: {key: row[key] for key in _FIELDS},
                     }
                 )
     comparison._write_new(root / "rank-comparison.json", paired)
