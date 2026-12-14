@@ -182,15 +182,16 @@ def _p90(samples: Sequence[float]) -> float:
     return float(np.quantile(samples, 0.9, method="higher"))
 
 
-def _features(
-    candidate_ids: tuple[str, ...], profile: dict[str, History], source_path: str, changes: set[str]
-) -> tuple[CoverageMatrix, list[TestCaseFeatures]]:
+def _historical_coverage(
+    candidate_ids: tuple[str, ...], reports: dict[str, Path]
+) -> CoverageMatrix:
+    """Align the historical JaCoCo reports to the target candidate order."""
     measured = build_jacoco_line_coverage_matrix(
-        test_ids=tuple(profile), report_paths=[row.coverage for row in profile.values()]
+        test_ids=tuple(reports), report_paths=list(reports.values())
     )
     indexes = {test: i for i, test in enumerate(measured.test_ids)}
     empty = csr_matrix((1, measured.n_entities), dtype=np.bool_)
-    matrix = CoverageMatrix(
+    return CoverageMatrix(
         test_ids=candidate_ids,
         entity_ids=measured.entity_ids,
         matrix=vstack(
@@ -200,6 +201,14 @@ def _features(
             ],
             format="csr",
         ),
+    )
+
+
+def _features(
+    candidate_ids: tuple[str, ...], profile: dict[str, History], source_path: str, changes: set[str]
+) -> tuple[CoverageMatrix, list[TestCaseFeatures]]:
+    matrix = _historical_coverage(
+        candidate_ids, {test: history.coverage for test, history in profile.items()}
     )
     changed_lines = {
         index

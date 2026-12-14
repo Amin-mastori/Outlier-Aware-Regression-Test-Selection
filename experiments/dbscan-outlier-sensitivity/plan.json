@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "budget_percentages": [
+    10,
+    20,
+    30,
+    50,
+    80
+  ],
+  "epsilon_values": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "min_samples_values": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference": {
+    "epsilon": 0.2,
+    "min_samples": 3
+  }
+}
