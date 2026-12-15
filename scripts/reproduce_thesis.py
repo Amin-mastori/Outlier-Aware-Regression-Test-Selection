@@ -9,6 +9,7 @@ import io
 import json
 from collections import Counter, defaultdict
 from collections.abc import Sequence
+from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -242,14 +243,26 @@ def _csv_text(rows: list[dict[str, Any]]) -> str:
     return stream.getvalue()
 
 
-def _replay(args: argparse.Namespace) -> None:
-    compressed = args.inputs.read_bytes()
+@dataclass(frozen=True, slots=True)
+class ReplayCase:
+    """One historical target and its separate recorded evaluation outcomes."""
+
+    case: sweep.Case
+    observations: dict[str, budget._RecordedResult]
+    recorded_failing_classes: int
+    failure_rates: dict[str, Fraction]
+    equal_comparison_sha256: str | None
+
+
+def load_replay_cases(inputs: Path) -> tuple[str, tuple[ReplayCase, ...]]:
+    """Load verified numeric evidence shared by the thesis replays."""
+
+    compressed = inputs.read_bytes()
     fixture = json.loads(gzip.decompress(compressed))
     if fixture["schema_version"] != 1 or fixture["plan_digests"] != _plan_digests():
         raise ValueError("The replay inputs differ from the current experiment protocols.")
     if fixture["numeric_versions"] != _numeric_versions():
         raise ValueError("Run the replay with the locked numeric dependencies.")
-    plan = sweep.SweepPlan.model_validate_json((SENSITIVITY / "plan.json").read_bytes())
 
     coverage = {}
     for identifier, patterns in fixture["coverage_membership_counts"].items():
@@ -257,12 +270,7 @@ def _replay(args: argparse.Namespace) -> None:
             raise ValueError("A coverage membership profile has an unexpected digest.")
         coverage[identifier] = _restore_coverage(patterns)
 
-    equal_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    sweep_rows = []
-    case_counts: dict[str, int] = defaultdict(int)
-    failure_counts: dict[str, int] = defaultdict(int)
-    identities: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    repetitions = _json(EQUAL / "plan.json")["comparison"]["random_repetitions"]
+    cases = []
     for entry in fixture["cases"]:
         case = sweep.Case(
             cohort=entry["cohort"],
@@ -277,19 +285,42 @@ def _replay(args: argparse.Namespace) -> None:
             test: budget._RecordedResult.model_validate(result)
             for test, result in entry["candidate_outcomes"].items()
         }
+        cases.append(
+            ReplayCase(
+                case=case,
+                observations=observed,
+                recorded_failing_classes=entry["recorded_failing_classes"],
+                failure_rates={
+                    test: Fraction(*rate) for test, rate in entry["failure_rates"].items()
+                },
+                equal_comparison_sha256=entry["equal_comparison_sha256"],
+            )
+        )
+    return budget._sha(compressed), tuple(cases)
+
+
+def _replay(args: argparse.Namespace) -> None:
+    input_digest, cases = load_replay_cases(args.inputs)
+    plan = sweep.SweepPlan.model_validate_json((SENSITIVITY / "plan.json").read_bytes())
+    equal_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    sweep_rows = []
+    case_counts: dict[str, int] = defaultdict(int)
+    failure_counts: dict[str, int] = defaultdict(int)
+    identities: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    repetitions = _json(EQUAL / "plan.json")["comparison"]["random_repetitions"]
+    for entry in cases:
+        case, observed = entry.case, entry.observations
         identities[case.cohort].append((case.name, case.revision))
         case_counts[case.cohort] += 1
-        failure_counts[case.cohort] += entry["recorded_failing_classes"]
+        failure_counts[case.cohort] += entry.recorded_failing_classes
         if case.cohort in EQUAL_COHORTS:
             comparison = compare_at_equal_budgets(
                 case.coverage,
                 case.features,
                 settings=case.reference.settings,
-                failure_rates_when_no_change={
-                    test: Fraction(*rate) for test, rate in entry["failure_rates"].items()
-                },
+                failure_rates_when_no_change=entry.failure_rates,
             )
-            if _digest(comparison.model_dump(mode="json")) != entry["equal_comparison_sha256"]:
+            if _digest(comparison.model_dump(mode="json")) != entry.equal_comparison_sha256:
                 raise ValueError(f"The full equal-budget selection differs for {case.name}.")
             equal_rows[case.cohort].extend(replay(comparison, observed))
         frozen = sweep._freeze(case, plan)
@@ -336,8 +367,8 @@ def _replay(args: argparse.Namespace) -> None:
     budget._write_new(
         output / "verification.json",
         {
-            "input_sha256": budget._sha(compressed),
-            "input_cases": len(fixture["cases"]),
+            "input_sha256": input_digest,
+            "input_cases": len(cases),
             "equal_budget_selections": sum(len(rows) for rows in equal_rows.values()),
             "sensitivity_policy_replays": 2 * len(sweep_rows),
             "verified_published_results": args.verify_published,
@@ -345,7 +376,7 @@ def _replay(args: argparse.Namespace) -> None:
             "numeric_versions": _numeric_versions(),
         },
     )
-    print(f"Replayed {len(fixture['cases'])} cases at {len(plan.grid())} DBSCAN settings.")
+    print(f"Replayed {len(cases)} cases at {len(plan.grid())} DBSCAN settings.")
     if args.verify_published:
         print("The published equal-budget metrics, sensitivity cells, and tables match.")
     print(f"Generated {len(figures)} figures in {output}.")

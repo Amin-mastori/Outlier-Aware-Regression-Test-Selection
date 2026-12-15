@@ -1,10 +1,10 @@
-# Outlier-Aware DBSCAN Regression Test Selection
+# Risk- and Outlier-Aware Regression Test Selection
 
 A reproducible research implementation of regression test selection using density-based clustering, explicit outlier management, change relevance, historical failure information, and hard execution-time budgets.
 
 ## Research Objective
 
-The project investigates whether an outlier-aware DBSCAN strategy can select effective and diverse regression tests under limited execution time while reducing the risk of excluding rare but fault-revealing test cases.
+The project investigates whether risk-guided selection from cluster representatives and outliers can select effective and diverse regression tests under limited execution time while reducing the risk of excluding rare but fault-revealing test cases.
 
 The implementation is intended to support:
 
@@ -39,7 +39,7 @@ Execution cost is treated as a hard budget constraint rather than being penalize
 
 ## Research Status
 
-The project is preparing its first pre-target evaluation. The [LittleProxy retrospective run](docs/protocol/littleproxy-retrospective.md) checks the selection pipeline, and the [chronology audit](docs/protocol/littleproxy-chronology.md) records which CI builds have usable temporal evidence. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
+The studies below follow the project from data preparation through the matched comparison of density-based clusterers. The [LittleProxy retrospective run](docs/protocol/littleproxy-retrospective.md) checks the selection pipeline, and the [chronology audit](docs/protocol/littleproxy-chronology.md) records which CI builds have usable temporal evidence. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
 
 The [historical coverage replay](docs/protocol/littleproxy-historical-coverage.md)
 reconstructs coverage from a separate earlier LittleProxy revision and records
@@ -87,6 +87,10 @@ LittleProxy revisions using historical inputs and a recorded deadline replay.
 
 The [DBSCAN outlier and parameter sensitivity study](docs/protocol/dbscan-outlier-sensitivity.md) compares matched outlier policies
 and a 20-setting parameter grid at the established deadlines.
+
+The [matched density clustering comparison](docs/protocol/density-clustering-comparison.md) runs DBSCAN, HDBSCAN, and OPTICS
+with the same distances, risk inputs, and deadlines. It compares risk-guided outlier selection, exclusion, and random priorities,
+alongside unclustered controls.
 
 The reported findings apply to these cohorts and budget settings.
 
