@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "reference_inputs_sha256": "ac9b7c53e9b9bbb133fc4770a7eb0dcafefdb9310ee834c9a77900a7ee87a27c",
+  "density_plan_sha256": "d0b0f81f936999568505ec9920ebc866265fae54deae7ddd7fa025f369da0682",
+  "feature_order": [
+    "smoothed_historical_failure_rate",
+    "failure_recency_score",
+    "change_impact_score"
+  ],
+  "distance_views": [
+    "combined",
+    "coverage_only",
+    "metadata_only"
+  ],
+  "model": {
+    "id": "Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF",
+    "revision": "bf1da6ca8f02b444067db175f02a14e74f49c5c0",
+    "filename": "qwen2.5-coder-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "1d9614638d18024d0fbb36575a15f1302a3adf044df10345688ec4f6e1c4ff32",
+    "runtime_release": "b13304",
+    "runtime_asset_sha256": "d7de277f65d7238fd8751d9e784e20a87e6db1b2c89204f0d042378ad310c805",
+    "threads": 2,
+    "context_tokens": 512,
+    "seed": 20260827,
+    "score_decimals": 6
+  },
+  "timing_repetitions": 7
+}
