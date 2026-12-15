@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
+from outlier_aware_rts.evaluation.local_llm import priority_score, prompt_digest, prompts
 from outlier_aware_rts.features import MetadataFeatureMatrix
-from scripts.llm_risk_inference import priority_score, prompt_digest, prompts
 
 
 def test_prompt_masks_the_test_identity_and_binds_the_input_order() -> None:

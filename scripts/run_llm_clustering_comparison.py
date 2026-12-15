@@ -30,11 +30,11 @@ from outlier_aware_rts.distance import (
     pairwise_metadata_distance,
 )
 from outlier_aware_rts.evaluation.comparison import _native_risk, _normalized_metadata
+from outlier_aware_rts.evaluation.local_llm import ModelSpec, prompt_digest, prompts, serve_model
 from outlier_aware_rts.features import METADATA_FEATURE_NAMES
 from outlier_aware_rts.selection import RiskScoreVector, select_under_budget
 from scripts import reproduce_thesis as thesis
 from scripts import run_density_clustering_comparison as density
-from scripts.llm_risk_inference import ModelSpec, prompt_digest, prompts, serve_model
 from scripts.run_dbscan_outlier_sensitivity import _native_runs
 from scripts.run_defects4j_cli_pilot import REPOSITORY
 from scripts.run_littleproxy_budget_comparison import _recorded_prefix, _sha
