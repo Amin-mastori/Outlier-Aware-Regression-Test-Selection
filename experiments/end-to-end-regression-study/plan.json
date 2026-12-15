@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "defects4j": {
+    "release": "3.0.1",
+    "commit": "6d54320e0db5a357f9ab38a8e4d2e5aead7e1c09",
+    "java_major": 11,
+    "timezone": "America/Los_Angeles"
+  },
+  "targets": [
+    {
+      "project": "Cli",
+      "bug": 10,
+      "revision": "d0f6128191443bbf49e1c9fde616f87c16486db4",
+      "issue": "CLI-156"
+    },
+    {
+      "project": "Cli",
+      "bug": 13,
+      "revision": "e2ba946ea0e01c36c84f97e483e1d22cfd64b917",
+      "issue": "CLI-61"
+    },
+    {
+      "project": "Csv",
+      "bug": 1,
+      "revision": "0833f45bffd40f44ba6f294d84e9bac8a9ba0a37",
+      "issue": "CSV-75"
+    },
+    {
+      "project": "Csv",
+      "bug": 2,
+      "revision": "5744ee8a1698687fe4acc0c269cbbbb1e234b06d",
+      "issue": "CSV-96"
+    }
+  ],
+  "historical_duration_repetitions": 3,
+  "budget_percentages": [
+    10,
+    20,
+    30,
+    50,
+    80
+  ],
+  "jaccard_weight": 0.5,
+  "density_plan_sha256": "d0b0f81f936999568505ec9920ebc866265fae54deae7ddd7fa025f369da0682",
+  "llm_plan_sha256": "1b7a157fab6bda03fd9e1807c50ba6c3114e345c446f49ac6983c2e36fb0c3f2",
+  "distance_views": [
+    "combined",
+    "coverage_only",
+    "metadata_only"
+  ],
+  "memory_sample_interval_seconds": 0.01,
+  "execution_order_seed": 20260827
+}
