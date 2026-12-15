@@ -56,13 +56,13 @@ Defects4J alone must not be presented as a flaky-test benchmark because flaky an
 
 ## 4. Test Representation
 
-For every test \(t_i\), the representation contains:
+For every test $t_i$, the representation contains:
 
-* \(cov_i\): sparse binary coverage vector;
-* \(ET_i\): robust execution-time estimate;
-* \(FH_i\): normalized historical failure signal;
-* \(RF_i\): failure-recency signal;
-* \(CI_i\): relevance to changed program entities.
+* $cov_i$: sparse binary coverage vector;
+* $ET_i$: robust execution-time estimate;
+* $FH_i$: normalized historical failure signal;
+* $RF_i$: failure-recency signal;
+* $CI_i$: relevance to changed program entities.
 
 Numerical features must be normalized using parameters estimated only from the training or validation history. The current revision outcome must never be used to build its own selection features.
 
@@ -70,27 +70,27 @@ Numerical features must be normalized using parameters estimated only from the t
 
 The provisional distance is:
 
-$$
+```math
 d(t_i,t_j)=
 \alpha d_{\mathrm{Jaccard}}(cov_i,cov_j)
 +
 (1-\alpha)d_{\mathrm{numeric}}(meta_i,meta_j)
-$$
+```
 
 where:
 
-* \(0\leq\alpha\leq1\);
+* $0\leq\alpha\leq1$;
 * Jaccard distance is used for sparse binary coverage;
 * normalized root-mean-square distance is the primary numerical distance;
-* \(\alpha\) is selected using validation data only.
+* $\alpha$ is selected using validation data only.
 
-Candidate \(\alpha\) values are initially:
+Candidate $\alpha$ values are initially:
 
-$$
+```math
 \{0.00,0.25,0.50,0.75,1.00\}
-$$
+```
 
-The printed expression \(\alpha-1\) must not be used because it may produce a negative contribution. The correct coefficient is \(1-\alpha\).
+The printed expression $\alpha-1$ must not be used because it may produce a negative contribution. The correct coefficient is $1-\alpha$.
 
 ## 6. Clustering
 
@@ -116,12 +116,12 @@ The implementation must report:
 
 The representative of each cluster is its medoid:
 
-$$
+```math
 medoid(C)=
 \arg\min_{t_i\in C}
 \frac{1}{|C|}
 \sum_{t_j\in C} d(t_i,t_j)
-$$
+```
 
 Only clusters relevant to the current change are eligible during regression test selection.
 
@@ -134,39 +134,39 @@ selection.
 
 The primary intrinsic-risk score is:
 
-$$
+```math
 IR(t)=w_{FH}FH(t)+w_{RF}RF(t)+w_{CI}CI(t)
-$$
+```
 
 subject to:
 
-$$
+```math
 w_{FH},w_{RF},w_{CI}\geq 0
-$$
+```
 
-$$
+```math
 w_{FH}+w_{RF}+w_{CI}=1
-$$
+```
 
 The cost-aware outlier-retention score required by the research design is:
 
-$$
+```math
 ORS^{cost}(t)=
 w_{FH}FH(t)+
 w_{RF}RF(t)+
 w_{CI}CI(t)-
 w_{EC}EC(t)
-$$
+```
 
 subject to:
 
-$$
+```math
 w_{FH},w_{RF},w_{CI},w_{EC}\geq 0
-$$
+```
 
-$$
+```math
 w_{FH}+w_{RF}+w_{CI}+w_{EC}=1
-$$
+```
 
 Here, `EC` is normalized estimated execution cost derived exclusively from
 pre-target observations. Observed target duration is evaluation-only and must
@@ -190,9 +190,9 @@ cost-awareness or undesirable double penalization.
 
 The final selection must still satisfy:
 
-$$
+```math
 \sum_i ET_i x_i \leq B
-$$
+```
 
 Required outlier ablations include:
 
@@ -218,9 +218,9 @@ Candidate tests consist of:
 
 Provisional budget levels are:
 
-$$
+```math
 \{10\%,20\%,30\%,50\%,80\%\}
-$$
+```
 
 Two outlier-preservation policies will be considered:
 
@@ -277,10 +277,10 @@ The provisional statistical plan includes:
 * predefined random seeds;
 * paired Wilcoxon signed-rank tests;
 * Holm correction for multiple comparisons;
-* an effect-size measure such as Vargha–Delaney \(A_{12}\) or Cliff’s delta;
+* an effect-size measure such as Vargha–Delaney $A_{12}$ or Cliff’s delta;
 * bootstrap confidence intervals;
 * per-project and pooled reporting;
-* sensitivity analysis for \(\alpha\), `eps`, `min_samples`, budget, and risk weights.
+* sensitivity analysis for $\alpha$, `eps`, `min_samples`, budget, and risk weights.
 
 Statistical significance must not be reported without effect size and uncertainty.
 
