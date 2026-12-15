@@ -68,3 +68,8 @@ jobs:
         run: >-
           uv run --no-sync python -m scripts.run_density_clustering_comparison
           --verify-published --output-directory "$RUNNER_TEMP/density-clustering-comparison"
+
+      - name: Reproduce full-pool and LLM comparison
+        run: >-
+          uv run --no-sync python -m scripts.run_llm_clustering_comparison replay
+          --verify-published --output-directory "$RUNNER_TEMP/llm-clustering-comparison"
