@@ -110,13 +110,10 @@ def _cluster_pool(
     return tuple(candidates)
 
 
-def _selection_inputs(
-    coverage: CoverageMatrix,
+def _normalized_metadata(
     features: Sequence[TestCaseFeatures],
-    *,
-    jaccard_weight: float,
-) -> tuple[MetadataFeatureMatrix, RiskScoreVector, NDArray[np.float64]]:
-    """Build the features, native risk, and distances used by both policies."""
+) -> tuple[MetadataFeatureMatrix, MetadataFeatureMatrix]:
+    """Build the metadata and the bounded values shared by selection policies."""
     metadata = build_metadata_features(
         features,
         config=MetadataFeatureConfig(
@@ -126,13 +123,28 @@ def _selection_inputs(
     fitted = fit_robust_metadata_normalizer(
         metadata, config=RobustNormalizationConfig(lower_quantile=0.05, upper_quantile=0.95)
     )
-    normalized = apply_robust_metadata_normalization(metadata, normalizer=fitted)
-    native_risk = compute_risk_scores(
+    return metadata, apply_robust_metadata_normalization(metadata, normalizer=fitted)
+
+
+def _native_risk(normalized: MetadataFeatureMatrix) -> RiskScoreVector:
+    """Compute the reference linear score from the normalized pre-run signals."""
+    return compute_risk_scores(
         normalized,
         config=RiskScoringConfig(
             failure_history_weight=1 / 3, failure_recency_weight=1 / 3, change_impact_weight=1 / 3
         ),
     )
+
+
+def _selection_inputs(
+    coverage: CoverageMatrix,
+    features: Sequence[TestCaseFeatures],
+    *,
+    jaccard_weight: float,
+) -> tuple[MetadataFeatureMatrix, RiskScoreVector, NDArray[np.float64]]:
+    """Build the features, native risk, and distances used by both policies."""
+    metadata, normalized = _normalized_metadata(features)
+    native_risk = _native_risk(normalized)
     distances = pairwise_combined_distance(
         coverage,
         normalized,

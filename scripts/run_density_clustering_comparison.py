@@ -7,17 +7,20 @@ import gzip
 import json
 import random
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import asdict, dataclass
 from fractions import Fraction
+from functools import partial
 from pathlib import Path
 from statistics import mean
 from typing import Any
 
 import numpy as np
+from numpy.typing import ArrayLike
 from pydantic import BaseModel, ConfigDict, Field
 
 from outlier_aware_rts.clustering import (
+    ClusteringResult,
     DBSCANClusteringConfig,
     cluster_precomputed_dbscan,
     cluster_precomputed_hdbscan,
@@ -102,6 +105,31 @@ def _randomize_outlier_risk(
     )
 
 
+def _density_fitters(
+    plan: Plan,
+) -> dict[str, Callable[[Sequence[str], ArrayLike], ClusteringResult]]:
+    """Use one fixed definition of each density clusterer across the replays."""
+    return {
+        "dbscan": partial(
+            cluster_precomputed_dbscan,
+            config=DBSCANClusteringConfig(
+                epsilon=plan.dbscan_epsilon, min_samples=plan.neighborhood_size
+            ),
+        ),
+        "hdbscan": partial(
+            cluster_precomputed_hdbscan,
+            min_samples=plan.neighborhood_size,
+            min_cluster_size=plan.min_cluster_size,
+        ),
+        "optics": partial(
+            cluster_precomputed_optics,
+            min_samples=plan.neighborhood_size,
+            min_cluster_size=plan.min_cluster_size,
+            xi=plan.optics_xi,
+        ),
+    }
+
+
 def _freeze(
     case: Case, plan: Plan
 ) -> tuple[list[Selection], dict[str, dict[str, tuple[str, ...]]]]:
@@ -123,28 +151,7 @@ def _freeze(
     metadata, risk, distances = _selection_inputs(
         case.coverage, case.features, jaccard_weight=reference.settings.jaccard_weight
     )
-    partitions = {
-        "dbscan": cluster_precomputed_dbscan(
-            ids,
-            distances,
-            config=DBSCANClusteringConfig(
-                epsilon=plan.dbscan_epsilon, min_samples=plan.neighborhood_size
-            ),
-        ),
-        "hdbscan": cluster_precomputed_hdbscan(
-            ids,
-            distances,
-            min_samples=plan.neighborhood_size,
-            min_cluster_size=plan.min_cluster_size,
-        ),
-        "optics": cluster_precomputed_optics(
-            ids,
-            distances,
-            min_samples=plan.neighborhood_size,
-            min_cluster_size=plan.min_cluster_size,
-            xi=plan.optics_xi,
-        ),
-    }
+    partitions = {name: fit(ids, distances) for name, fit in _density_fitters(plan).items()}
 
     selections: list[Selection] = []
     nominees: dict[str, dict[str, tuple[str, ...]]] = {}
