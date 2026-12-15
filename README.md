@@ -25,13 +25,13 @@ Each test case is represented using:
 
 The proposed combined distance is:
 
-$$
+```math
 d(t_i,t_j)=
 \alpha\,d_{\mathrm{Jaccard}}(cov_i,cov_j)
 +
 (1-\alpha)\,d_{\mathrm{numeric}}(meta_i,meta_j),
 \quad 0\leq\alpha\leq1
-$$
+```
 
 DBSCAN is used to identify dense groups of similar tests and explicitly label noise or outlier tests. Cluster medoids and risk-relevant outliers are then considered by a budget-constrained selection policy.
 
