@@ -23,7 +23,9 @@ from outlier_aware_rts.clustering import (
     ],
     ids=["hdbscan", "optics"],
 )
-def test_density_clusterers_can_pass_real_labels_to_shared_medoids(fit: Callable[[Sequence[str], ArrayLike], ClusteringResult]) -> None:
+def test_density_clusterers_can_pass_real_labels_to_shared_medoids(
+    fit: Callable[[Sequence[str], ArrayLike], ClusteringResult],
+) -> None:
     points = np.array([0.00, 0.01, 0.02, 0.70, 0.71, 0.72])
     ids = ("a", "b", "c", "d", "e", "f")
     distances = np.abs(points[:, None] - points)
@@ -44,7 +46,9 @@ def test_density_clusterers_can_pass_real_labels_to_shared_medoids(fit: Callable
     ],
     ids=["hdbscan", "optics"],
 )
-def test_density_clusterers_treat_too_small_a_roster_as_noise(fit: Callable[[Sequence[str], ArrayLike], ClusteringResult]) -> None:
+def test_density_clusterers_treat_too_small_a_roster_as_noise(
+    fit: Callable[[Sequence[str], ArrayLike], ClusteringResult],
+) -> None:
     distances = np.zeros((2, 2))
 
     partition = fit(("b", "a"), distances)

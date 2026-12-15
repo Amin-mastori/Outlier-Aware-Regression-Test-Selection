@@ -12,9 +12,13 @@ from sklearn.cluster import DBSCAN as SklearnDBSCAN
 
 from outlier_aware_rts.clustering.partition import (
     NOISE_LABEL as NOISE_LABEL,
+)
+from outlier_aware_rts.clustering.partition import (
     ClusteringResult,
     _normalize_precomputed_distances,
     _normalize_test_ids,
+)
+from outlier_aware_rts.clustering.partition import (
     select_cluster_medoids as select_cluster_medoids,
 )
 

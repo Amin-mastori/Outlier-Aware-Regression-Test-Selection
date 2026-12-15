@@ -1,0 +1,7363 @@
+{
+  "plan_sha256": "d0b0f81f936999568505ec9920ebc866265fae54deae7ddd7fa025f369da0682",
+  "input_sha256": "ac9b7c53e9b9bbb133fc4770a7eb0dcafefdb9310ee834c9a77900a7ee87a27c",
+  "trials_sha256": "ea918a98f06f922977d778e4d78e0a850e8d5bdd77eb599b391c58b8f1fb24b5",
+  "trial_count": 9600,
+  "cohorts": {
+    "defects4j_cli": {
+      "targets": 3,
+      "recorded_failing_classes": 4
+    },
+    "littleproxy_holdout": {
+      "targets": 6,
+      "recorded_failing_classes": 0
+    },
+    "littleproxy_prior_failures": {
+      "targets": 6,
+      "recorded_failing_classes": 7
+    }
+  },
+  "partition_counts": [
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-1",
+      "revision": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+      "clusterer": "dbscan",
+      "candidate_count": 16,
+      "clusters": 1,
+      "outliers": 8,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-1",
+      "revision": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+      "clusterer": "hdbscan",
+      "candidate_count": 16,
+      "clusters": 0,
+      "outliers": 16,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-1",
+      "revision": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+      "clusterer": "optics",
+      "candidate_count": 16,
+      "clusters": 2,
+      "outliers": 3,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-2",
+      "revision": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+      "clusterer": "dbscan",
+      "candidate_count": 17,
+      "clusters": 1,
+      "outliers": 10,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-2",
+      "revision": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+      "clusterer": "hdbscan",
+      "candidate_count": 17,
+      "clusters": 2,
+      "outliers": 4,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-2",
+      "revision": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+      "clusterer": "optics",
+      "candidate_count": 17,
+      "clusters": 2,
+      "outliers": 8,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-9",
+      "revision": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+      "clusterer": "dbscan",
+      "candidate_count": 22,
+      "clusters": 1,
+      "outliers": 10,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-9",
+      "revision": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+      "clusterer": "hdbscan",
+      "candidate_count": 22,
+      "clusters": 2,
+      "outliers": 1,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "target": "Cli-9",
+      "revision": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+      "clusterer": "optics",
+      "candidate_count": 22,
+      "clusters": 1,
+      "outliers": 6,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "133622851",
+      "revision": "d3cda75657fae054370bb9a3edf696c9c177f704",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "133622851",
+      "revision": "d3cda75657fae054370bb9a3edf696c9c177f704",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "133622851",
+      "revision": "d3cda75657fae054370bb9a3edf696c9c177f704",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "130056657",
+      "revision": "070ceaa4c7b43a6d4d044db3babe63e9f2f1071f",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "130056657",
+      "revision": "070ceaa4c7b43a6d4d044db3babe63e9f2f1071f",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "130056657",
+      "revision": "070ceaa4c7b43a6d4d044db3babe63e9f2f1071f",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123234342",
+      "revision": "3667e7dab532774db60437d7c9ce10a6f8578a17",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123234342",
+      "revision": "3667e7dab532774db60437d7c9ce10a6f8578a17",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123234342",
+      "revision": "3667e7dab532774db60437d7c9ce10a6f8578a17",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123233417",
+      "revision": "67065592b2675a5cf92e69d07abde9619a5da663",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123233417",
+      "revision": "67065592b2675a5cf92e69d07abde9619a5da663",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "123233417",
+      "revision": "67065592b2675a5cf92e69d07abde9619a5da663",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 12,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "122135721",
+      "revision": "8064e101ebe63c7be118c95a17aa9c1f2547e554",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "122135721",
+      "revision": "8064e101ebe63c7be118c95a17aa9c1f2547e554",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "122135721",
+      "revision": "8064e101ebe63c7be118c95a17aa9c1f2547e554",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "118713821",
+      "revision": "b599ba994fe8cb1a123f19f4036b9b40dd3dc939",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "118713821",
+      "revision": "b599ba994fe8cb1a123f19f4036b9b40dd3dc939",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "target": "118713821",
+      "revision": "b599ba994fe8cb1a123f19f4036b9b40dd3dc939",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "14862139",
+      "revision": "6abc5c6112f1a807c4b099a9016dffbb100a3172",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "14862139",
+      "revision": "6abc5c6112f1a807c4b099a9016dffbb100a3172",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "14862139",
+      "revision": "6abc5c6112f1a807c4b099a9016dffbb100a3172",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729368",
+      "revision": "b5796db2d96dac4f2bfd930e9f57d4ce6118625d",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729368",
+      "revision": "b5796db2d96dac4f2bfd930e9f57d4ce6118625d",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 2,
+      "outliers": 6,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729368",
+      "revision": "b5796db2d96dac4f2bfd930e9f57d4ce6118625d",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 2,
+      "outliers": 6,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729978",
+      "revision": "e88cc97b103ebf8cabe0e688d7af9ae8ff92c962",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729978",
+      "revision": "e88cc97b103ebf8cabe0e688d7af9ae8ff92c962",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 2
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15729978",
+      "revision": "e88cc97b103ebf8cabe0e688d7af9ae8ff92c962",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732105",
+      "revision": "ee42c499ef26b8b3a36f3d5ae2121568785c33c4",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732105",
+      "revision": "ee42c499ef26b8b3a36f3d5ae2121568785c33c4",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732105",
+      "revision": "ee42c499ef26b8b3a36f3d5ae2121568785c33c4",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732158",
+      "revision": "739bc047a5219748f363ea1ffcad839f982507ff",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732158",
+      "revision": "739bc047a5219748f363ea1ffcad839f982507ff",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732158",
+      "revision": "739bc047a5219748f363ea1ffcad839f982507ff",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732178",
+      "revision": "1808a4130b47663242ad7c26568b580a05eab530",
+      "clusterer": "dbscan",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 2,
+      "recorded_failing_outliers": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732178",
+      "revision": "1808a4130b47663242ad7c26568b580a05eab530",
+      "clusterer": "hdbscan",
+      "candidate_count": 15,
+      "clusters": 0,
+      "outliers": 15,
+      "recorded_failing_outliers": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "target": "15732178",
+      "revision": "1808a4130b47663242ad7c26568b580a05eab530",
+      "clusterer": "optics",
+      "candidate_count": 15,
+      "clusters": 1,
+      "outliers": 0,
+      "recorded_failing_outliers": 0
+    }
+  ],
+  "all_arms": [
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 16,
+        "recall": 0.133333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 15,
+        "recall": 0.125
+      },
+      "mean_estimated_seconds": 0.204837,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.203945,
+      "recorded_overruns": 4
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 39,
+        "recall": 0.325
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 37,
+        "recall": 0.308333
+      },
+      "mean_estimated_seconds": 0.517702,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.51485,
+      "recorded_overruns": 8
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 52,
+        "recall": 0.433333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 45,
+        "recall": 0.375
+      },
+      "mean_estimated_seconds": 0.787731,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.788303,
+      "recorded_overruns": 14
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 87,
+        "recall": 0.725
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 87,
+        "recall": 0.725
+      },
+      "mean_estimated_seconds": 1.39853,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 1.386246,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 1.556985,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 1.550341,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.221772,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.22264,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.493689,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.514254,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.598462,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.613835,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.805663,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.812518,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.954044,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.960988,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.107191,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099648,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.15812,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149504,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.15812,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149504,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.15812,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149504,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.15812,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149504,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 14,
+        "recall": 0.116667
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 14,
+        "recall": 0.116667
+      },
+      "mean_estimated_seconds": 0.207437,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.200736,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      },
+      "mean_estimated_seconds": 0.424098,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.405473,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      },
+      "mean_estimated_seconds": 0.564452,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.542777,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 42,
+        "recall": 0.35
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 42,
+        "recall": 0.35
+      },
+      "mean_estimated_seconds": 0.844593,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.808833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 57,
+        "recall": 0.475
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 57,
+        "recall": 0.475
+      },
+      "mean_estimated_seconds": 1.074947,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 1.028824,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.168397,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.157731,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.338597,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.312286,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.394446,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.362456,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.496909,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.461568,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.496909,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.461568,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.102564,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.099993,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.153494,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149849,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.153494,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149849,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.153494,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149849,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.153494,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.149849,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 18,
+        "recall": 0.15
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 18,
+        "recall": 0.15
+      },
+      "mean_estimated_seconds": 0.209815,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.205021,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 47,
+        "recall": 0.391667
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 41,
+        "recall": 0.341667
+      },
+      "mean_estimated_seconds": 0.530785,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.517418,
+      "recorded_overruns": 11
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 51,
+        "recall": 0.425
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 45,
+        "recall": 0.375
+      },
+      "mean_estimated_seconds": 0.726301,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.715636,
+      "recorded_overruns": 12
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 58,
+        "recall": 0.483333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 42,
+        "recall": 0.35
+      },
+      "mean_estimated_seconds": 0.949183,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.93732,
+      "recorded_overruns": 18
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 1.054393,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 1.047736,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.168397,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.157731,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.332419,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.344141,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.434708,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.418938,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.601987,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.605913,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.703922,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.707287,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.217345,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.209359,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.541326,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.526898,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.743113,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.727273,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 1.407286,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 1.38021,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 4,
+        "recall": 1.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 4,
+        "recall": 1.0
+      },
+      "mean_estimated_seconds": 2.197158,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 2.197241,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 10,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 14,
+        "recall": 0.116667
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 14,
+        "recall": 0.116667
+      },
+      "mean_estimated_seconds": 0.209388,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.206644,
+      "recorded_overruns": 5
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 20,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 27,
+        "recall": 0.225
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 27,
+        "recall": 0.225
+      },
+      "mean_estimated_seconds": 0.519994,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.5167,
+      "recorded_overruns": 5
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 30,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 33,
+        "recall": 0.275
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 33,
+        "recall": 0.275
+      },
+      "mean_estimated_seconds": 0.793957,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 0.790224,
+      "recorded_overruns": 9
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 50,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 55,
+        "recall": 0.458333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 54,
+        "recall": 0.45
+      },
+      "mean_estimated_seconds": 1.368514,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 1.360257,
+      "recorded_overruns": 15
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 80,
+      "attempted_trials": 90,
+      "selected": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 88,
+        "recall": 0.733333
+      },
+      "by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 88,
+        "recall": 0.733333
+      },
+      "mean_estimated_seconds": 2.192772,
+      "known_full_runtimes": 90,
+      "mean_full_recorded_seconds": 2.179981,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.225818,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.232124,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.496651,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.489405,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.701132,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.735315,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 1.117727,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 1.129833,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 4,
+        "recall": 1.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 4,
+        "recall": 1.0
+      },
+      "mean_estimated_seconds": 1.64048,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 1.650911,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 1.824,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 18,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 18,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 7.436567,
+      "known_full_runtimes": 18,
+      "mean_full_recorded_seconds": 3.1475,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.634333,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.634333,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.634333,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 30.320167,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 36,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 36,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 42.8706,
+      "known_full_runtimes": 36,
+      "mean_full_recorded_seconds": 22.177167,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 71.8905,
+      "known_full_runtimes": 30,
+      "mean_full_recorded_seconds": 25.4782,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 115.323533,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 5.8325,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 7.7885,
+      "recorded_overruns": 3
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.258667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.428333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 22.667333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 11.1015,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 37.729333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 12.721167,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 59.824333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 14.9895,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.856,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.5975,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.856,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.5975,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.856,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.5975,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.856,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.5975,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 2.248167,
+      "known_full_runtimes": 150,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.851361,
+      "known_full_runtimes": 150,
+      "mean_full_recorded_seconds": 1.2468,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 157,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 157,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.94315,
+      "known_full_runtimes": 157,
+      "mean_full_recorded_seconds": 2.176236,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 154,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 154,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 19.762856,
+      "known_full_runtimes": 154,
+      "mean_full_recorded_seconds": 1.874864,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 26.746611,
+      "known_full_runtimes": 150,
+      "mean_full_recorded_seconds": 1.2468,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 2.5865,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.545333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.180833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 15.331,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.715833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 20.389,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.274333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 27.576167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.182,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 5,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 30.143,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.304833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 43.613,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 74.333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 16.608,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 120.094,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 45,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 0,
+      "mean_full_recorded_seconds": null,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 48,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 48,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 30.2564,
+      "known_full_runtimes": 48,
+      "mean_full_recorded_seconds": 3.35775,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 24,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 24,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 42.585633,
+      "known_full_runtimes": 24,
+      "mean_full_recorded_seconds": 21.390208,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 73.331833,
+      "known_full_runtimes": 30,
+      "mean_full_recorded_seconds": 18.602967,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 116.925967,
+      "known_full_runtimes": 30,
+      "mean_full_recorded_seconds": 20.600133,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 5.8325,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 7.7885,
+      "recorded_overruns": 3
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.258667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.428333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 22.667333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 11.1015,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 37.729333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 12.721167,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 59.824333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 14.9895,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.824,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 0.421667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.609667,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 3.918667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.609667,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 3.918667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.609667,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 3.918667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.609667,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 3.918667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 5.058,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.016333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 5.058,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.016333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.843667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 8.513333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.843667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 8.513333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 11.304667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 30.300639,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 28.883811,
+      "recorded_overruns": 90
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 4,
+        "recall": 0.019048
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 43.031667,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 42.885333,
+      "recorded_overruns": 29
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 23,
+        "recall": 0.109524
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 15,
+        "recall": 0.071429
+      },
+      "mean_estimated_seconds": 70.272128,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 71.533672,
+      "recorded_overruns": 30
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 47,
+        "recall": 0.22381
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 46,
+        "recall": 0.219048
+      },
+      "mean_estimated_seconds": 113.582733,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 117.104344,
+      "recorded_overruns": 36
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.4855,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.729833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.9825,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.002167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.501833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 9.787833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.998833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 20.229333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 19.782333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 5.058,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.016333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 5.058,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.016333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.843667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 8.513333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.843667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 8.513333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.248167,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 1.9065,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 5.033833,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 5.4035,
+      "recorded_overruns": 30
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.306167,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 6.922833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 10.363378,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 10.539672,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "random_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 17.479789,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 17.236078,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.4855,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.729833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.9825,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.002167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.501833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 9.787833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.998833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 20.229333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 19.782333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 11.304667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 1,
+        "recall": 0.142857
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 30.143,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 40.555167,
+      "recorded_overruns": 4
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 1,
+        "recall": 0.142857
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 43.613,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 51.438667,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 74.333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 71.090667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "failure_history",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 120.094,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 117.667667,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 10,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 13.489,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 11.304667,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 20,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 30.2564,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 29.363917,
+      "recorded_overruns": 78
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 30,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 19,
+        "recall": 0.090476
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 18,
+        "recall": 0.085714
+      },
+      "mean_estimated_seconds": 42.585633,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 40.941567,
+      "recorded_overruns": 25
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 50,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 24,
+        "recall": 0.114286
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 18,
+        "recall": 0.085714
+      },
+      "mean_estimated_seconds": 73.331833,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 73.167856,
+      "recorded_overruns": 33
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "random",
+      "budget_percent": 80,
+      "attempted_trials": 180,
+      "selected": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 64,
+        "recall": 0.304762
+      },
+      "by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 57,
+        "recall": 0.271429
+      },
+      "mean_estimated_seconds": 116.925967,
+      "known_full_runtimes": 180,
+      "mean_full_recorded_seconds": 116.129783,
+      "recorded_overruns": 25
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.4855,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.764,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.2935,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.549667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 7.7905,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 12.570333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 12.788667,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "unclustered",
+      "policy": "risk",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 20.137167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 20.195667,
+      "recorded_overruns": 0
+    }
+  ],
+  "clusterers_common_deadline": [
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.221772,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.22264,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.493689,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.514254,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.598462,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.613835,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.805663,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.812518,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "mean_estimated_seconds": 0.954044,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.960988,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.168397,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.157731,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.338597,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.312286,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.394446,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.362456,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.496909,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.461568,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.496909,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.461568,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.168397,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.157731,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.332419,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.344141,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.434708,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.418938,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "mean_estimated_seconds": 0.601987,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.605913,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 3,
+      "selected": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "mean_estimated_seconds": 0.703922,
+      "known_full_runtimes": 3,
+      "mean_full_recorded_seconds": 0.707287,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.810333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.582,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 5.8325,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 7.7885,
+      "recorded_overruns": 3
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 14.258667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.428333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 22.667333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 11.1015,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 37.729333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 12.721167,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 59.824333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 14.9895,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 2.5865,
+      "recorded_overruns": 1
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 12.545333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.180833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 15.331,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.715833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 20.389,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 5.274333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "mean_estimated_seconds": 27.576167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.182,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 0.0,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 0.0,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 2.785667,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 3.497,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.4855,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.729833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.9825,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.002167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.501833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 9.787833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.998833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 20.229333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 19.782333,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 10,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 1.944167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 1.4855,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 20,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 4.729833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 4.9825,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 30,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 7.002167,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 6.501833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 50,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 9.787833,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 9.998833,
+      "recorded_overruns": 0
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "policy": "risk_outliers",
+      "budget_percent": 80,
+      "attempted_trials": 6,
+      "selected": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "mean_estimated_seconds": 20.229333,
+      "known_full_runtimes": 6,
+      "mean_full_recorded_seconds": 19.782333,
+      "recorded_overruns": 0
+    }
+  ],
+  "paired_noise_policies": [
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 3,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 15,
+        "recall": 0.125
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 37,
+        "recall": 0.308333
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 45,
+        "recall": 0.375
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 87,
+        "recall": 0.725
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 90,
+        "recall": 0.75
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 14,
+        "recall": 0.116667
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 31,
+        "recall": 0.258333
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 42,
+        "recall": 0.35
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 57,
+        "recall": 0.475
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 1,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 3,
+      "risk_outliers": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 2,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 3,
+        "reference_failures": 4,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 18,
+        "recall": 0.15
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 30,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 41,
+        "recall": 0.341667
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 30,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 45,
+        "recall": 0.375
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 30,
+        "recall": 0.25
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 42,
+        "recall": 0.35
+      }
+    },
+    {
+      "cohort": "defects4j_cli",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 90,
+      "risk_outliers": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      },
+      "control_by_deadline": {
+        "known_trials": 90,
+        "reference_failures": 120,
+        "detections": 60,
+        "recall": 0.5
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 18,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 18,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 36,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 36,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 30,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 0,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 157,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 157,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 154,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 154,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_holdout",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      },
+      "control_by_deadline": {
+        "known_trials": 150,
+        "reference_failures": 0,
+        "detections": 0,
+        "recall": null
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "dbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 15,
+        "recall": 0.071429
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "hdbscan",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 46,
+        "recall": 0.219048
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "drop_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 6,
+      "risk_outliers": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 6,
+        "reference_failures": 7,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 10,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 20,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 30,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 50,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    },
+    {
+      "cohort": "littleproxy_prior_failures",
+      "clusterer": "optics",
+      "control": "random_outliers",
+      "budget_percent": 80,
+      "attempted_pairs": 180,
+      "risk_outliers": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      },
+      "control_by_deadline": {
+        "known_trials": 180,
+        "reference_failures": 210,
+        "detections": 0,
+        "recall": 0.0
+      }
+    }
+  ]
+}

@@ -63,3 +63,8 @@ jobs:
         run: >-
           uv run --no-sync python -m scripts.reproduce_thesis replay
           --verify-published --output-directory "$RUNNER_TEMP/thesis-reproduction"
+
+      - name: Reproduce density clustering comparison
+        run: >-
+          uv run --no-sync python -m scripts.run_density_clustering_comparison
+          --verify-published --output-directory "$RUNNER_TEMP/density-clustering-comparison"

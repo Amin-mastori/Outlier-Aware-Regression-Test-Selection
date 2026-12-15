@@ -30,7 +30,12 @@ from outlier_aware_rts.selection.budget import pack_in_order
 from scripts import reproduce_thesis as thesis
 from scripts.run_dbscan_outlier_sensitivity import Case, _native_runs
 from scripts.run_defects4j_cli_pilot import REPOSITORY
-from scripts.run_littleproxy_budget_comparison import _RecordedResult, _recorded_prefix, _sha, _write_new
+from scripts.run_littleproxy_budget_comparison import (
+    _recorded_prefix,
+    _RecordedResult,
+    _sha,
+    _write_new,
+)
 
 EXPERIMENT = REPOSITORY / "experiments/density-clustering-comparison"
 
@@ -114,9 +119,7 @@ def _freeze(
     case.coverage.require_test_order([row.test_id for row in case.features])
     ids = case.coverage.test_ids
     features = {row.test_id: row for row in case.features}
-    costs = {
-        row.test_id: Fraction(str(row.estimated_duration_seconds)) for row in case.features
-    }
+    costs = {row.test_id: Fraction(str(row.estimated_duration_seconds)) for row in case.features}
     metadata, risk, distances = _selection_inputs(
         case.coverage, case.features, jaccard_weight=reference.settings.jaccard_weight
     )
@@ -172,9 +175,13 @@ def _freeze(
                 selected = select_under_budget(
                     candidates, risk_scores=scores, budget_seconds=seconds
                 )
-                if clusterer == "dbscan" and policy == "risk_outliers" and (
-                    selected.selected_test_ids != baseline.test_ids
-                    or selected.estimated_duration_seconds != baseline.estimated_seconds
+                if (
+                    clusterer == "dbscan"
+                    and policy == "risk_outliers"
+                    and (
+                        selected.selected_test_ids != baseline.test_ids
+                        or selected.estimated_duration_seconds != baseline.estimated_seconds
+                    )
                 ):
                     raise ValueError(f"The existing DBSCAN selection differs for {case.name}.")
                 selections.append(
@@ -233,15 +240,11 @@ def _freeze(
     return selections, nominees
 
 
-def _failures(
-    ids: Sequence[str], observations: dict[str, _RecordedResult]
-) -> tuple[str, ...]:
+def _failures(ids: Sequence[str], observations: dict[str, _RecordedResult]) -> tuple[str, ...]:
     return tuple(sorted(test for test in ids if observations[test].failed))
 
 
-def _score(
-    entry: thesis.ReplayCase, selections: Sequence[Selection]
-) -> list[Trial]:
+def _score(entry: thesis.ReplayCase, selections: Sequence[Selection]) -> list[Trial]:
     observed = entry.observations
     trials = []
     for row in selections:
@@ -371,7 +374,10 @@ def _compare_policies(trials: Sequence[Trial]) -> list[dict[str, Any]]:
                     [(keep.reference_failures, keep.deadline_failures) for keep, _ in known]
                 ),
                 "control_by_deadline": _known_metrics(
-                    [(control.reference_failures, control.deadline_failures) for _, control in known]
+                    [
+                        (control.reference_failures, control.deadline_failures)
+                        for _, control in known
+                    ]
                 ),
             }
         )
@@ -431,7 +437,9 @@ def run(plan_file: Path, inputs: Path, output: Path, *, verify_published: bool) 
     if verify_published:
         published = json.loads((EXPERIMENT / "reference-results.json").read_bytes())
         if report != published:
-            raise ValueError("The clustered selections or reported results differ from the reference.")
+            raise ValueError(
+                "The clustered selections or reported results differ from the reference."
+            )
 
     output.mkdir(parents=True, exist_ok=False)
     _write_new(output / "summary.json", report)

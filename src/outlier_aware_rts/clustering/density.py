@@ -9,8 +9,8 @@ from numpy.typing import ArrayLike
 from sklearn.cluster import HDBSCAN, OPTICS
 
 from outlier_aware_rts.clustering.partition import (
-    ClusteringResult,
     NOISE_LABEL,
+    ClusteringResult,
     _normalize_precomputed_distances,
     _normalize_test_ids,
 )

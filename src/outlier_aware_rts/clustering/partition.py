@@ -197,7 +197,7 @@ def select_cluster_medoids(
     """
 
     if not isinstance(clustering, ClusteringResult):
-        raise TypeError("clustering must be a ClusteringResult")
+        raise TypeError("clustering must be a ClusteringResult, such as DBSCANClusteringResult")
 
     available_labels = set(range(clustering.n_clusters))
     labels = available_labels
