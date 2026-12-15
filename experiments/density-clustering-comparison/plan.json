@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "reference_inputs_sha256": "ac9b7c53e9b9bbb133fc4770a7eb0dcafefdb9310ee834c9a77900a7ee87a27c",
+  "budget_percentages": [
+    10,
+    20,
+    30,
+    50,
+    80
+  ],
+  "neighborhood_size": 3,
+  "min_cluster_size": 3,
+  "dbscan_epsilon": 0.2,
+  "optics_xi": 0.05,
+  "random_seed": 20260827,
+  "random_repetitions": 30
+}
