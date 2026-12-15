@@ -92,6 +92,8 @@ The [matched density clustering comparison](docs/protocol/density-clustering-com
 with the same distances, risk inputs, and deadlines. It compares risk-guided outlier selection, exclusion, and random priorities,
 alongside unclustered controls.
 
+The [full-pool and local LLM comparison](docs/protocol/llm-clustering-comparison.md) pairs the same knapsack solver and deadlines with linear or Qwen scores. It reports failing outliers, a distance representation ablation, and recorded decision cost.
+
 The reported findings apply to these cohorts and budget settings.
 
 ## Repository Structure
@@ -156,7 +158,7 @@ The proposed method will be compared with:
 * HDBSCAN;
 * semantic code representations and language-model baselines in later experiments.
 
-Primary metrics include NAPFD, APFDc, fault-revealing test recall, time to first failure, decision overhead, execution cost, and outlier contribution.
+The primary effectiveness metric is recall of recorded failing test classes. The studies also report deadline recall, budget adherence, outlier contribution, and execution and decision cost. APFD variants are supplementary when the available ordering and fault evidence support them.
 
 ## Reproduce the Thesis Results
 

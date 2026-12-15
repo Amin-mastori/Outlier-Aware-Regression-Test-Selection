@@ -76,7 +76,7 @@ def priority_score(result: dict[str, Any], decimals: int) -> float:
         raise ValueError("Expected one untruncated model token.")
 
     choices = {
-        row["token"]: row["prob"]
+        row["token"]: float(row["prob"])
         for row in probabilities[0]["top_probs"]
         if row["token"] in {"0", "1"}
     }
@@ -150,7 +150,7 @@ class LocalModel:
         for line in Path(f"/proc/{self.process.pid}/status").read_text().splitlines():
             if line.startswith("VmHWM:"):
                 return int(line.split()[1]) * 1024
-        return psutil.Process(self.process.pid).memory_info().rss
+        return int(psutil.Process(self.process.pid).memory_info().rss)
 
 
 @contextmanager
