@@ -73,3 +73,8 @@ jobs:
         run: >-
           uv run --no-sync python -m scripts.run_llm_clustering_comparison replay
           --verify-published --output-directory "$RUNNER_TEMP/llm-clustering-comparison"
+
+      - name: Reproduce independent end-to-end comparison
+        run: >-
+          uv run --no-sync python -m scripts.run_end_to_end_regression_study replay
+          --verify-published --output-directory "$RUNNER_TEMP/end-to-end-regression-study"
