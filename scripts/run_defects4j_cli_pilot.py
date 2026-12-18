@@ -31,12 +31,18 @@ class TestRun:
     wall_seconds: float
 
 
-def _command(command: list[str], cwd: Path, log: Path) -> tuple[str, float]:
+def _command(
+    command: list[str],
+    cwd: Path,
+    log: Path,
+    *,
+    environment: dict[str, str] | None = None,
+) -> tuple[str, float]:
     start = perf_counter()
     result = subprocess.run(
         command,
         cwd=cwd,
-        env={**os.environ, "TZ": TIMEZONE},
+        env={**os.environ, "TZ": TIMEZONE, **(environment or {})},
         capture_output=True,
         encoding="utf-8",
         errors="replace",

@@ -60,8 +60,18 @@ class History:
     coverage: Path
 
 
-def _build(d4j: str, checkout: Path, logs: Path, name: str) -> Build:
-    pilot._command([d4j, "compile"], checkout, logs / f"{name}-compile.log")
+def _build(
+    d4j: str, checkout: Path, logs: Path, name: str, *, source_encoding: str | None = None
+) -> Build:
+    environment = None
+    if source_encoding is not None:
+        java_options = os.environ.get("JAVA_TOOL_OPTIONS", "")
+        environment = {
+            "JAVA_TOOL_OPTIONS": f"{java_options} -Dfile.encoding={source_encoding}".strip()
+        }
+    pilot._command(
+        [d4j, "compile"], checkout, logs / f"{name}-compile.log", environment=environment
+    )
     properties = {}
     for prop in ("dir.bin.classes", "dir.bin.tests", "dir.src.classes", "cp.test"):
         properties[prop], _ = pilot._command(
