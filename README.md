@@ -94,6 +94,8 @@ alongside unclustered controls.
 
 The [full-pool and local LLM comparison](docs/protocol/llm-clustering-comparison.md) pairs the same knapsack solver and deadlines with linear or Qwen scores. It reports failing outliers, a distance representation ablation, and recorded decision cost.
 
+The [end-to-end regression study](docs/protocol/end-to-end-regression-study.md) measures feature extraction, selection, and live test execution on four independent Defects4J faults. It reports wall time, process-tree memory, and deadline detections for the same five budgets.
+
 The reported findings apply to these cohorts and budget settings.
 
 ## Repository Structure
