@@ -1,176 +1,96 @@
-# Risk- and Outlier-Aware Regression Test Selection
+# Outlier Aware Regression Test Selection
 
-A reproducible research implementation of regression test selection using density-based clustering, explicit outlier management, change relevance, historical failure information, and hard execution-time budgets.
+This project selects which Java regression tests to run when there is time for
+only part of the suite. It uses historical test coverage, failure history, and
+relevance to changed code to prioritize tests. It evaluates whether keeping
+outliers eligible for selection helps find failures before a deadline.
 
-## Research Objective
+The Python implementation compares DBSCAN, HDBSCAN, and OPTICS with selection
+from the full test pool. The comparison also includes classical baselines and a
+local Qwen scorer. [Experiment results](docs/results.md) ·
+[Reproduction guide](docs/protocol/reproduction.md)
 
-The project investigates whether risk-guided selection from cluster representatives and outliers can select effective and diverse regression tests under limited execution time while reducing the risk of excluding rare but fault-revealing test cases.
+## What the experiments found
 
-The implementation is intended to support:
+The latest live comparison used four previously unused Defects4J faults from
+Apache Commons CLI and Commons CSV. Each had one verified failing test class.
+Ten method variants ran under five time budgets on the same machine, for 200
+trials and 1,057 test-class invocations.
 
-* a master's thesis in software testing;
-* controlled experiments on real software faults;
-* comparison with classical clustering, history-based, coverage-based, and semantic approaches;
-* a reproducible replication package for future publication.
+| Method | 20% budget, decision included | 80% budget, decision included | 80% budget, test execution only |
+| --- | ---: | ---: | ---: |
+| Full pool, linear risk | 1 / 4 | 3 / 4 | 3 / 4 |
+| DBSCAN, combined distance and linear risk | 1 / 4 | 2 / 4 | 2 / 4 |
+| HDBSCAN, linear risk | 2 / 4 | 3 / 4 | 3 / 4 |
+| OPTICS, linear risk | 1 / 4 | 1 / 4 | 1 / 4 |
+| DBSCAN, coverage only and linear risk | 2 / 4 | 3 / 4 | 3 / 4 |
+| Full pool, Qwen | 0 / 4 | 0 / 4 | 4 / 4 |
+| HDBSCAN, Qwen | 0 / 4 | 0 / 4 | 4 / 4 |
 
-## Proposed Method
+Decision-inclusive results assume the historical features are ready. When the
+deadline also covered feature extraction, **all 200 trials exceeded it and
+recorded zero on-time detections**. On the earlier three-fault Commons CLI replay,
+retaining DBSCAN outliers yielded **3 of 4** failing classes by the 30% deadline,
+compared with **0 of 4** when outliers were excluded. The effect varied across
+cohorts and budgets. [Live results](docs/protocol/end-to-end-regression-study.md) ·
+[Outlier comparison](docs/protocol/dbscan-outlier-sensitivity.md)
 
-Each test case is represented using:
+## How selection works
 
-* a sparse binary coverage vector;
-* execution-time information;
-* historical failure frequency;
-* failure recency;
-* relevance to recently changed program entities.
+1. Build one profile per Java test class from historical coverage and timing,
+   earlier failures, and coverage of changed production files.
+2. Measure test similarity using Jaccard distance for coverage and a distance
+   over normalized numerical features. The combined view gives equal weight
+   to the two distances in the live comparison.
+3. Use the cluster medoids and the tests labeled as outliers as candidates.
+   The full-pool control admits every candidate class.
+4. Choose a subset that maximizes total priority within the sum of estimated
+   test times. The linear and Qwen scorers receive the same three risk signals.
+5. Evaluate the selected classes against the target's observed outcomes.
+   A failure counts by a deadline when the class completes within that deadline.
 
-The proposed combined distance is:
+An outlier is a test the clustering algorithm places outside its clusters.
+A failing test is a class whose execution reports a failure. The project keeps
+these two observations separate. [Selection code](src/outlier_aware_rts/selection) ·
+[Live experiment plan](experiments/end-to-end-regression-study/plan.json)
 
-```math
-d(t_i,t_j)=
-\alpha\,d_{\mathrm{Jaccard}}(cov_i,cov_j)
-+
-(1-\alpha)\,d_{\mathrm{numeric}}(meta_i,meta_j),
-\quad 0\leq\alpha\leq1
-```
+## Reproduce the results
 
-DBSCAN is used to identify dense groups of similar tests and explicitly label noise or outlier tests. Cluster medoids and risk-relevant outliers are then considered by a budget-constrained selection policy.
-
-Execution cost is treated as a hard budget constraint rather than being penalized repeatedly inside the risk score.
-
-## Research Status
-
-The studies below follow the project from data preparation through the matched comparison of density-based clusterers. The [LittleProxy retrospective run](docs/protocol/littleproxy-retrospective.md) checks the selection pipeline, and the [chronology audit](docs/protocol/littleproxy-chronology.md) records which CI builds have usable temporal evidence. Parameters, datasets, baselines, and evaluation rules are provisional until the research protocol is frozen.
-
-The [historical coverage replay](docs/protocol/littleproxy-historical-coverage.md)
-reconstructs coverage from a separate earlier LittleProxy revision and records
-the available CI timing evidence.
-
-The [LittleProxy equal-budget comparison](docs/protocol/littleproxy-budget-comparison.md)
-reports a controlled single-target reconstruction, including the distinction
-between estimated selection budgets and recorded target runtimes.
-
-The [cluster coverage fill experiment](docs/protocol/littleproxy-cluster-coverage-fill.md)
-measures an optional admission rule for additional cluster members using the
-same budgets on the LittleProxy development case.
-
-The [LittleProxy historical duration study](docs/protocol/littleproxy-historical-duration.md) compares one-job, median,
-and P90 cost estimates using the same execution deadlines.
-
-The [LittleProxy multi-target comparison](docs/protocol/littleproxy-multitarget.md)
-uses the same selectors and execution deadlines on four additional revisions.
-
-The [LittleProxy failure-target comparison](docs/protocol/littleproxy-failure-targets.md)
-reports which recorded failures complete under those deadlines.
-
-The [DBSCAN change-relevance comparison](docs/protocol/littleproxy-dbscan-relevance.md)
-repeats those deadlines with a ranking that gives DBSCAN nominations priority in ties.
-
-The [additional LittleProxy failure-target comparison](docs/protocol/littleproxy-relevance-new-failure-targets.md)
-repeats the paired ranking comparison on six new historical revisions.
-
-The [LittleProxy P90 reassessment](docs/protocol/littleproxy-failure-p90.md)
-traces missed failures and repeats both rankings using historical P90 costs.
-
-The [LittleProxy relevance-per-second comparison](docs/protocol/littleproxy-relevance-per-second.md)
-tests whether dividing change relevance by P90 duration improves failure detection.
-
-The [LittleProxy failure-history comparison](docs/protocol/littleproxy-history-fallback.md)
-tests a historical failure-rate fallback for targets with zero change relevance.
-
-The [Defects4J Cli feasibility pilot](docs/protocol/defects4j-cli-pilot.md) records
-paired developer-suite verdicts, per-method wall-clock samples, and fixed-revision coverage
-on three benchmark bugs in Apache Commons CLI.
-
-The [equal-budget comparison](docs/protocol/final-budget-comparison.md) evaluates
-the selector and baselines on the three Defects4J Cli pilot faults and six held-out
-LittleProxy revisions using historical inputs and a recorded deadline replay.
-
-The [DBSCAN outlier and parameter sensitivity study](docs/protocol/dbscan-outlier-sensitivity.md) compares matched outlier policies
-and a 20-setting parameter grid at the established deadlines.
-
-The [matched density clustering comparison](docs/protocol/density-clustering-comparison.md) runs DBSCAN, HDBSCAN, and OPTICS
-with the same distances, risk inputs, and deadlines. It compares risk-guided outlier selection, exclusion, and random priorities,
-alongside unclustered controls.
-
-The [full-pool and local LLM comparison](docs/protocol/llm-clustering-comparison.md) pairs the same knapsack solver and deadlines with linear or Qwen scores. It reports failing outliers, a distance representation ablation, and recorded decision cost.
-
-The [end-to-end regression study](docs/protocol/end-to-end-regression-study.md) measures feature extraction, selection, and live test execution on four independent Defects4J faults. It reports wall time, process-tree memory, and deadline detections for the same five budgets.
-
-The reported findings apply to these cohorts and budget settings.
-
-## Repository Structure
-
-* `configs/`: versioned experiment configurations;
-* `data/`: raw, external, intermediate, and processed datasets;
-* `docs/protocol/`: research protocol and methodological decisions;
-* `experiments/`: experiment definitions and manifests;
-* `notebooks/`: exploratory analysis only;
-* `scripts/`: reproducible data and experiment commands;
-* `src/outlier_aware_rts/`: production implementation;
-* `tests/`: unit, integration, and fixture-based tests;
-* `results/`: aggregated research results;
-* `artifacts/`: generated logs and temporary outputs excluded from Git.
-
-## Environment
-
-The reference development environment uses:
-
-* Ubuntu 22.04 on WSL2;
-* Docker Desktop with the WSL2 backend;
-* Python 3.12;
-* Java 11;
-* `uv` for Python and dependency management.
-
-Install the complete development environment with:
+Use Python 3.12 and uv, the environment used by the repository's CI. Run the
+commands from the repository root in Linux, WSL, or a GitHub Codespace. Choose a
+fresh output directory for each replay.
 
 ```bash
-uv sync --all-groups
+uv sync --locked --all-groups
+
+# Rebuild the earlier comparison tables and three plots.
+uv run --no-sync python -m scripts.reproduce_results replay \
+  --verify-published --output-directory results/runs/reference-replay
+
+# Recompute the published summary of the 200 recorded live trials.
+uv run --no-sync python -m scripts.run_end_to_end_regression_study replay \
+  --verify-published --output-directory results/runs/live-replay
+
+uv run --no-sync pytest
 ```
 
-Run the automated tests with:
+The replay commands read checked-in data. For fresh Java or model measurements,
+follow the setup in the [reproduction guide](docs/protocol/reproduction.md) and
+the [live capture instructions](docs/protocol/end-to-end-regression-study.md#reproduction).
 
-```bash
-uv run pytest
-```
+## Where to look
 
-Run code-quality checks with:
+| Path | Contents |
+| --- | --- |
+| [`docs/results.md`](docs/results.md) | Datasets, experimental stages, interpretations, and links to the evidence |
+| [`docs/protocol/`](docs/protocol) | Experiment protocols, detailed results and setup instructions |
+| [`experiments/`](experiments) | Registered plans, reference data and results, and reproducible plots |
+| [`src/outlier_aware_rts/`](src/outlier_aware_rts) | Data, features, distance, clustering, test selection, and evaluation |
+| [`scripts/`](scripts) | Data preparation, live capture, replay, and reporting commands |
+| [`configs/`](configs) and [`data/`](data) | Experiment settings, data provenance, and input directory conventions |
+| [`tests/`](tests) and [`.github/workflows/`](.github/workflows) | Tests, quality checks, and replay checks |
+| [`results/`](results) | Local output directories for new experiment runs |
 
-```bash
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy src
-```
-
-## Data Policy
-
-Large datasets, subject repositories, coverage matrices, execution logs, and generated experiment artifacts are not committed directly to Git. Their origin, version, checksum, and generation procedure will be recorded to preserve reproducibility.
-
-Small deterministic fixtures required by automated tests may be stored under `tests/fixtures/`.
-
-## Planned Evaluation
-
-The proposed method will be compared with:
-
-* random budget-constrained selection;
-* historical-failure ranking;
-* change-relevance ranking;
-* greedy additional coverage;
-* clustering without explicit outlier management;
-* agglomerative clustering;
-* HDBSCAN;
-* semantic code representations and language-model baselines in later experiments.
-
-The primary effectiveness metric is recall of recorded failing test classes. The studies also report deadline recall, budget adherence, outlier contribution, and execution and decision cost. APFD variants are supplementary when the available ordering and fault evidence support them.
-
-## Reproduce the Thesis Results
-
-The thesis reproduction package provides a checked-in numeric replay of the final
-equal-budget comparison and DBSCAN outlier sensitivity study. The guide includes
-commands to rebuild the tables and the three figures, verify the published counts,
-and collect fresh Defects4J Cli and archived LittleProxy observations.
-[English reproduction guide](docs/protocol/thesis-reproduction.md).
-[Reference tables and figures](experiments/thesis-reproduction/tables.md).
-
-## License
-
-No public license has been assigned while the repository remains a private research project.
+The tracked evidence contains compact observations and summaries. Larger
+third-party archives and fresh experiment outputs are kept in the configured
+working directories. [Data setup and provenance](data/README.md)

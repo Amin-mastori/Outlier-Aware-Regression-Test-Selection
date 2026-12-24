@@ -1,7 +1,7 @@
 [project]
 name = "outlier-aware-rts"
 version = "0.1.0"
-description = "Add your description here"
+description = "Budget-constrained regression test selection with explicit outlier handling"
 readme = "README.md"
 authors = [
     { name = "Amin Mastourinejad", email = "107347843+Amin-mastori@users.noreply.github.com" }

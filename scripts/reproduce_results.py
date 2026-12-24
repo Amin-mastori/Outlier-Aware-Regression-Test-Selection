@@ -1,4 +1,4 @@
-"""Capture numeric replay evidence and rebuild the thesis results from it."""
+"""Capture numeric replay evidence and rebuild the reference results from it."""
 
 from __future__ import annotations
 
@@ -25,10 +25,10 @@ from outlier_aware_rts.evaluation.comparison import BudgetComparison, compare_at
 from scripts import run_dbscan_outlier_sensitivity as sweep
 from scripts import run_littleproxy_budget_comparison as budget
 from scripts.final_budget_replay import replay
+from scripts.replay_report import render
 from scripts.run_defects4j_cli_pilot import REPOSITORY
-from scripts.thesis_replay_report import render
 
-PACKAGE = REPOSITORY / "experiments/thesis-reproduction"
+PACKAGE = REPOSITORY / "experiments/reproduction"
 EQUAL = REPOSITORY / "experiments/final-budget-comparison"
 SENSITIVITY = REPOSITORY / "experiments/dbscan-outlier-sensitivity"
 DEFAULT_INPUTS = PACKAGE / "reference-inputs.json.gz"
@@ -255,7 +255,7 @@ class ReplayCase:
 
 
 def load_replay_cases(inputs: Path) -> tuple[str, tuple[ReplayCase, ...]]:
-    """Load verified numeric evidence shared by the thesis replays."""
+    """Load verified numeric evidence shared by the reference replays."""
 
     compressed = inputs.read_bytes()
     fixture = json.loads(gzip.decompress(compressed))

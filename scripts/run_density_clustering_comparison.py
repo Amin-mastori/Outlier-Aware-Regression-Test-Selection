@@ -30,7 +30,7 @@ from outlier_aware_rts.clustering import (
 from outlier_aware_rts.evaluation.comparison import _selection_inputs
 from outlier_aware_rts.selection import RiskScoreVector, select_under_budget
 from outlier_aware_rts.selection.budget import pack_in_order
-from scripts import reproduce_thesis as thesis
+from scripts import reproduce_results as reproduction
 from scripts.run_dbscan_outlier_sensitivity import Case, _native_runs
 from scripts.run_defects4j_cli_pilot import REPOSITORY
 from scripts.run_littleproxy_budget_comparison import (
@@ -251,7 +251,7 @@ def _failures(ids: Sequence[str], observations: dict[str, _RecordedResult]) -> t
     return tuple(sorted(test for test in ids if observations[test].failed))
 
 
-def _score(entry: thesis.ReplayCase, selections: Sequence[Selection]) -> list[Trial]:
+def _score(entry: reproduction.ReplayCase, selections: Sequence[Selection]) -> list[Trial]:
     observed = entry.observations
     trials = []
     for row in selections:
@@ -398,7 +398,7 @@ def run(plan_file: Path, inputs: Path, output: Path, *, verify_published: bool) 
         sorted(set(plan.budget_percentages))
     ):
         raise ValueError("Invalid clustering comparison plan.")
-    input_digest, cases = thesis.load_replay_cases(inputs)
+    input_digest, cases = reproduction.load_replay_cases(inputs)
     if input_digest != plan.reference_inputs_sha256:
         raise ValueError("The evidence does not match the hashes in the comparison plan.")
 
@@ -429,7 +429,7 @@ def run(plan_file: Path, inputs: Path, output: Path, *, verify_published: bool) 
                 }
             )
 
-    trial_bytes = thesis._canonical([asdict(row) for row in trials]) + b"\n"
+    trial_bytes = reproduction._canonical([asdict(row) for row in trials]) + b"\n"
     report = {
         "plan_sha256": _sha(plan_bytes),
         "input_sha256": input_digest,
@@ -460,7 +460,7 @@ def run(plan_file: Path, inputs: Path, output: Path, *, verify_published: bool) 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=EXPERIMENT / "plan.json")
-    parser.add_argument("--inputs", type=Path, default=thesis.DEFAULT_INPUTS)
+    parser.add_argument("--inputs", type=Path, default=reproduction.DEFAULT_INPUTS)
     parser.add_argument("--output-directory", type=Path, required=True)
     parser.add_argument("--verify-published", action="store_true")
     args = parser.parse_args(argv)

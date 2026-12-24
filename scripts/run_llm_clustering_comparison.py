@@ -33,7 +33,7 @@ from outlier_aware_rts.evaluation.comparison import _native_risk, _normalized_me
 from outlier_aware_rts.evaluation.local_llm import ModelSpec, prompt_digest, prompts, serve_model
 from outlier_aware_rts.features import METADATA_FEATURE_NAMES
 from outlier_aware_rts.selection import RiskScoreVector, select_under_budget
-from scripts import reproduce_thesis as thesis
+from scripts import reproduce_results as reproduction
 from scripts import run_density_clustering_comparison as density
 from scripts.run_dbscan_outlier_sensitivity import _native_runs
 from scripts.run_defects4j_cli_pilot import REPOSITORY
@@ -81,7 +81,7 @@ class Study:
     plan_sha: str
     inputs_sha: str
     density_plan: density.Plan
-    entries: tuple[thesis.ReplayCase, ...]
+    entries: tuple[reproduction.ReplayCase, ...]
 
 
 @dataclass(frozen=True)
@@ -109,7 +109,7 @@ def _load(plan_path: Path, inputs: Path) -> Study:
     raw = plan_path.read_bytes()
     plan = Plan.model_validate_json(raw)
     density_raw = (density.EXPERIMENT / "plan.json").read_bytes()
-    inputs_sha, entries = thesis.load_replay_cases(inputs)
+    inputs_sha, entries = reproduction.load_replay_cases(inputs)
     if inputs_sha != plan.reference_inputs_sha256 or _sha(density_raw) != plan.density_plan_sha256:
         raise ValueError("The study requires the registered inputs and density plan.")
     if plan.feature_order != METADATA_FEATURE_NAMES or plan.distance_views != (
@@ -548,7 +548,7 @@ def _replay(
         "all_arms": arms,
         "paired": _paired(all_trials),
         "outlier_outcomes": _summarize_noise(noise_rows),
-        "coverage_sha256": _sha(thesis._canonical(coverage_rows)),
+        "coverage_sha256": _sha(reproduction._canonical(coverage_rows)),
     }
     _write(output / "summary.json", summary)
     _write(output / "coverage.json", coverage_rows)
@@ -574,7 +574,7 @@ def _replay(
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, default=EXPERIMENT / "plan.json")
-    parser.add_argument("--inputs", type=Path, default=thesis.DEFAULT_INPUTS)
+    parser.add_argument("--inputs", type=Path, default=reproduction.DEFAULT_INPUTS)
     commands = parser.add_subparsers(dest="command", required=True)
     capture = commands.add_parser("capture", help="Run the real local GGUF model.")
     capture.add_argument("--llama-server", type=Path, required=True)
