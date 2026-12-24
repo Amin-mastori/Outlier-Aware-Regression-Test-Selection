@@ -59,10 +59,10 @@ jobs:
           --cov-report=term-missing
           --cov-fail-under=90
 
-      - name: Reproduce thesis results
+      - name: Reproduce reference selection results
         run: >-
-          uv run --no-sync python -m scripts.reproduce_thesis replay
-          --verify-published --output-directory "$RUNNER_TEMP/thesis-reproduction"
+          uv run --no-sync python -m scripts.reproduce_results replay
+          --verify-published --output-directory "$RUNNER_TEMP/reference-replay"
 
       - name: Reproduce density clustering comparison
         run: >-
