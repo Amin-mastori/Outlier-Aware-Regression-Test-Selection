@@ -1,4 +1,4 @@
-"""Render thesis tables and headless figures from verified replay metrics."""
+"""Render reference tables and headless figures from verified replay metrics."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ STYLE = {
 
 def _save(figure: Figure, path: Path) -> None:
     FigureCanvasAgg(figure)
-    figure.savefig(path, dpi=240, metadata={"Software": "Thesis reproduction package"})
+    figure.savefig(path, dpi=240, metadata={"Software": "Regression test selection replay"})
 
 
 def _budget_axes(axis: Axes, percentages: tuple[int, ...], failing_classes: int) -> None:
@@ -234,7 +234,7 @@ def _tables(
         + " |"
         for epsilon in plan.epsilon_values
     )
-    return f"""# Thesis Reference Tables
+    return f"""# Reference Replay Tables
 
 The unit is a failing Java test-class instance observed within its deadline.
 The charts and tables are generated from the same replay results.

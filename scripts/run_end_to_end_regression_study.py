@@ -17,7 +17,7 @@ from typing import Any
 from outlier_aware_rts.evaluation.deadline_accounting import Completion
 from outlier_aware_rts.evaluation.local_llm import serve_model
 from outlier_aware_rts.evaluation.measurement import measure_tree
-from scripts import reproduce_thesis as thesis
+from scripts import reproduce_results as reproduction
 from scripts import run_defects4j_cli_comparison as java
 from scripts import run_defects4j_cli_pilot as pilot
 from scripts.end_to_end_inputs import (
@@ -210,7 +210,7 @@ def _capture(study: Study, args: argparse.Namespace) -> None:
             "cases": [json.loads(file.read_bytes()) for file in files],
         }
         artifact = base / "observations.json.gz"
-        artifact.write_bytes(gzip.compress(thesis._canonical(evidence), mtime=0))
+        artifact.write_bytes(gzip.compress(reproduction._canonical(evidence), mtime=0))
         print(
             f"Captured {sum(len(case['trials']) for case in evidence['cases'])} live selections.",
             flush=True,

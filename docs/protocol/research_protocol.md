@@ -181,7 +181,7 @@ The two formulations answer different questions:
 1. `IR` measures intrinsic test risk while execution cost is handled only by
    the hard budget;
 2. `ORS_cost` measures cost-penalized outlier retention utility and preserves
-   the formulation emphasized in the thesis proposal.
+   the execution-cost term in this formulation.
 
 Both variants are mandatory experimental conditions. The primary method will
 be selected using validation data rather than target outcomes. Their comparison
@@ -308,7 +308,7 @@ Every experiment must record:
 * success, failure, timeout, and exclusion reason;
 * raw and aggregated metrics.
 
-Tables and figures used in the thesis or article must be generated from recorded experiment outputs rather than manually edited values.
+Result tables and figures must be generated from recorded experiment outputs.
 
 ## 15. Open Decisions Before Protocol Freezing
 

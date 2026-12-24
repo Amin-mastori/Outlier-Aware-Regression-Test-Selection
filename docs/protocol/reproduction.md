@@ -1,4 +1,4 @@
-# Thesis Reproduction Guide
+# Reproduction Guide
 
 The package rebuilds the published equal-budget comparison and DBSCAN outlier
 sensitivity study from recorded experimental inputs. It also documents how to
@@ -11,9 +11,9 @@ Open the repository in a Linux checkout or a GitHub Codespace. Use Python
 
 ```bash
 uv sync --locked --all-groups
-uv run --no-sync python -m scripts.reproduce_thesis replay \
+uv run --no-sync python -m scripts.reproduce_results replay \
   --verify-published \
-  --output-directory results/runs/thesis-reproduction-v1
+  --output-directory results/runs/reproduction-v1
 ```
 
 Choose a fresh output directory for each invocation. The replay verifies the
@@ -24,20 +24,20 @@ five deadlines. Each sensitivity case uses both outlier policies.
 
 | Generated output | Contents |
 | --- | --- |
-| `tables.md` | Ready-to-read thesis tables |
+| `tables.md` | Human-readable result tables |
 | `equal-budget-metrics.json` | All equal-budget method and deadline measures |
 | `dbscan-sensitivity.csv` | Paired sensitivity counts, cluster counts, and known-prefix denominators |
 | `figures/` | Three PNG figures rendered from the recalculated measures |
 | `verification.json` | Input checksum, numerical library versions, and replay counts |
 
 The checked-in results are ready to use.
-[Reference tables](../../experiments/thesis-reproduction/tables.md).
+[Reference tables](../../experiments/reproduction/tables.md).
 [Full equal-budget measures](../../experiments/final-budget-comparison/reference-results.json).
 [Full sensitivity measures](../../experiments/dbscan-outlier-sensitivity/reference-results.csv).
 
-[Equal-budget comparison figure](../../experiments/thesis-reproduction/figures/cli-equal-budgets.png).
-[Outlier ablation figure](../../experiments/thesis-reproduction/figures/cli-outlier-ablation.png).
-[DBSCAN parameter grid figure](../../experiments/thesis-reproduction/figures/cli-dbscan-sensitivity.png).
+[Equal-budget comparison figure](../../experiments/reproduction/figures/cli-equal-budgets.png).
+[Outlier ablation figure](../../experiments/reproduction/figures/cli-outlier-ablation.png).
+[DBSCAN parameter grid figure](../../experiments/reproduction/figures/cli-dbscan-sensitivity.png).
 
 ## Reference evidence
 
@@ -52,7 +52,7 @@ The exact replay uses the three Defects4J Cli faults and six held-out
 LittleProxy targets from the final comparison. It adds the six earlier
 LittleProxy failure-bearing jobs for the sensitivity study. Unknown
 deadline prefixes remain unknown in the recalculated metrics.
-[Reference input](../../experiments/thesis-reproduction/reference-inputs.json.gz).
+[Reference input](../../experiments/reproduction/reference-inputs.json.gz).
 [Final comparison protocol](final-budget-comparison.md).
 [Outlier sensitivity protocol](dbscan-outlier-sensitivity.md).
 
@@ -171,8 +171,8 @@ Run these commands in the same shell after completing the collection. The
 fresh replay builds its own tables and figures from its measured inputs.
 
 ```bash
-fresh_inputs=results/runs/thesis-fresh-inputs.json.gz
-uv run --no-sync python -m scripts.reproduce_thesis capture \
+fresh_inputs=results/runs/fresh-replay-inputs.json.gz
+uv run --no-sync python -m scripts.reproduce_results capture \
   --defects4j-run "$cli_run" \
   --littleproxy-holdout "$lp_run" \
   --littleproxy-reference "$lp_reference" \
@@ -181,9 +181,9 @@ uv run --no-sync python -m scripts.reproduce_thesis capture \
   --rtptorrent "$archive" \
   --output-file "$fresh_inputs"
 
-uv run --no-sync python -m scripts.reproduce_thesis replay \
+uv run --no-sync python -m scripts.reproduce_results replay \
   --inputs "$fresh_inputs" \
-  --output-directory results/runs/thesis-reproduction-fresh
+  --output-directory results/runs/reproduction-fresh
 ```
 
 ## Verification record

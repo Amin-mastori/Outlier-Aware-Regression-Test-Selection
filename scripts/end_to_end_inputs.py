@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from outlier_aware_rts.data import CoverageMatrix, TestCaseFeatures
 from outlier_aware_rts.evaluation.measurement import measure_tree
-from scripts import reproduce_thesis as thesis
+from scripts import reproduce_results as reproduction
 from scripts import run_defects4j_cli_comparison as java
 from scripts import run_defects4j_cli_pilot as pilot
 from scripts import run_density_clustering_comparison as density
@@ -248,7 +248,7 @@ def _save_inputs(context: Study, tools: JavaTools, target: Target, staging: Path
             name: str(value) if isinstance(value, Path) else value
             for name, value in target_build.items()
         },
-        "coverage_patterns": thesis._coverage_patterns(coverage),
+        "coverage_patterns": reproduction._coverage_patterns(coverage),
         "features": [row.model_dump(mode="json") for row in features],
         "historical_profiles": profiled,
         "checkout_build": preparation.model_dump(mode="json"),

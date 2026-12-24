@@ -1,4 +1,4 @@
-# Thesis Reference Tables
+# Reference Replay Tables
 
 The unit is a failing Java test-class instance observed within its deadline.
 The charts and tables are generated from the same replay results.

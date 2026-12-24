@@ -1,10 +1,8 @@
 # Matched Comparison of Density Clusterers
 
-The thesis proposal treats DBSCAN as the initial clustering choice and asks
-whether risk-guided retention of outliers helps under a shared time budget.
-This study runs the same selection pipeline with DBSCAN, HDBSCAN, and OPTICS.
-It addresses the proposal's questions on outlier handling and equal-budget
-comparison using the recorded Defects4J Cli and LittleProxy observations.
+This study measures whether risk-guided retention of outliers helps under
+a shared time budget. It runs the same selection pipeline with DBSCAN,
+HDBSCAN, and OPTICS on recorded Defects4J Cli and LittleProxy observations.
 
 ## Fixed conditions
 
@@ -14,7 +12,7 @@ from the frozen replay. Every non-noise cluster supplies one medoid measured
 with the same distance and tie rule. The same knapsack solver combines medoids
 and outliers under a single estimated-time limit. Target verdicts and actual
 durations enter after the plans are frozen.
-[Reference evidence and prior study](thesis-reproduction.md).
+[Reference evidence and prior study](reproduction.md).
 
 | Clusterer | Fixed configuration |
 | --- | --- |
@@ -159,9 +157,9 @@ risk guidance. The same ceiling permitted different execution costs.
 These are results for three Cli faults and the available archived LittleProxy
 targets under prespecified settings. A ranking that generalizes across projects
 requires additional failure-bearing targets and validation of the settings.
-End-to-end cost and feasibility of additional datasets are separate proposal
-evaluations. APFD variants remain supplementary measures for designs
-with the required ordering and failure evidence.
+The independent end-to-end study measures execution cost on a separate
+cohort. APFD variants remain supplementary measures for designs with the
+required ordering and failure evidence.
 
 ## Reproduction
 

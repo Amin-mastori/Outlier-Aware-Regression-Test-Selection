@@ -21,7 +21,7 @@ from outlier_aware_rts.evaluation.comparison import _native_risk, _normalized_me
 from outlier_aware_rts.evaluation.local_llm import prompt_digest, prompts
 from outlier_aware_rts.evaluation.measurement import Measurement, measure_tree
 from outlier_aware_rts.selection import RiskScoreVector, select_under_budget
-from scripts import reproduce_thesis as thesis
+from scripts import reproduce_results as reproduction
 from scripts import run_density_clustering_comparison as density
 from scripts.end_to_end_inputs import Study
 from scripts.run_llm_clustering_comparison import _nominations
@@ -66,7 +66,7 @@ class Snapshot:
 
 
 def restore_snapshot(record: dict[str, Any]) -> Snapshot:
-    coverage = thesis._restore_coverage(record["coverage_patterns"])
+    coverage = reproduction._restore_coverage(record["coverage_patterns"])
     rows = tuple(TestCaseFeatures.model_validate(row) for row in record["features"])
     coverage.require_test_order([row.test_id for row in rows])
     return Snapshot(coverage, rows)
