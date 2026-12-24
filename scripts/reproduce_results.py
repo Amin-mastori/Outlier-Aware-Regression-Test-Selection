@@ -25,8 +25,8 @@ from outlier_aware_rts.evaluation.comparison import BudgetComparison, compare_at
 from scripts import run_dbscan_outlier_sensitivity as sweep
 from scripts import run_littleproxy_budget_comparison as budget
 from scripts.final_budget_replay import replay
-from scripts.run_defects4j_cli_pilot import REPOSITORY
 from scripts.replay_report import render
+from scripts.run_defects4j_cli_pilot import REPOSITORY
 
 PACKAGE = REPOSITORY / "experiments/reproduction"
 EQUAL = REPOSITORY / "experiments/final-budget-comparison"
