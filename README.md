@@ -94,3 +94,9 @@ the [live capture instructions](docs/protocol/end-to-end-regression-study.md#rep
 The tracked evidence contains compact observations and summaries. Larger
 third-party archives and fresh experiment outputs are kept in the configured
 working directories. [Data setup and provenance](data/README.md)
+
+## License
+
+The project's original implementation is available under the [MIT License](LICENSE).
+Third-party datasets, benchmark code, and model weights follow their respective
+terms. See [Data setup and provenance](data/README.md).
